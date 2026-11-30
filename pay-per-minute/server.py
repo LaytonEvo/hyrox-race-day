@@ -36,9 +36,10 @@ CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "").strip().lower()
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def redirect_host(self):
-        """Send www. (or any other host alias) to the canonical domain so search engines see one site."""
+        """Send the other form of the domain (with or without www.) to the canonical one, so search engines see one site."""
         host = (self.headers.get("Host") or "").split(":")[0].lower()
-        if CANONICAL_HOST and host and host.startswith("www.") and host[4:] == CANONICAL_HOST:
+        base = CANONICAL_HOST[4:] if CANONICAL_HOST.startswith("www.") else CANONICAL_HOST
+        if CANONICAL_HOST and host != CANONICAL_HOST and host in (base, "www." + base):
             self.send_response(301)
             self.send_header("Location", f"https://{CANONICAL_HOST}{self.path}")
             self.end_headers()
