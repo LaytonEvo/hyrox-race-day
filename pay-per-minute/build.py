@@ -233,6 +233,7 @@ def main(argv=None, render=False):
                 "pos": POSITIONS.get(e["element_type"], "?"),
                 "weekly": int(row["weekly_gbp"]),
                 "source": row["source"],
+                "source_url": row.get("source_url") or "",
                 "minutes": e["minutes"],
                 "starts": e["starts"],
                 "goals": e["goals_scored"],

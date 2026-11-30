@@ -378,7 +378,7 @@ def crumbs_html(items):
 
 def source_text(p):
     src = p.get("source") or ""
-    return "press reports" if src.lower().startswith("reported estimate") else src
+    return "press reports" if src.strip().lower() == "reported estimate" else src
 
 
 def player_link(p):
@@ -510,7 +510,9 @@ def render_player(assets, data, p):
             + f'<header class="ph"><div class="meta">{chip(p["team"])}<span>{e(club)}</span><span>{POS_WORD[p["pos"]].capitalize()}</span><span>{e(season)}</span></div>'
             + f"<h1>{e(name)} salary</h1><p class='answer'>{answer}</p></header>"
             + tiles_html + note_html + earn_html + fun_html + actions_html + club_html + near_html + faq_html(qas)
-            + f"<p class='source'>{ic('note')} Wage source: {e(source_text(p))}. Reported estimate, before tax, excluding bonuses. "
+            + f"<p class='source'>{ic('note')} Wage source: "
+            + (f'<a href="{e(p["source_url"])}" rel="nofollow noopener">{e(source_text(p))}</a>' if p.get("source_url") else e(source_text(p)))
+            + ". Reported estimate, before tax, excluding bonuses. "
               f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
             + f'<a class="cta" href="/premier-league/#players">{ic("list")}Compare every player</a>')
     weekly_k = f"£{p['weekly'] / 1000:,.0f}k" if p["weekly"] >= 1000 else gbp(p["weekly"])
@@ -1190,7 +1192,8 @@ def render_about(assets, data):
     srcs = collections.Counter()
     with open(HERE / "wages.csv", newline="", encoding="utf-8") as f:
         for row in _csv.DictReader(f):
-            name = row["source"].split(" 20")[0].split(" (")[0].strip()
+            name = re.split(r",|;| \(| 20\d\d", row["source"])[0].strip()
+            name = re.sub(r"\s+estimate$", "", name) if name.lower() != "reported estimate" else name
             srcs["Press reports (our own estimates)" if name.lower().startswith("reported estimate") else name] += 1
     src_list = "".join(f"<li>{e(n)}: {c} player{'s' if c != 1 else ''}</li>" for n, c in srcs.most_common())
     built = datetime.date.fromisoformat(data["built_at"][:10]).strftime("%-d %B %Y")
