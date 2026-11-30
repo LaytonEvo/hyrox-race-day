@@ -1,0 +1,4050 @@
+{
+ "events": [
+  {
+   "key": "masters",
+   "name": "The Masters",
+   "year": 2026,
+   "dates": "April 9–12, 2026",
+   "course": "Augusta National Golf Club",
+   "location": "Augusta, Georgia, U.S.",
+   "par": 72,
+   "yardage": 7565,
+   "purse": 22500000,
+   "source": "https://en.wikipedia.org/wiki/2026_Masters_Tournament",
+   "players": [
+    {
+     "place": "1",
+     "name": "Rory McIlroy",
+     "wiki": "Rory McIlroy",
+     "amateur": false,
+     "rounds": [
+      67,
+      65,
+      73,
+      71
+     ],
+     "total": 276,
+     "money": 4500000
+    },
+    {
+     "place": "2",
+     "name": "Scottie Scheffler",
+     "wiki": "Scottie Scheffler",
+     "amateur": false,
+     "rounds": [
+      70,
+      74,
+      65,
+      68
+     ],
+     "total": 277,
+     "money": 2430000
+    },
+    {
+     "place": "T3",
+     "name": "Tyrrell Hatton",
+     "wiki": "Tyrrell Hatton",
+     "amateur": false,
+     "rounds": [
+      74,
+      66,
+      72,
+      66
+     ],
+     "total": 278,
+     "money": 1080000
+    },
+    {
+     "place": "T3",
+     "name": "Russell Henley",
+     "wiki": "Russell Henley",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      66,
+      68
+     ],
+     "total": 278,
+     "money": 1080000
+    },
+    {
+     "place": "T3",
+     "name": "Justin Rose",
+     "wiki": "Justin Rose",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      69,
+      70
+     ],
+     "total": 278,
+     "money": 1080000
+    },
+    {
+     "place": "T3",
+     "name": "Cameron Young",
+     "wiki": "Cameron Young",
+     "amateur": false,
+     "rounds": [
+      73,
+      67,
+      65,
+      73
+     ],
+     "total": 278,
+     "money": 1080000
+    },
+    {
+     "place": "T7",
+     "name": "Sam Burns",
+     "wiki": "Sam Burns",
+     "amateur": false,
+     "rounds": [
+      67,
+      71,
+      68,
+      73
+     ],
+     "total": 279,
+     "money": 725625
+    },
+    {
+     "place": "T7",
+     "name": "Collin Morikawa",
+     "wiki": "Collin Morikawa",
+     "amateur": false,
+     "rounds": [
+      74,
+      69,
+      68,
+      68
+     ],
+     "total": 279,
+     "money": 725625
+    },
+    {
+     "place": "T9",
+     "name": "Max Homa",
+     "wiki": "Max Homa",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      71,
+      67
+     ],
+     "total": 280,
+     "money": 630000
+    },
+    {
+     "place": "T9",
+     "name": "Xander Schauffele",
+     "wiki": "Xander Schauffele",
+     "amateur": false,
+     "rounds": [
+      70,
+      72,
+      70,
+      68
+     ],
+     "total": 280,
+     "money": 630000
+    },
+    {
+     "place": "11",
+     "name": "Jake Knapp",
+     "wiki": "Jake Knapp",
+     "amateur": false,
+     "rounds": [
+      73,
+      69,
+      69,
+      70
+     ],
+     "total": 281,
+     "money": 562500
+    },
+    {
+     "place": "T12",
+     "name": "Patrick Cantlay",
+     "wiki": "Patrick Cantlay",
+     "amateur": false,
+     "rounds": [
+      77,
+      67,
+      66,
+      73
+     ],
+     "total": 283,
+     "money": 427500
+    },
+    {
+     "place": "T12",
+     "name": "Jason Day",
+     "wiki": "Jason Day",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      68,
+      75
+     ],
+     "total": 283,
+     "money": 427500
+    },
+    {
+     "place": "T12",
+     "name": "Brooks Koepka",
+     "wiki": "Brooks Koepka",
+     "amateur": false,
+     "rounds": [
+      72,
+      69,
+      71,
+      71
+     ],
+     "total": 283,
+     "money": 427500
+    },
+    {
+     "place": "T12",
+     "name": "Hideki Matsuyama",
+     "wiki": "Hideki Matsuyama",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      72,
+      69
+     ],
+     "total": 283,
+     "money": 427500
+    },
+    {
+     "place": "T12",
+     "name": "Patrick Reed",
+     "wiki": "Patrick Reed",
+     "amateur": false,
+     "rounds": [
+      69,
+      69,
+      72,
+      73
+     ],
+     "total": 283,
+     "money": 427500
+    },
+    {
+     "place": "T12",
+     "name": "Jordan Spieth",
+     "wiki": "Jordan Spieth",
+     "amateur": false,
+     "rounds": [
+      72,
+      73,
+      70,
+      68
+     ],
+     "total": 283,
+     "money": 427500
+    },
+    {
+     "place": "T18",
+     "name": "Matt Fitzpatrick",
+     "wiki": "Matt Fitzpatrick",
+     "amateur": false,
+     "rounds": [
+      74,
+      69,
+      70,
+      71
+     ],
+     "total": 284,
+     "money": 315000
+    },
+    {
+     "place": "T18",
+     "name": "Viktor Hovland",
+     "wiki": "Viktor Hovland",
+     "amateur": false,
+     "rounds": [
+      75,
+      71,
+      71,
+      67
+     ],
+     "total": 284,
+     "money": 315000
+    },
+    {
+     "place": "T18",
+     "name": "Maverick McNealy",
+     "wiki": "Maverick McNealy",
+     "amateur": false,
+     "rounds": [
+      77,
+      70,
+      70,
+      67
+     ],
+     "total": 284,
+     "money": 315000
+    },
+    {
+     "place": "T21",
+     "name": "Ludvig Åberg",
+     "wiki": "Ludvig Åberg",
+     "amateur": false,
+     "rounds": [
+      74,
+      70,
+      69,
+      72
+     ],
+     "total": 285,
+     "money": 252000
+    },
+    {
+     "place": "T21",
+     "name": "Keegan Bradley",
+     "wiki": "Keegan Bradley",
+     "amateur": false,
+     "rounds": [
+      72,
+      74,
+      73,
+      66
+     ],
+     "total": 285,
+     "money": 252000
+    },
+    {
+     "place": "T21",
+     "name": "Wyndham Clark",
+     "wiki": "Wyndham Clark",
+     "amateur": false,
+     "rounds": [
+      72,
+      68,
+      72,
+      73
+     ],
+     "total": 285,
+     "money": 252000
+    },
+    {
+     "place": "T24",
+     "name": "Michael Brennan",
+     "wiki": "Michael Brennan (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      71,
+      70,
+      73
+     ],
+     "total": 286,
+     "money": 182250
+    },
+    {
+     "place": "T24",
+     "name": "Brian Campbell",
+     "wiki": "Brian Campbell (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      73,
+      69,
+      73
+     ],
+     "total": 286,
+     "money": 182250
+    },
+    {
+     "place": "T24",
+     "name": "Chris Gotterup",
+     "wiki": "Chris Gotterup",
+     "amateur": false,
+     "rounds": [
+      72,
+      69,
+      72,
+      73
+     ],
+     "total": 286,
+     "money": 182250
+    },
+    {
+     "place": "T24",
+     "name": "Matt McCarty",
+     "wiki": "Matt McCarty (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      73,
+      72,
+      69
+     ],
+     "total": 286,
+     "money": 182250
+    },
+    {
+     "place": "T24",
+     "name": "Adam Scott",
+     "wiki": "Adam Scott (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      74,
+      70,
+      70
+     ],
+     "total": 286,
+     "money": 182250
+    },
+    {
+     "place": "T24",
+     "name": "Sam Stevens",
+     "wiki": "Sam Stevens (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      74,
+      70,
+      70
+     ],
+     "total": 286,
+     "money": 182250
+    },
+    {
+     "place": "T30",
+     "name": "Harris English",
+     "wiki": "Harris English",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      71,
+      72
+     ],
+     "total": 287,
+     "money": 146250
+    },
+    {
+     "place": "T30",
+     "name": "Shane Lowry",
+     "wiki": "Shane Lowry",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      68,
+      80
+     ],
+     "total": 287,
+     "money": 146250
+    },
+    {
+     "place": "T30",
+     "name": "Alex Norén",
+     "wiki": "Alex Norén",
+     "amateur": false,
+     "rounds": [
+      77,
+      71,
+      69,
+      70
+     ],
+     "total": 287,
+     "money": 146250
+    },
+    {
+     "place": "T33",
+     "name": "Tommy Fleetwood",
+     "wiki": "Tommy Fleetwood",
+     "amateur": false,
+     "rounds": [
+      71,
+      68,
+      73,
+      76
+     ],
+     "total": 288,
+     "money": 121500
+    },
+    {
+     "place": "T33",
+     "name": "Ben Griffin",
+     "wiki": "Ben Griffin (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      69,
+      70,
+      77
+     ],
+     "total": 288,
+     "money": 121500
+    },
+    {
+     "place": "T33",
+     "name": "Brian Harman",
+     "wiki": "Brian Harman",
+     "amateur": false,
+     "rounds": [
+      79,
+      69,
+      67,
+      73
+     ],
+     "total": 288,
+     "money": 121500
+    },
+    {
+     "place": "T33",
+     "name": "Dustin Johnson",
+     "wiki": "Dustin Johnson",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      75,
+      69
+     ],
+     "total": 288,
+     "money": 121500
+    },
+    {
+     "place": "T33",
+     "name": "Gary Woodland",
+     "wiki": "Gary Woodland",
+     "amateur": false,
+     "rounds": [
+      71,
+      75,
+      76,
+      66
+     ],
+     "total": 288,
+     "money": 121500
+    },
+    {
+     "place": "T38",
+     "name": "Ryan Gerard",
+     "wiki": "Ryan Gerard",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      68,
+      77
+     ],
+     "total": 289,
+     "money": 101250
+    },
+    {
+     "place": "T38",
+     "name": "Li Haotong",
+     "wiki": "Li Haotong",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      69,
+      80
+     ],
+     "total": 289,
+     "money": 101250
+    },
+    {
+     "place": "T38",
+     "name": "Jon Rahm",
+     "wiki": "Jon Rahm",
+     "amateur": false,
+     "rounds": [
+      78,
+      70,
+      73,
+      68
+     ],
+     "total": 289,
+     "money": 101250
+    },
+    {
+     "place": "T41",
+     "name": "Jacob Bridgeman",
+     "wiki": "Jacob Bridgeman",
+     "amateur": false,
+     "rounds": [
+      71,
+      74,
+      69,
+      76
+     ],
+     "total": 290,
+     "money": 83250
+    },
+    {
+     "place": "T41",
+     "name": "Kristoffer Reitan",
+     "wiki": "Kristoffer Reitan",
+     "amateur": false,
+     "rounds": [
+      72,
+      69,
+      73,
+      77
+     ],
+     "total": 290,
+     "money": 83250
+    },
+    {
+     "place": "T41",
+     "name": "Sepp Straka",
+     "wiki": "Sepp Straka",
+     "amateur": false,
+     "rounds": [
+      73,
+      72,
+      69,
+      76
+     ],
+     "total": 290,
+     "money": 83250
+    },
+    {
+     "place": "T41",
+     "name": "Nick Taylor",
+     "wiki": "Nick Taylor (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      72,
+      70,
+      77
+     ],
+     "total": 290,
+     "money": 83250
+    },
+    {
+     "place": "T41",
+     "name": "Justin Thomas",
+     "wiki": "Justin Thomas",
+     "amateur": false,
+     "rounds": [
+      72,
+      74,
+      71,
+      73
+     ],
+     "total": 290,
+     "money": 83250
+    },
+    {
+     "place": "46",
+     "name": "Im Sung-jae",
+     "wiki": "Im Sung-jae",
+     "amateur": false,
+     "rounds": [
+      76,
+      69,
+      69,
+      77
+     ],
+     "total": 291,
+     "money": 69750
+    },
+    {
+     "place": "47",
+     "name": "Kim Si-woo",
+     "wiki": "Kim Si-woo",
+     "amateur": false,
+     "rounds": [
+      75,
+      73,
+      72,
+      72
+     ],
+     "total": 292,
+     "money": 65250
+    },
+    {
+     "place": "48",
+     "name": "Aaron Rai",
+     "wiki": "Aaron Rai",
+     "amateur": false,
+     "rounds": [
+      71,
+      74,
+      78,
+      70
+     ],
+     "total": 293,
+     "money": 61650
+    },
+    {
+     "place": "T49",
+     "name": "Corey Conners",
+     "wiki": "Corey Conners",
+     "amateur": false,
+     "rounds": [
+      75,
+      73,
+      71,
+      75
+     ],
+     "total": 294,
+     "money": 57600
+    },
+    {
+     "place": "T49",
+     "name": "Marco Penge",
+     "wiki": "Marco Penge",
+     "amateur": false,
+     "rounds": [
+      76,
+      69,
+      71,
+      78
+     ],
+     "total": 294,
+     "money": 57600
+    },
+    {
+     "place": "51",
+     "name": "Kurt Kitayama",
+     "wiki": "Kurt Kitayama",
+     "amateur": false,
+     "rounds": [
+      69,
+      79,
+      75,
+      72
+     ],
+     "total": 295,
+     "money": 55350
+    },
+    {
+     "place": "52",
+     "name": "Sergio García",
+     "wiki": "Sergio García",
+     "amateur": false,
+     "rounds": [
+      72,
+      75,
+      74,
+      75
+     ],
+     "total": 296,
+     "money": 54000
+    },
+    {
+     "place": "53",
+     "name": "Rasmus Højgaard",
+     "wiki": "Rasmus Højgaard",
+     "amateur": false,
+     "rounds": [
+      78,
+      70,
+      73,
+      77
+     ],
+     "total": 298,
+     "money": 53100
+    },
+    {
+     "place": "54",
+     "name": "Charl Schwartzel",
+     "wiki": "Charl Schwartzel",
+     "amateur": false,
+     "rounds": [
+      75,
+      73,
+      77,
+      75
+     ],
+     "total": 300,
+     "money": 52200
+    }
+   ]
+  },
+  {
+   "key": "pga-championship",
+   "name": "PGA Championship",
+   "year": 2026,
+   "dates": "May 14–17, 2026",
+   "course": "Aronimink Golf Club",
+   "location": "Newtown Square, Pennsylvania, U.S.",
+   "par": 70,
+   "yardage": 7394,
+   "purse": 20500000,
+   "source": "https://en.wikipedia.org/wiki/2026_PGA_Championship",
+   "players": [
+    {
+     "place": "1",
+     "name": "Aaron Rai",
+     "wiki": "Aaron Rai",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      67,
+      65
+     ],
+     "total": 271,
+     "money": 3690000
+    },
+    {
+     "place": "T2",
+     "name": "Jon Rahm",
+     "wiki": "Jon Rahm",
+     "amateur": false,
+     "rounds": [
+      69,
+      70,
+      67,
+      68
+     ],
+     "total": 274,
+     "money": 1804000
+    },
+    {
+     "place": "T2",
+     "name": "Alex Smalley",
+     "wiki": "Alex Smalley",
+     "amateur": false,
+     "rounds": [
+      67,
+      69,
+      68,
+      70
+     ],
+     "total": 274,
+     "money": 1804000
+    },
+    {
+     "place": "T4",
+     "name": "Ludvig Åberg",
+     "wiki": "Ludvig Åberg",
+     "amateur": false,
+     "rounds": [
+      72,
+      66,
+      68,
+      69
+     ],
+     "total": 275,
+     "money": 843866
+    },
+    {
+     "place": "T4",
+     "name": "Matti Schmid",
+     "wiki": "Matti Schmid",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      65,
+      69
+     ],
+     "total": 275,
+     "money": 843866
+    },
+    {
+     "place": "T4",
+     "name": "Justin Thomas",
+     "wiki": "Justin Thomas",
+     "amateur": false,
+     "rounds": [
+      69,
+      69,
+      72,
+      65
+     ],
+     "total": 275,
+     "money": 843866
+    },
+    {
+     "place": "T7",
+     "name": "Rory McIlroy",
+     "wiki": "Rory McIlroy",
+     "amateur": false,
+     "rounds": [
+      74,
+      67,
+      66,
+      69
+     ],
+     "total": 276,
+     "money": 637050
+    },
+    {
+     "place": "T7",
+     "name": "Xander Schauffele",
+     "wiki": "Xander Schauffele",
+     "amateur": false,
+     "rounds": [
+      68,
+      73,
+      66,
+      69
+     ],
+     "total": 276,
+     "money": 637050
+    },
+    {
+     "place": "T7",
+     "name": "Cameron Smith",
+     "wiki": "Cameron Smith (golfer)",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      68,
+      68
+     ],
+     "total": 276,
+     "money": 637050
+    },
+    {
+     "place": "T10",
+     "name": "Chris Gotterup",
+     "wiki": "Chris Gotterup",
+     "amateur": false,
+     "rounds": [
+      72,
+      65,
+      71,
+      69
+     ],
+     "total": 277,
+     "money": 496707
+    },
+    {
+     "place": "T10",
+     "name": "Kurt Kitayama",
+     "wiki": "Kurt Kitayama",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      75,
+      63
+     ],
+     "total": 277,
+     "money": 496707
+    },
+    {
+     "place": "T10",
+     "name": "Patrick Reed",
+     "wiki": "Patrick Reed",
+     "amateur": false,
+     "rounds": [
+      68,
+      72,
+      67,
+      70
+     ],
+     "total": 277,
+     "money": 496707
+    },
+    {
+     "place": "T10",
+     "name": "Justin Rose",
+     "wiki": "Justin Rose",
+     "amateur": false,
+     "rounds": [
+      70,
+      73,
+      65,
+      69
+     ],
+     "total": 277,
+     "money": 496707
+    },
+    {
+     "place": "T14",
+     "name": "Matt Fitzpatrick",
+     "wiki": "Matt Fitzpatrick",
+     "amateur": false,
+     "rounds": [
+      70,
+      72,
+      71,
+      65
+     ],
+     "total": 278,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Max Greyserman",
+     "wiki": "Max Greyserman",
+     "amateur": false,
+     "rounds": [
+      68,
+      69,
+      71,
+      70
+     ],
+     "total": 278,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Ben Griffin",
+     "wiki": "Ben Griffin (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      70,
+      67,
+      70
+     ],
+     "total": 278,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Scottie Scheffler",
+     "wiki": "Scottie Scheffler",
+     "amateur": false,
+     "rounds": [
+      67,
+      71,
+      71,
+      69
+     ],
+     "total": 278,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Pádraig Harrington",
+     "wiki": "Pádraig Harrington",
+     "amateur": false,
+     "rounds": [
+      74,
+      69,
+      67,
+      69
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Stephan Jäger",
+     "wiki": "Stephan Jäger",
+     "amateur": false,
+     "rounds": [
+      67,
+      70,
+      73,
+      69
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Min Woo Lee",
+     "wiki": "Min Woo Lee",
+     "amateur": false,
+     "rounds": [
+      67,
+      70,
+      71,
+      71
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Maverick McNealy",
+     "wiki": "Maverick McNealy",
+     "amateur": false,
+     "rounds": [
+      69,
+      67,
+      71,
+      72
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Joaquín Niemann",
+     "wiki": "Joaquín Niemann",
+     "amateur": false,
+     "rounds": [
+      69,
+      73,
+      66,
+      71
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "David Puig",
+     "wiki": "David Puig",
+     "amateur": false,
+     "rounds": [
+      71,
+      67,
+      71,
+      70
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T14",
+     "name": "Jordan Spieth",
+     "wiki": "Jordan Spieth",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      70,
+      68
+     ],
+     "total": 279,
+     "money": 364762
+    },
+    {
+     "place": "T26",
+     "name": "Sam Burns",
+     "wiki": "Sam Burns",
+     "amateur": false,
+     "rounds": [
+      70,
+      72,
+      67,
+      71
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Bud Cauley",
+     "wiki": "Bud Cauley",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      67,
+      72
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Daniel Hillier",
+     "wiki": "Daniel Hillier",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      70,
+      70
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Tom Hoge",
+     "wiki": "Tom Hoge",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      68,
+      70
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Hideki Matsuyama",
+     "wiki": "Hideki Matsuyama",
+     "amateur": false,
+     "rounds": [
+      70,
+      67,
+      71,
+      72
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Alex Norén",
+     "wiki": "Alex Norén",
+     "amateur": false,
+     "rounds": [
+      71,
+      73,
+      70,
+      66
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Andrew Novak",
+     "wiki": "Andrew Novak",
+     "amateur": false,
+     "rounds": [
+      69,
+      70,
+      71,
+      70
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Nick Taylor",
+     "wiki": "Nick Taylor (golfer)",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      65,
+      74
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T26",
+     "name": "Cameron Young",
+     "wiki": "Cameron Young",
+     "amateur": false,
+     "rounds": [
+      71,
+      67,
+      72,
+      70
+     ],
+     "total": 280,
+     "money": 125523
+    },
+    {
+     "place": "T35",
+     "name": "Daniel Berger",
+     "wiki": "Daniel Berger (golfer)",
+     "amateur": false,
+     "rounds": [
+      74,
+      70,
+      69,
+      68
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Christiaan Bezuidenhout",
+     "wiki": "Christiaan Bezuidenhout",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      70,
+      67
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Patrick Cantlay",
+     "wiki": "Patrick Cantlay",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      74,
+      68
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Ryan Fox",
+     "wiki": "Ryan Fox",
+     "amateur": false,
+     "rounds": [
+      70,
+      70,
+      72,
+      69
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Ryo Hisatsune",
+     "wiki": "Ryo Hisatsune",
+     "amateur": false,
+     "rounds": [
+      67,
+      73,
+      73,
+      68
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Martin Kaymer",
+     "wiki": "Martin Kaymer",
+     "amateur": false,
+     "rounds": [
+      67,
+      75,
+      66,
+      73
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Kim Si-woo",
+     "wiki": "Kim Si-woo",
+     "amateur": false,
+     "rounds": [
+      71,
+      67,
+      72,
+      71
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Li Haotong",
+     "wiki": "Li Haotong",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      71,
+      70
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T35",
+     "name": "Aldrich Potgieter",
+     "wiki": "Aldrich Potgieter",
+     "amateur": false,
+     "rounds": [
+      67,
+      70,
+      73,
+      71
+     ],
+     "total": 281,
+     "money": 78805
+    },
+    {
+     "place": "T44",
+     "name": "Chandler Blanchet",
+     "wiki": "Chandler Blanchet",
+     "amateur": false,
+     "rounds": [
+      69,
+      73,
+      70,
+      70
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Nicolai Højgaard",
+     "wiki": "Nicolai Højgaard",
+     "amateur": false,
+     "rounds": [
+      69,
+      75,
+      66,
+      72
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Dustin Johnson",
+     "wiki": "Dustin Johnson",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      68,
+      72
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Michael Kim",
+     "wiki": "Michael Kim (golfer)",
+     "amateur": false,
+     "rounds": [
+      73,
+      70,
+      67,
+      72
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Chris Kirk",
+     "wiki": "Chris Kirk",
+     "amateur": false,
+     "rounds": [
+      73,
+      70,
+      65,
+      74
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Shane Lowry",
+     "wiki": "Shane Lowry",
+     "amateur": false,
+     "rounds": [
+      68,
+      76,
+      70,
+      68
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Denny McCarthy",
+     "wiki": "Denny McCarthy",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      70,
+      70
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Taylor Pendrith",
+     "wiki": "Taylor Pendrith",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      67,
+      71
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Kristoffer Reitan",
+     "wiki": "Kristoffer Reitan",
+     "amateur": false,
+     "rounds": [
+      71,
+      72,
+      65,
+      74
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Jhonattan Vegas",
+     "wiki": "Jhonattan Vegas",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      69,
+      69
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T44",
+     "name": "Matt Wallace",
+     "wiki": "Matt Wallace (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      72,
+      68
+     ],
+     "total": 282,
+     "money": 50348
+    },
+    {
+     "place": "T55",
+     "name": "Corey Conners",
+     "wiki": "Corey Conners",
+     "amateur": false,
+     "rounds": [
+      68,
+      73,
+      72,
+      70
+     ],
+     "total": 283,
+     "money": 34186
+    },
+    {
+     "place": "T55",
+     "name": "Brooks Koepka",
+     "wiki": "Brooks Koepka",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      68,
+      74
+     ],
+     "total": 283,
+     "money": 34186
+    },
+    {
+     "place": "T55",
+     "name": "Mikael Lindberg",
+     "wiki": "Mikael Lindberg",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      67,
+      74
+     ],
+     "total": 283,
+     "money": 34186
+    },
+    {
+     "place": "T55",
+     "name": "Collin Morikawa",
+     "wiki": "Collin Morikawa",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      74,
+      68
+     ],
+     "total": 283,
+     "money": 34186
+    },
+    {
+     "place": "T55",
+     "name": "Andrew Putnam",
+     "wiki": "Andrew Putnam",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      70,
+      73
+     ],
+     "total": 283,
+     "money": 34186
+    },
+    {
+     "place": "T60",
+     "name": "Rickie Fowler",
+     "wiki": "Rickie Fowler",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      68,
+      75
+     ],
+     "total": 284,
+     "money": 29218
+    },
+    {
+     "place": "T60",
+     "name": "Brian Harman",
+     "wiki": "Brian Harman",
+     "amateur": false,
+     "rounds": [
+      70,
+      73,
+      66,
+      75
+     ],
+     "total": 284,
+     "money": 29218
+    },
+    {
+     "place": "T60",
+     "name": "Rico Hoey",
+     "wiki": "Rico Hoey",
+     "amateur": false,
+     "rounds": [
+      70,
+      70,
+      71,
+      73
+     ],
+     "total": 284,
+     "money": 29218
+    },
+    {
+     "place": "T60",
+     "name": "Sahith Theegala",
+     "wiki": "Sahith Theegala",
+     "amateur": false,
+     "rounds": [
+      68,
+      73,
+      72,
+      71
+     ],
+     "total": 284,
+     "money": 29218
+    },
+    {
+     "place": "T60",
+     "name": "Sami Välimäki",
+     "wiki": "Sami Välimäki",
+     "amateur": false,
+     "rounds": [
+      73,
+      70,
+      71,
+      70
+     ],
+     "total": 284,
+     "money": 29218
+    },
+    {
+     "place": "T65",
+     "name": "Jason Day",
+     "wiki": "Jason Day",
+     "amateur": false,
+     "rounds": [
+      69,
+      70,
+      75,
+      72
+     ],
+     "total": 286,
+     "money": 26900
+    },
+    {
+     "place": "T65",
+     "name": "Rasmus Højgaard",
+     "wiki": "Rasmus Højgaard",
+     "amateur": false,
+     "rounds": [
+      72,
+      71,
+      71,
+      72
+     ],
+     "total": 286,
+     "money": 26900
+    },
+    {
+     "place": "T65",
+     "name": "Casey Jarvis",
+     "wiki": "Casey Jarvis",
+     "amateur": false,
+     "rounds": [
+      70,
+      72,
+      78,
+      66
+     ],
+     "total": 286,
+     "money": 26900
+    },
+    {
+     "place": "T65",
+     "name": "Keith Mitchell",
+     "wiki": "Keith Mitchell (golfer)",
+     "amateur": false,
+     "rounds": [
+      73,
+      69,
+      71,
+      73
+     ],
+     "total": 286,
+     "money": 26900
+    },
+    {
+     "place": "T65",
+     "name": "Sam Stevens",
+     "wiki": "Sam Stevens (golfer)",
+     "amateur": false,
+     "rounds": [
+      69,
+      73,
+      71,
+      73
+     ],
+     "total": 286,
+     "money": 26900
+    },
+    {
+     "place": "T70",
+     "name": "Luke Donald",
+     "wiki": "Luke Donald",
+     "amateur": false,
+     "rounds": [
+      71,
+      73,
+      74,
+      69
+     ],
+     "total": 287,
+     "money": 25070
+    },
+    {
+     "place": "T70",
+     "name": "Ryan Gerard",
+     "wiki": "Ryan Gerard",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      73,
+      73
+     ],
+     "total": 287,
+     "money": 25070
+    },
+    {
+     "place": "T70",
+     "name": "Kazuki Higa",
+     "wiki": "Kazuki Higa",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      70,
+      75
+     ],
+     "total": 287,
+     "money": 25070
+    },
+    {
+     "place": "T70",
+     "name": "William Mouw",
+     "wiki": "William Mouw",
+     "amateur": false,
+     "rounds": [
+      74,
+      70,
+      70,
+      73
+     ],
+     "total": 287,
+     "money": 25070
+    },
+    {
+     "place": "T70",
+     "name": "John Parry",
+     "wiki": "John Parry (golfer)",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      70,
+      73
+     ],
+     "total": 287,
+     "money": 25070
+    },
+    {
+     "place": "T75",
+     "name": "Dan Brown",
+     "wiki": "Dan Brown (golfer)",
+     "amateur": false,
+     "rounds": [
+      68,
+      75,
+      70,
+      75
+     ],
+     "total": 288,
+     "money": 24192
+    },
+    {
+     "place": "T75",
+     "name": "Alex Fitzpatrick",
+     "wiki": "Alex Fitzpatrick",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      72,
+      74
+     ],
+     "total": 288,
+     "money": 24192
+    },
+    {
+     "place": "T75",
+     "name": "Rasmus Neergaard-Petersen",
+     "wiki": "Rasmus Neergaard-Petersen",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      71,
+      73
+     ],
+     "total": 288,
+     "money": 24192
+    },
+    {
+     "place": "T75",
+     "name": "Elvis Smylie",
+     "wiki": "Elvis Smylie",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      73,
+      71
+     ],
+     "total": 288,
+     "money": 24192
+    },
+    {
+     "place": "79",
+     "name": "Johnny Keefer",
+     "wiki": "Johnny Keefer",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      69,
+      76
+     ],
+     "total": 289,
+     "money": 23970
+    },
+    {
+     "place": "80",
+     "name": "Ben Kern",
+     "wiki": "Ben Kern",
+     "amateur": false,
+     "rounds": [
+      74,
+      67,
+      77,
+      72
+     ],
+     "total": 290,
+     "money": 23930
+    },
+    {
+     "place": "81",
+     "name": "Michael Brennan",
+     "wiki": "Michael Brennan (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      69,
+      78
+     ],
+     "total": 291,
+     "money": 23910
+    },
+    {
+     "place": "82",
+     "name": "Brian Campbell",
+     "wiki": "Brian Campbell (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      82,
+      72
+     ],
+     "total": 298,
+     "money": 23900
+    }
+   ]
+  },
+  {
+   "key": "us-open",
+   "name": "US Open",
+   "year": 2026,
+   "dates": "June 18–21, 2026",
+   "course": "Shinnecock Hills Golf Club",
+   "location": "Southampton, New York",
+   "par": 70,
+   "yardage": 7372,
+   "purse": 22500000,
+   "source": "https://en.wikipedia.org/wiki/2026_U.S._Open_%28golf%29",
+   "players": [
+    {
+     "place": "1",
+     "name": "Wyndham Clark",
+     "wiki": "Wyndham Clark",
+     "amateur": false,
+     "rounds": [
+      64,
+      69,
+      70,
+      73
+     ],
+     "total": 276,
+     "money": 4500000
+    },
+    {
+     "place": "2",
+     "name": "Sam Burns",
+     "wiki": "Sam Burns",
+     "amateur": false,
+     "rounds": [
+      71,
+      68,
+      71,
+      67
+     ],
+     "total": 277,
+     "money": 2430000
+    },
+    {
+     "place": "3",
+     "name": "Tom Kim",
+     "wiki": "Tom Kim",
+     "amateur": false,
+     "rounds": [
+      70,
+      67,
+      72,
+      70
+     ],
+     "total": 279,
+     "money": 1532530
+    },
+    {
+     "place": "T4",
+     "name": "Keith Mitchell",
+     "wiki": "Keith Mitchell (golfer)",
+     "amateur": false,
+     "rounds": [
+      70,
+      70,
+      70,
+      70
+     ],
+     "total": 280,
+     "money": 920882
+    },
+    {
+     "place": "T4",
+     "name": "J. T. Poston",
+     "wiki": "J. T. Poston",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      71,
+      67
+     ],
+     "total": 280,
+     "money": 920882
+    },
+    {
+     "place": "T4",
+     "name": "Scottie Scheffler",
+     "wiki": "Scottie Scheffler",
+     "amateur": false,
+     "rounds": [
+      72,
+      68,
+      69,
+      71
+     ],
+     "total": 280,
+     "money": 920882
+    },
+    {
+     "place": "T7",
+     "name": "Tyrrell Hatton",
+     "wiki": "Tyrrell Hatton",
+     "amateur": false,
+     "rounds": [
+      74,
+      68,
+      72,
+      67
+     ],
+     "total": 281,
+     "money": 617090
+    },
+    {
+     "place": "T7",
+     "name": "Joaquín Niemann",
+     "wiki": "Joaquín Niemann",
+     "amateur": false,
+     "rounds": [
+      78,
+      65,
+      72,
+      66
+     ],
+     "total": 281,
+     "money": 617090
+    },
+    {
+     "place": "T7",
+     "name": "Sam Stevens",
+     "wiki": "Sam Stevens (golfer)",
+     "amateur": false,
+     "rounds": [
+      68,
+      69,
+      72,
+      72
+     ],
+     "total": 281,
+     "money": 617090
+    },
+    {
+     "place": "T7",
+     "name": "Gary Woodland",
+     "wiki": "Gary Woodland",
+     "amateur": false,
+     "rounds": [
+      67,
+      73,
+      73,
+      68
+     ],
+     "total": 281,
+     "money": 617090
+    },
+    {
+     "place": "T11",
+     "name": "Tommy Fleetwood",
+     "wiki": "Tommy Fleetwood",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      70,
+      71
+     ],
+     "total": 282,
+     "money": 405862
+    },
+    {
+     "place": "T11",
+     "name": "John Parry",
+     "wiki": "John Parry (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      71,
+      69
+     ],
+     "total": 282,
+     "money": 405862
+    },
+    {
+     "place": "T11",
+     "name": "Aaron Rai",
+     "wiki": "Aaron Rai",
+     "amateur": false,
+     "rounds": [
+      74,
+      67,
+      72,
+      69
+     ],
+     "total": 282,
+     "money": 405862
+    },
+    {
+     "place": "T11",
+     "name": "Justin Rose",
+     "wiki": "Justin Rose",
+     "amateur": false,
+     "rounds": [
+      71,
+      70,
+      73,
+      68
+     ],
+     "total": 282,
+     "money": 405862
+    },
+    {
+     "place": "T11",
+     "name": "Xander Schauffele",
+     "wiki": "Xander Schauffele",
+     "amateur": false,
+     "rounds": [
+      71,
+      66,
+      73,
+      72
+     ],
+     "total": 282,
+     "money": 405862
+    },
+    {
+     "place": "T11",
+     "name": "Sahith Theegala",
+     "wiki": "Sahith Theegala",
+     "amateur": false,
+     "rounds": [
+      72,
+      67,
+      70,
+      73
+     ],
+     "total": 282,
+     "money": 405862
+    },
+    {
+     "place": "T17",
+     "name": "Ludvig Åberg",
+     "wiki": "Ludvig Åberg",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      76,
+      66
+     ],
+     "total": 283,
+     "money": 280966
+    },
+    {
+     "place": "T17",
+     "name": "Akshay Bhatia",
+     "wiki": "Akshay Bhatia",
+     "amateur": false,
+     "rounds": [
+      70,
+      70,
+      73,
+      70
+     ],
+     "total": 283,
+     "money": 280966
+    },
+    {
+     "place": "T17",
+     "name": "Ben Griffin",
+     "wiki": "Ben Griffin (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      71,
+      69
+     ],
+     "total": 283,
+     "money": 280966
+    },
+    {
+     "place": "T17",
+     "name": "Collin Morikawa",
+     "wiki": "Collin Morikawa",
+     "amateur": false,
+     "rounds": [
+      73,
+      65,
+      73,
+      72
+     ],
+     "total": 283,
+     "money": 280966
+    },
+    {
+     "place": "T17",
+     "name": "Justin Thomas",
+     "wiki": "Justin Thomas",
+     "amateur": false,
+     "rounds": [
+      71,
+      68,
+      75,
+      69
+     ],
+     "total": 283,
+     "money": 280966
+    },
+    {
+     "place": "22",
+     "name": "Matt Fitzpatrick",
+     "wiki": "Matt Fitzpatrick",
+     "amateur": false,
+     "rounds": [
+      67,
+      70,
+      74,
+      73
+     ],
+     "total": 284,
+     "money": 230220
+    },
+    {
+     "place": "T23",
+     "name": "Corey Conners",
+     "wiki": "Corey Conners",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      71,
+      73
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Pierceson Coody",
+     "wiki": "Pierceson Coody",
+     "amateur": false,
+     "rounds": [
+      72,
+      71,
+      71,
+      71
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Ryder Cowan",
+     "wiki": "Ryder Cowan",
+     "amateur": true,
+     "rounds": [
+      68,
+      72,
+      72,
+      73
+     ],
+     "total": 285,
+     "money": 0
+    },
+    {
+     "place": "T23",
+     "name": "Alex Fitzpatrick",
+     "wiki": "Alex Fitzpatrick",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      72,
+      73
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Ryan Fox",
+     "wiki": "Ryan Fox",
+     "amateur": false,
+     "rounds": [
+      70,
+      73,
+      74,
+      68
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Emiliano Grillo",
+     "wiki": "Emiliano Grillo",
+     "amateur": false,
+     "rounds": [
+      73,
+      70,
+      67,
+      75
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Ben James",
+     "wiki": "Ben James",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      77,
+      67
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Ben Kohles",
+     "wiki": "Ben Kohles",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      74,
+      70
+     ],
+     "total": 285,
+     "money": 181101
+    },
+    {
+     "place": "T23",
+     "name": "Jackson Koivun",
+     "wiki": "Jackson Koivun",
+     "amateur": true,
+     "rounds": [
+      72,
+      71,
+      74,
+      68
+     ],
+     "total": 285,
+     "money": 0
+    },
+    {
+     "place": "T32",
+     "name": "Zac Blair",
+     "wiki": "Zac Blair",
+     "amateur": false,
+     "rounds": [
+      71,
+      70,
+      72,
+      73
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T32",
+     "name": "Keegan Bradley",
+     "wiki": "Keegan Bradley",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      71,
+      74
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T32",
+     "name": "Brian Harman",
+     "wiki": "Brian Harman",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      73,
+      73
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T32",
+     "name": "Dustin Johnson",
+     "wiki": "Dustin Johnson",
+     "amateur": false,
+     "rounds": [
+      66,
+      77,
+      71,
+      72
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T32",
+     "name": "Max McGreevy",
+     "wiki": "Max McGreevy",
+     "amateur": false,
+     "rounds": [
+      68,
+      73,
+      73,
+      72
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T32",
+     "name": "Rory McIlroy",
+     "wiki": "Rory McIlroy",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      73,
+      73
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T32",
+     "name": "Maverick McNealy",
+     "wiki": "Maverick McNealy",
+     "amateur": false,
+     "rounds": [
+      72,
+      68,
+      73,
+      73
+     ],
+     "total": 286,
+     "money": 128756
+    },
+    {
+     "place": "T39",
+     "name": "Jacob Bridgeman",
+     "wiki": "Jacob Bridgeman",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      74,
+      69
+     ],
+     "total": 287,
+     "money": 101859
+    },
+    {
+     "place": "T39",
+     "name": "Johnny Keefer",
+     "wiki": "Johnny Keefer",
+     "amateur": false,
+     "rounds": [
+      71,
+      70,
+      76,
+      70
+     ],
+     "total": 287,
+     "money": 101859
+    },
+    {
+     "place": "T39",
+     "name": "Robert MacIntyre",
+     "wiki": "Robert MacIntyre",
+     "amateur": false,
+     "rounds": [
+      70,
+      74,
+      73,
+      70
+     ],
+     "total": 287,
+     "money": 101859
+    },
+    {
+     "place": "T39",
+     "name": "Miles Russell",
+     "wiki": "Miles Russell (golfer)",
+     "amateur": true,
+     "rounds": [
+      72,
+      71,
+      74,
+      70
+     ],
+     "total": 287,
+     "money": 0
+    },
+    {
+     "place": "T43",
+     "name": "Michael Brennan",
+     "wiki": "Michael Brennan (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      71,
+      73,
+      72
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Laurie Canter",
+     "wiki": "Laurie Canter",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      71,
+      73
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Chris Gotterup",
+     "wiki": "Chris Gotterup",
+     "amateur": false,
+     "rounds": [
+      75,
+      69,
+      73,
+      71
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Max Greyserman",
+     "wiki": "Max Greyserman",
+     "amateur": false,
+     "rounds": [
+      69,
+      73,
+      76,
+      70
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Harry Higgs",
+     "wiki": "Harry Higgs",
+     "amateur": false,
+     "rounds": [
+      71,
+      68,
+      77,
+      72
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Ryo Hisatsune",
+     "wiki": "Ryo Hisatsune",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      73,
+      74
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Im Sung-jae",
+     "wiki": "Im Sung-jae",
+     "amateur": false,
+     "rounds": [
+      74,
+      68,
+      71,
+      75
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Michael Kim",
+     "wiki": "Michael Kim (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      72,
+      70,
+      75
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Niklas Nørgaard",
+     "wiki": "Niklas Nørgaard",
+     "amateur": false,
+     "rounds": [
+      71,
+      70,
+      73,
+      74
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T43",
+     "name": "Cameron Young",
+     "wiki": "Cameron Young",
+     "amateur": false,
+     "rounds": [
+      72,
+      70,
+      73,
+      73
+     ],
+     "total": 288,
+     "money": 72592
+    },
+    {
+     "place": "T53",
+     "name": "Adrien Dumont de Chassart",
+     "wiki": "Adrien Dumont de Chassart",
+     "amateur": false,
+     "rounds": [
+      71,
+      71,
+      77,
+      70
+     ],
+     "total": 289,
+     "money": 51467
+    },
+    {
+     "place": "T53",
+     "name": "Ángel Hidalgo",
+     "wiki": "Ángel Hidalgo",
+     "amateur": false,
+     "rounds": [
+      69,
+      74,
+      74,
+      72
+     ],
+     "total": 289,
+     "money": 51467
+    },
+    {
+     "place": "T53",
+     "name": "Kurt Kitayama",
+     "wiki": "Kurt Kitayama",
+     "amateur": false,
+     "rounds": [
+      74,
+      68,
+      76,
+      71
+     ],
+     "total": 289,
+     "money": 51467
+    },
+    {
+     "place": "T56",
+     "name": "Bud Cauley",
+     "wiki": "Bud Cauley",
+     "amateur": false,
+     "rounds": [
+      72,
+      72,
+      72,
+      74
+     ],
+     "total": 290,
+     "money": 48625
+    },
+    {
+     "place": "T56",
+     "name": "Nico Echavarría",
+     "wiki": "Nico Echavarría",
+     "amateur": false,
+     "rounds": [
+      71,
+      73,
+      75,
+      71
+     ],
+     "total": 290,
+     "money": 48625
+    },
+    {
+     "place": "T56",
+     "name": "Marek Fleming",
+     "wiki": "Marek Fleming",
+     "amateur": true,
+     "rounds": [
+      72,
+      72,
+      74,
+      72
+     ],
+     "total": 290,
+     "money": 0
+    },
+    {
+     "place": "T56",
+     "name": "Jordan Spieth",
+     "wiki": "Jordan Spieth",
+     "amateur": false,
+     "rounds": [
+      73,
+      70,
+      73,
+      74
+     ],
+     "total": 290,
+     "money": 48625
+    },
+    {
+     "place": "T56",
+     "name": "Peter Uihlein",
+     "wiki": "Peter Uihlein",
+     "amateur": false,
+     "rounds": [
+      74,
+      79,
+      80,
+      66
+     ],
+     "total": 290,
+     "money": 48625
+    },
+    {
+     "place": "T61",
+     "name": "Spencer Tibbits",
+     "wiki": "Spencer Tibbits",
+     "amateur": false,
+     "rounds": [
+      68,
+      74,
+      76,
+      73
+     ],
+     "total": 291,
+     "money": 47242
+    },
+    {
+     "place": "T61",
+     "name": "Jackson Van Paris",
+     "wiki": "Jackson Van Paris",
+     "amateur": false,
+     "rounds": [
+      70,
+      72,
+      76,
+      73
+     ],
+     "total": 291,
+     "money": 47242
+    },
+    {
+     "place": "T63",
+     "name": "Eric Lee",
+     "wiki": "Eric Lee (golfer)",
+     "amateur": true,
+     "rounds": [
+      74,
+      70,
+      78,
+      71
+     ],
+     "total": 293,
+     "money": 0
+    },
+    {
+     "place": "T63",
+     "name": "Caleb Surratt",
+     "wiki": "Caleb Surratt",
+     "amateur": false,
+     "rounds": [
+      75,
+      69,
+      75,
+      74
+     ],
+     "total": 293,
+     "money": 46551
+    },
+    {
+     "place": "T65",
+     "name": "Russell Henley",
+     "wiki": "Russell Henley",
+     "amateur": false,
+     "rounds": [
+      70,
+      73,
+      80,
+      71
+     ],
+     "total": 294,
+     "money": 44938
+    },
+    {
+     "place": "T65",
+     "name": "Hideki Matsuyama",
+     "wiki": "Hideki Matsuyama",
+     "amateur": false,
+     "rounds": [
+      71,
+      73,
+      77,
+      73
+     ],
+     "total": 294,
+     "money": 44938
+    },
+    {
+     "place": "T65",
+     "name": "William Mouw",
+     "wiki": "William Mouw",
+     "amateur": false,
+     "rounds": [
+      70,
+      70,
+      74,
+      80
+     ],
+     "total": 294,
+     "money": 44938
+    },
+    {
+     "place": "T65",
+     "name": "James Nicholas",
+     "wiki": "James Nicholas (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      72,
+      82,
+      69
+     ],
+     "total": 294,
+     "money": 44938
+    },
+    {
+     "place": "T65",
+     "name": "Andrew Putnam",
+     "wiki": "Andrew Putnam",
+     "amateur": false,
+     "rounds": [
+      74,
+      68,
+      74,
+      78
+     ],
+     "total": 294,
+     "money": 44938
+    },
+    {
+     "place": "T65",
+     "name": "Neal Shipley",
+     "wiki": "Neal Shipley",
+     "amateur": false,
+     "rounds": [
+      71,
+      73,
+      77,
+      73
+     ],
+     "total": 294,
+     "money": 44938
+    },
+    {
+     "place": "71",
+     "name": "Patrick Rodgers",
+     "wiki": "Patrick Rodgers",
+     "amateur": false,
+     "rounds": [
+      72,
+      71,
+      80,
+      74
+     ],
+     "total": 297,
+     "money": 43324
+    },
+    {
+     "place": "72",
+     "name": "Dylan Wu",
+     "wiki": "Dylan Wu",
+     "amateur": false,
+     "rounds": [
+      73,
+      71,
+      82,
+      72
+     ],
+     "total": 298,
+     "money": 42858
+    }
+   ]
+  },
+  {
+   "key": "the-open",
+   "name": "The Open",
+   "year": 2026,
+   "dates": "16–19 July 2026",
+   "course": "Royal Birkdale Golf Club",
+   "location": "Southport, Merseyside, England",
+   "par": 70,
+   "yardage": 7223,
+   "purse": 17750000,
+   "source": "https://en.wikipedia.org/wiki/2026_Open_Championship",
+   "players": [
+    {
+     "place": "1",
+     "name": "Ryan Fox",
+     "wiki": "Ryan Fox",
+     "amateur": false,
+     "rounds": [
+      72,
+      68,
+      62,
+      68
+     ],
+     "total": 270,
+     "money": 3200000
+    },
+    {
+     "place": "2",
+     "name": "Cameron Young",
+     "wiki": "Cameron Young",
+     "amateur": false,
+     "rounds": [
+      67,
+      67,
+      73,
+      64
+     ],
+     "total": 271,
+     "money": 1842000
+    },
+    {
+     "place": "3",
+     "name": "Sam Burns",
+     "wiki": "Sam Burns",
+     "amateur": false,
+     "rounds": [
+      73,
+      62,
+      65,
+      72
+     ],
+     "total": 272,
+     "money": 1181000
+    },
+    {
+     "place": "T4",
+     "name": "Tommy Fleetwood",
+     "wiki": "Tommy Fleetwood",
+     "amateur": false,
+     "rounds": [
+      69,
+      67,
+      69,
+      68
+     ],
+     "total": 273,
+     "money": 827500
+    },
+    {
+     "place": "T4",
+     "name": "Scottie Scheffler",
+     "wiki": "Scottie Scheffler",
+     "amateur": false,
+     "rounds": [
+      68,
+      68,
+      70,
+      67
+     ],
+     "total": 273,
+     "money": 827500
+    },
+    {
+     "place": "T6",
+     "name": "Lucas Herbert",
+     "wiki": "Lucas Herbert",
+     "amateur": false,
+     "rounds": [
+      70,
+      62,
+      71,
+      71
+     ],
+     "total": 274,
+     "money": 550883
+    },
+    {
+     "place": "T6",
+     "name": "Casey Jarvis",
+     "wiki": "Casey Jarvis",
+     "amateur": false,
+     "rounds": [
+      73,
+      67,
+      68,
+      66
+     ],
+     "total": 274,
+     "money": 550883
+    },
+    {
+     "place": "T6",
+     "name": "Kim Si-woo",
+     "wiki": "Kim Si-woo",
+     "amateur": false,
+     "rounds": [
+      68,
+      67,
+      67,
+      72
+     ],
+     "total": 274,
+     "money": 550883
+    },
+    {
+     "place": "T9",
+     "name": "Ludvig Åberg",
+     "wiki": "Ludvig Åberg",
+     "amateur": false,
+     "rounds": [
+      71,
+      66,
+      67,
+      71
+     ],
+     "total": 275,
+     "money": 336380
+    },
+    {
+     "place": "T9",
+     "name": "Ryan Gerard",
+     "wiki": "Ryan Gerard",
+     "amateur": false,
+     "rounds": [
+      67,
+      67,
+      69,
+      72
+     ],
+     "total": 275,
+     "money": 336380
+    },
+    {
+     "place": "T9",
+     "name": "Russell Henley",
+     "wiki": "Russell Henley",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      68,
+      66
+     ],
+     "total": 275,
+     "money": 336380
+    },
+    {
+     "place": "T9",
+     "name": "Rasmus Neergaard-Petersen",
+     "wiki": "Rasmus Neergaard-Petersen",
+     "amateur": false,
+     "rounds": [
+      72,
+      66,
+      67,
+      70
+     ],
+     "total": 275,
+     "money": 336380
+    },
+    {
+     "place": "T9",
+     "name": "Adam Scott",
+     "wiki": "Adam Scott (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      66,
+      71,
+      66
+     ],
+     "total": 275,
+     "money": 336380
+    },
+    {
+     "place": "T14",
+     "name": "Corey Conners",
+     "wiki": "Corey Conners",
+     "amateur": false,
+     "rounds": [
+      71,
+      67,
+      71,
+      67
+     ],
+     "total": 276,
+     "money": 234325
+    },
+    {
+     "place": "T14",
+     "name": "Bryson DeChambeau",
+     "wiki": "Bryson DeChambeau",
+     "amateur": false,
+     "rounds": [
+      67,
+      68,
+      69,
+      72
+     ],
+     "total": 276,
+     "money": 234325
+    },
+    {
+     "place": "T14",
+     "name": "Im Sung-jae",
+     "wiki": "Im Sung-jae",
+     "amateur": false,
+     "rounds": [
+      66,
+      72,
+      69,
+      69
+     ],
+     "total": 276,
+     "money": 234325
+    },
+    {
+     "place": "T14",
+     "name": "Hideki Matsuyama",
+     "wiki": "Hideki Matsuyama",
+     "amateur": false,
+     "rounds": [
+      72,
+      67,
+      67,
+      70
+     ],
+     "total": 276,
+     "money": 234325
+    },
+    {
+     "place": "T18",
+     "name": "Dan Brown",
+     "wiki": "Dan Brown (golfer)",
+     "amateur": false,
+     "rounds": [
+      66,
+      71,
+      68,
+      71
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Bud Cauley",
+     "wiki": "Bud Cauley",
+     "amateur": false,
+     "rounds": [
+      68,
+      68,
+      73,
+      68
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Rickie Fowler",
+     "wiki": "Rickie Fowler",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      71,
+      66
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Chris Gotterup",
+     "wiki": "Chris Gotterup",
+     "amateur": false,
+     "rounds": [
+      70,
+      68,
+      72,
+      67
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Alex Norén",
+     "wiki": "Alex Norén",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      69,
+      68
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Marco Penge",
+     "wiki": "Marco Penge",
+     "amateur": false,
+     "rounds": [
+      72,
+      68,
+      69,
+      68
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Collin Morikawa",
+     "wiki": "Collin Morikawa",
+     "amateur": false,
+     "rounds": [
+      68,
+      70,
+      70,
+      69
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Kristoffer Reitan",
+     "wiki": "Kristoffer Reitan",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      68,
+      69
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Xander Schauffele",
+     "wiki": "Xander Schauffele",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      66,
+      71
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T18",
+     "name": "Jordan Smith",
+     "wiki": "Jordan Smith (golfer)",
+     "amateur": false,
+     "rounds": [
+      68,
+      70,
+      70,
+      69
+     ],
+     "total": 277,
+     "money": 164575
+    },
+    {
+     "place": "T28",
+     "name": "Jacob Bridgeman",
+     "wiki": "Jacob Bridgeman",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      68,
+      71
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Patrick Cantlay",
+     "wiki": "Patrick Cantlay",
+     "amateur": false,
+     "rounds": [
+      71,
+      68,
+      71,
+      68
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Pierceson Coody",
+     "wiki": "Pierceson Coody",
+     "amateur": false,
+     "rounds": [
+      67,
+      70,
+      72,
+      69
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Max Homa",
+     "wiki": "Max Homa",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      67,
+      71
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Cameron John",
+     "wiki": "Cameron John (golfer)",
+     "amateur": false,
+     "rounds": [
+      70,
+      67,
+      69,
+      72
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Kazuma Kobori",
+     "wiki": "Kazuma Kobori",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      67,
+      72
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Brooks Koepka",
+     "wiki": "Brooks Koepka",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      69,
+      68
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Shane Lowry",
+     "wiki": "Shane Lowry",
+     "amateur": false,
+     "rounds": [
+      69,
+      68,
+      69,
+      72
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Robert MacIntyre",
+     "wiki": "Robert MacIntyre",
+     "amateur": false,
+     "rounds": [
+      67,
+      69,
+      71,
+      71
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Victor Perez",
+     "wiki": "Victor Perez (golfer)",
+     "amateur": false,
+     "rounds": [
+      68,
+      69,
+      73,
+      68
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "John Parry",
+     "wiki": "John Parry (golfer)",
+     "amateur": false,
+     "rounds": [
+      71,
+      68,
+      73,
+      66
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T28",
+     "name": "Jackson Suber",
+     "wiki": "Jackson Suber",
+     "amateur": false,
+     "rounds": [
+      65,
+      69,
+      70,
+      74
+     ],
+     "total": 278,
+     "money": 102817
+    },
+    {
+     "place": "T40",
+     "name": "Thomas Detry",
+     "wiki": "Thomas Detry",
+     "amateur": false,
+     "rounds": [
+      67,
+      69,
+      74,
+      69
+     ],
+     "total": 279,
+     "money": 69750
+    },
+    {
+     "place": "T40",
+     "name": "Kurt Kitayama",
+     "wiki": "Kurt Kitayama",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      70,
+      69
+     ],
+     "total": 279,
+     "money": 69750
+    },
+    {
+     "place": "T40",
+     "name": "Rory McIlroy",
+     "wiki": "Rory McIlroy",
+     "amateur": false,
+     "rounds": [
+      72,
+      67,
+      69,
+      71
+     ],
+     "total": 279,
+     "money": 69750
+    },
+    {
+     "place": "T40",
+     "name": "J. J. Spaun",
+     "wiki": "J. J. Spaun",
+     "amateur": false,
+     "rounds": [
+      70,
+      67,
+      73,
+      69
+     ],
+     "total": 279,
+     "money": 69750
+    },
+    {
+     "place": "T40",
+     "name": "Michael Thorbjornsen",
+     "wiki": "Michael Thorbjornsen",
+     "amateur": false,
+     "rounds": [
+      70,
+      68,
+      71,
+      70
+     ],
+     "total": 279,
+     "money": 69750
+    },
+    {
+     "place": "T40",
+     "name": "Matt Wallace",
+     "wiki": "Matt Wallace (golfer)",
+     "amateur": false,
+     "rounds": [
+      69,
+      67,
+      72,
+      71
+     ],
+     "total": 279,
+     "money": 69750
+    },
+    {
+     "place": "T46",
+     "name": "Josele Ballester",
+     "wiki": "Josele Ballester",
+     "amateur": false,
+     "rounds": [
+      71,
+      70,
+      66,
+      73
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T46",
+     "name": "Eugenio Chacarra",
+     "wiki": "Eugenio Chacarra",
+     "amateur": false,
+     "rounds": [
+      70,
+      70,
+      71,
+      79
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T46",
+     "name": "Hennie du Plessis",
+     "wiki": "Hennie du Plessis",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      69,
+      72
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T46",
+     "name": "Francesco Molinari",
+     "wiki": "Francesco Molinari",
+     "amateur": false,
+     "rounds": [
+      67,
+      69,
+      72,
+      72
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T46",
+     "name": "Jon Rahm",
+     "wiki": "Jon Rahm",
+     "amateur": false,
+     "rounds": [
+      69,
+      67,
+      70,
+      74
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T46",
+     "name": "Patrick Reed",
+     "wiki": "Patrick Reed",
+     "amateur": false,
+     "rounds": [
+      72,
+      66,
+      71,
+      71
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T46",
+     "name": "Matthew Southgate",
+     "wiki": "Matthew Southgate",
+     "amateur": false,
+     "rounds": [
+      69,
+      69,
+      76,
+      66
+     ],
+     "total": 280,
+     "money": 51707
+    },
+    {
+     "place": "T53",
+     "name": "Michael Brennan",
+     "wiki": "Michael Brennan (golfer)",
+     "amateur": false,
+     "rounds": [
+      72,
+      68,
+      70,
+      71
+     ],
+     "total": 281,
+     "money": 45183
+    },
+    {
+     "place": "T53",
+     "name": "Eric Cole",
+     "wiki": "Eric Cole (golfer)",
+     "amateur": false,
+     "rounds": [
+      76,
+      64,
+      66,
+      75
+     ],
+     "total": 281,
+     "money": 45183
+    },
+    {
+     "place": "T53",
+     "name": "Ryo Hisatsune",
+     "wiki": "Ryo Hisatsune",
+     "amateur": false,
+     "rounds": [
+      68,
+      73,
+      71,
+      69
+     ],
+     "total": 281,
+     "money": 45183
+    },
+    {
+     "place": "T53",
+     "name": "Shaun Norris",
+     "wiki": "Shaun Norris (golfer)",
+     "amateur": false,
+     "rounds": [
+      69,
+      70,
+      70,
+      72
+     ],
+     "total": 281,
+     "money": 45183
+    },
+    {
+     "place": "T53",
+     "name": "Alex Smalley",
+     "wiki": "Alex Smalley",
+     "amateur": false,
+     "rounds": [
+      67,
+      73,
+      67,
+      74
+     ],
+     "total": 281,
+     "money": 45183
+    },
+    {
+     "place": "T53",
+     "name": "Sahith Theegala",
+     "wiki": "Sahith Theegala",
+     "amateur": false,
+     "rounds": [
+      71,
+      69,
+      68,
+      73
+     ],
+     "total": 281,
+     "money": 45183
+    },
+    {
+     "place": "T59",
+     "name": "Ben Griffin",
+     "wiki": "Ben Griffin (golfer)",
+     "amateur": false,
+     "rounds": [
+      69,
+      70,
+      74,
+      69
+     ],
+     "total": 282,
+     "money": 43025
+    },
+    {
+     "place": "T59",
+     "name": "Naoyuki Kataoka",
+     "wiki": "Naoyuki Kataoka",
+     "amateur": false,
+     "rounds": [
+      73,
+      68,
+      70,
+      71
+     ],
+     "total": 282,
+     "money": 43025
+    },
+    {
+     "place": "T59",
+     "name": "Johnny Keefer",
+     "wiki": "Johnny Keefer",
+     "amateur": false,
+     "rounds": [
+      70,
+      68,
+      71,
+      73
+     ],
+     "total": 282,
+     "money": 43025
+    },
+    {
+     "place": "T59",
+     "name": "Min Woo Lee",
+     "wiki": "Min Woo Lee",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      71,
+      70
+     ],
+     "total": 282,
+     "money": 43025
+    },
+    {
+     "place": "T59",
+     "name": "Aldrich Potgieter",
+     "wiki": "Aldrich Potgieter",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      71,
+      70
+     ],
+     "total": 282,
+     "money": 43025
+    },
+    {
+     "place": "T59",
+     "name": "Nick Taylor",
+     "wiki": "Nick Taylor (golfer)",
+     "amateur": false,
+     "rounds": [
+      68,
+      71,
+      72,
+      71
+     ],
+     "total": 282,
+     "money": 43025
+    },
+    {
+     "place": "T65",
+     "name": "Justin Thomas",
+     "wiki": "Justin Thomas",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      68,
+      76
+     ],
+     "total": 283,
+     "money": 41988
+    },
+    {
+     "place": "T65",
+     "name": "Peter Uihlein",
+     "wiki": "Peter Uihlein",
+     "amateur": false,
+     "rounds": [
+      73,
+      68,
+      72,
+      70
+     ],
+     "total": 283,
+     "money": 41988
+    },
+    {
+     "place": "T67",
+     "name": "Nico Echavarría",
+     "wiki": "Nico Echavarría",
+     "amateur": false,
+     "rounds": [
+      71,
+      67,
+      69,
+      77
+     ],
+     "total": 284,
+     "money": 41350
+    },
+    {
+     "place": "T67",
+     "name": "Sepp Straka",
+     "wiki": "Sepp Straka",
+     "amateur": false,
+     "rounds": [
+      68,
+      70,
+      74,
+      72
+     ],
+     "total": 284,
+     "money": 41350
+    },
+    {
+     "place": "T69",
+     "name": "Tyrrell Hatton",
+     "wiki": "Tyrrell Hatton",
+     "amateur": false,
+     "rounds": [
+      69,
+      68,
+      74,
+      74
+     ],
+     "total": 285,
+     "money": 40800
+    },
+    {
+     "place": "T69",
+     "name": "Andy Sullivan",
+     "wiki": "Andy Sullivan (golfer)",
+     "amateur": false,
+     "rounds": [
+      70,
+      69,
+      73,
+      73
+     ],
+     "total": 285,
+     "money": 40800
+    },
+    {
+     "place": "T71",
+     "name": "Laurie Canter",
+     "wiki": "Laurie Canter",
+     "amateur": false,
+     "rounds": [
+      69,
+      71,
+      74,
+      72
+     ],
+     "total": 286,
+     "money": 40450
+    },
+    {
+     "place": "T71",
+     "name": "M. J. Daffue",
+     "wiki": "M. J. Daffue",
+     "amateur": false,
+     "rounds": [
+      67,
+      72,
+      72,
+      75
+     ],
+     "total": 286,
+     "money": 40450
+    },
+    {
+     "place": "T71",
+     "name": "Alex Fitzpatrick",
+     "wiki": "Alex Fitzpatrick",
+     "amateur": false,
+     "rounds": [
+      69,
+      67,
+      73,
+      77
+     ],
+     "total": 286,
+     "money": 40450
+    },
+    {
+     "place": "T74",
+     "name": "Keegan Bradley",
+     "wiki": "Keegan Bradley",
+     "amateur": false,
+     "rounds": [
+      69,
+      72,
+      74,
+      72
+     ],
+     "total": 287,
+     "money": 40075
+    },
+    {
+     "place": "T74",
+     "name": "Kazuki Higa",
+     "wiki": "Kazuki Higa",
+     "amateur": false,
+     "rounds": [
+      73,
+      68,
+      72,
+      74
+     ],
+     "total": 287,
+     "money": 40075
+    },
+    {
+     "place": "T74",
+     "name": "Marcus Plunkett",
+     "wiki": "Marcus Plunkett",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      71,
+      75
+     ],
+     "total": 287,
+     "money": 40075
+    },
+    {
+     "place": "77",
+     "name": "Jack McDonald",
+     "wiki": "Jack McDonald (golfer)",
+     "amateur": false,
+     "rounds": [
+      70,
+      71,
+      73,
+      74
+     ],
+     "total": 288,
+     "money": 39825
+    },
+    {
+     "place": "78",
+     "name": "Jesper Svensson",
+     "wiki": "Jesper Svensson (golfer)",
+     "amateur": false,
+     "rounds": [
+      73,
+      66,
+      77,
+      73
+     ],
+     "total": 289,
+     "money": 39700
+    }
+   ]
+  }
+ ]
+}

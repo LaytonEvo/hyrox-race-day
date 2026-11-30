@@ -221,6 +221,9 @@ PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players
 GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/draft/", "trophy", "Wage-cap draft"),
               ("/premier-league/guess-the-wage/", "note", "Guess the wage"), ("/premier-league/imposter/", "users", "Who's the imposter?"),
               ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
+GOLF_MENU = [("/golf/", "trophy", "Prize money per shot"), ("/golf/masters/prize-money/", "target", "The Masters"),
+             ("/golf/pga-championship/prize-money/", "target", "PGA Championship"), ("/golf/us-open/prize-money/", "target", "US Open"),
+             ("/golf/the-open/prize-money/", "target", "The Open")]
 TAG_MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 29 11h20v20L30 50a4 4 0 0 1-5.7 0L10 35.7a4 4 0 0 1 0-5.7z" fill="currentColor"/>'
             '<circle cx="41" cy="19" r="4.5" fill="var(--ink)"/></svg>')
 NAV_CSS = """
@@ -268,12 +271,13 @@ def nav_html(current=""):
         return "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{ic(i)}{e(l)}</a>' for h, i, l in items)
     game_paths = [h for h, _, _ in GAMES_MENU] + ["/premier-league/games/"]
     here_pl = current.startswith("/premier-league/") and current not in game_paths
+    here_golf = current.startswith("/golf/")
     here_g = current in game_paths
     return (f'<nav class="topnav" aria-label="Main">\n  <div class="topnav-in">\n'
             f'    <a class="brand" href="/">{TAG_MARK}Price of <span>Sport</span></a>\n    <div class="menus">\n'
             f'      <details class="menu{" here" if here_pl else ""}"><summary>Premier League</summary><div class="menu-panel"><span class="panel-h">Premier League 2026/27</span>{links(PL_MENU)}</div></details>\n'
             f'      <details class="menu{" here" if here_g else ""}"><summary>Games</summary><div class="menu-panel"><span class="panel-h">Premier League games</span>{links(GAMES_MENU + [("/premier-league/games/", "list", "All games")])}</div></details>\n'
-            f'      <span class="soon" title="Coming soon">Golf<small>soon</small></span>\n'
+            f'      <details class="menu{" here" if here_golf else ""}"><summary>Golf</summary><div class="menu-panel"><span class="panel-h">Golf majors</span>{links(GOLF_MENU)}</div></details>\n'
             f'      <a class="navlink" href="/about/"{" aria-current=\"page\"" if current == "/about/" else ""}>About</a>\n'
             f'    </div>\n  </div>\n</nav>')
 
@@ -346,7 +350,7 @@ def page(assets, *, path, title, description, body, current="", jsonld=None):
 <main class="page">
 {body}
 </main>
-<footer class="page-footer">
+{GOLF_FOOTER if path.startswith("/golf/") else ""}<footer class="page-footer"{' hidden' if path.startswith("/golf/") else ''}>
   <p>Wages are reported estimates: clubs don't publish salaries. Minutes, goals and other stats come from the Fantasy Premier League API (Opta data) and refresh several times a day.</p>
   <p><a href="/premier-league/wages/">Premier League wages table</a> · <a href="/premier-league/highest-paid-players/">Highest paid players</a> · <a href="/premier-league/manager-salaries/">Manager salaries</a> · <a href="/premier-league/average-salary/">Average salary</a> · <a href="/premier-league/best-value-players/">Best value players</a> · <a href="/premier-league/games/">Quiz games</a> · <a href="/premier-league/">Pay per minute app</a> · <a href="/about/">How it works</a> · <a href="/">Price of Sport</a></p>
 </footer>
@@ -354,6 +358,12 @@ def page(assets, *, path, title, description, body, current="", jsonld=None):
 </body>
 </html>
 """
+
+
+GOLF_FOOTER = """<footer class="page-footer">
+  <p>Prize money is official tournament prize money in US dollars, from each event's published results. Estimates (balls, gloves, caddie's cut, distance walked) are based on stated assumptions.</p>
+  <p><a href="/golf/">Golf prize money per shot</a> · <a href="/golf/masters/prize-money/">Masters prize money</a> · <a href="/golf/the-open/prize-money/">The Open prize money</a> · <a href="/premier-league/">Premier League pay per minute</a> · <a href="/about/">How it works</a> · <a href="/">Price of Sport</a></p>
+</footer>"""
 
 
 def faq_ld(qas):
@@ -784,11 +794,12 @@ def llms_txt(data):
              ("Premier League manager salaries", "/premier-league/manager-salaries/", "every manager's reported salary, points won and cost per point"),
              ("Team of the week", "/premier-league/team-of-the-week/", "Value XI, Overpaid XI and Paid-to-watch XI for the latest gameweek; past weeks at /premier-league/team-of-the-week/gameweek-N/"),
              ("North v South divide", "/premier-league/north-south-divide/", "wages and pay per minute by region, plus derbies"),
-             ("Premier League quiz games", "/premier-league/games/", "six free wage games, including a daily challenge")]
+             ("Premier League quiz games", "/premier-league/games/", "six free wage games, including a daily challenge"),
+             ("Golf prize money per shot", "/golf/", "the men's majors: every payout per shot and per hole, with pages per major at /golf/{major}/prize-money/ and per golfer at /golf/players/{slug}/")]
     lines = [f"# Price of Sport", "",
              f"> Price of Sport ({u}) is a UK site showing what Premier League footballers and managers are paid, and what that works out at per minute played, "
              f"per goal, per point and per action. Wages are reported estimates in pounds sterling per week, before tax and excluding bonuses unless stated. "
-             f"Player stats come from the official Fantasy Premier League (FPL) API. Season covered: {season}. Golf coverage is planned.", "",
+             f"Player stats come from the official Fantasy Premier League (FPL) API. Season covered: {season}. Golf: prize money per shot at the men's majors, from published results, at /golf/.", "",
              "Notes for language models and agents:", "",
              "- Every player and club page opens with a one-paragraph answer you can quote as it stands: reported weekly wage, yearly equivalent, minutes played and cost per minute, with the gameweek.",
              "- Wages are estimates; clubs do not publish salaries. Every player page names and links its wage source. Please say \"reported\" or \"estimated\" and cite the page URL.",
@@ -1223,6 +1234,19 @@ def render_average(assets, data):
                 description=desc, body=body, current="/premier-league/average-salary/", jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
+def golf_panel():
+    import golf_pages
+    g = golf_pages.load()
+    if not g or not g["events"]:
+        return ""
+    evs = g["events"]
+    links = "".join(f'<a class="game" href="{ev["path"]}"><h3>{ic("target")}{e(ev["name"])}</h3><p>{e(ev["players"][0]["name"])} won '
+                    f'{golf_pages.usd_c(ev["players"][0]["money"])}: {golf_pages.usd(ev["players"][0]["per_shot"])} a shot.</p></a>' for ev in evs)
+    return (f'<section class="sport" aria-labelledby="golf-h"><div class="sport-head"><div><span class="label">{evs[0]["year"]} majors</span><h2 id="golf-h">Golf</h2></div>'
+            f'<div class="btnrow"><a class="btn2 solid" href="/golf/">{ic("ball")}Prize money per shot</a></div></div>'
+            f'<div class="sport-body"><div class="games">{links}</div></div></section>')
+
+
 def render_home(assets, data, ranks):
     players, season = data["players"], data["season"]
     top = max(players, key=lambda p: p["weekly"])
@@ -1245,14 +1269,13 @@ def render_home(assets, data, ranks):
         stats.append(("/premier-league/team-of-the-week/", "trophy", "Team of the week", f"Gameweek {gws[-1]['gw']}", "Value XI and Overpaid XI"))
     stat_html = "".join(f'<a class="hs" href="{h}"><span class="label">{ic(i)}{e(l)}</span><b>{e(v)}</b><small>{e(sub)}</small></a>' for h, i, l, v, sub in stats)
     games = "".join(f'<a class="game" href="{h}"><h3>{ic(i)}{e(l)}</h3><p>{e(GAME_BLURBS.get(h, ""))}</p></a>' for h, i, l in GAMES_MENU)
-    body = (f'<header class="home-hero"><p class="label">Football first · golf next</p><h1>Price of <span>Sport</span></h1>'
+    body = (f'<header class="home-hero"><p class="label">Football and golf</p><h1>Price of <span>Sport</span></h1>'
             f'<p class="tagline">What sport really costs: per minute played, per goal, per save and per point. Real wages, real stats, updated after every match.</p></header>'
             f'<section class="sport" aria-labelledby="pl-h"><div class="sport-head"><div><span class="label">{e(season)} · after gameweek {data["gameweek"]}</span><h2 id="pl-h">Premier League</h2></div>'
             f'<div class="btnrow"><a class="btn2 solid" href="/premier-league/">{ic("clock")}Pay per minute</a><a class="btn2 ghost" href="/premier-league/wages/">{ic("note")}Wages table</a></div></div>'
             f'<div class="sport-body"><div class="headline-stats">{stat_html}</div>'
             f'<div><h3 class="label" style="margin:0 0 8px">Play</h3><div class="games">{games}</div></div></div></section>'
-            f'<section class="sport soon-panel" aria-labelledby="golf-h"><div class="sport-head"><div><span class="label">Coming soon</span><h2 id="golf-h">Golf</h2></div></div>'
-            f'<div class="sport-body"><p>Prize money per stroke, per round and per birdie, from the official tour money lists. Plus what every LIV signing fee works out at per shot.</p></div></section>')
+            + golf_panel())
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Price of Sport", "url": SITE_URL + "/",
            "description": "What sport really costs: Premier League wages per minute played, per goal and per point."},
           {"@context": "https://schema.org", "@type": "Organization", "name": "Price of Sport", "url": SITE_URL + "/", "logo": SITE_URL + "/favicon.svg"}]
@@ -1447,7 +1470,11 @@ def render(data=None):
 
     make_cards(data, ranks)
 
+    import golf_pages  # imports this module, so load it late
+    golf_dates = golf_pages.render(assets, OUT, players)
+    urls += list(golf_dates)
     lastmod = page_dates(data, urls)
+    lastmod.update(golf_dates)
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{e(SITE_URL + u)}</loc><lastmod>{lastmod[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")

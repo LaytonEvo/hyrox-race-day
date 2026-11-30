@@ -1,0 +1,344 @@
+"""Golf pages for Price of Sport: prize money per shot, per hole, per round and per minute at the men's majors.
+
+Data: golf/majors.json, built by golf_data.py from each major's published final leaderboard (scores and official
+payouts). Prize money is paid in US dollars; pounds are shown at a fixed, labelled rate.
+
+The "fun" numbers (balls, gloves, caddie's cut, distance walked) are estimates from stated assumptions, shown as such.
+"""
+import datetime, json, re
+
+import og
+import site_pages as S
+from site_pages import e, ic
+
+GOLF = S.HERE / "golf" / "majors.json"
+USD_PER_GBP = 1.32  # mid-November 2026 mid-market rate
+RATE_NOTE = "Pounds converted at $1.32 to £1 (mid-November 2026 rate)."
+TINT = "#1F6F43"  # golf green for share cards
+
+# Assumptions behind the estimates, shown on every page that uses them.
+MIN_PER_ROUND = 285          # about 4 hours 45 minutes for a tour round
+WALK_FACTOR = 1.4            # walking distance vs the course's official yardage (tee walks, zig-zags)
+BALLS_PER_ROUND = 6          # tour pros typically switch to a new ball every few holes
+BALL_GBP = 4.60              # a premium tour ball at about £55 a dozen
+GLOVES_PER_ROUND = 1
+GLOVE_GBP = 25.0
+CADDIE = [(1, 0.10), (10, 0.07), (999, 0.05)]  # typical caddie share: 10% for a win, 7% for a top 10, 5% otherwise
+ASSUMPTIONS = ("Estimates assume a tour round takes about 4 hours 45 minutes, players walk about 1.4 times the course's yardage, "
+               f"use {BALLS_PER_ROUND} balls a round at about £{BALL_GBP:.2f} each and a new £{GLOVE_GBP:.0f} glove each round, and that "
+               "caddies take the customary share of prize money: about 10% for a win, 7% for a top 10 and 5% otherwise. Real deals vary.")
+
+
+def usd(v):
+    return f"${v:,.0f}" if v >= 100 else f"${v:,.2f}"
+
+
+def usd_c(v):
+    if v >= 1e6:
+        return f"${v / 1e6:.2f}".rstrip("0").rstrip(".") + "m"
+    if v >= 1e3:
+        return f"${int(v / 1e3 + 0.5):,}k"
+    return f"${v:,.0f}"
+
+
+def gbp_of(v):
+    return S.compact(v / USD_PER_GBP) if v >= 1000 else S.money(v / USD_PER_GBP)
+
+
+def place_num(p):
+    return int(re.sub(r"\D", "", p) or 999)
+
+
+def par_txt(p):
+    v = p.get("to_par")
+    return "" if v is None else " (E)" if v == 0 else f" ({v:+d})".replace("-", "−")
+
+
+def caddie_share(place):
+    n = place_num(place)
+    return next(share for top, share in CADDIE if n <= top)
+
+
+def load():
+    if not GOLF.exists():
+        return None
+    data = json.loads(GOLF.read_text(encoding="utf-8"))
+    for ev in data["events"]:
+        ev["slug"] = ev["key"]
+        ev["path"] = f"/golf/{ev['key']}/prize-money/"
+        ev["miles_per_round"] = ev["yardage"] * WALK_FACTOR / 1760 if ev["yardage"] else 0
+        for p in ev["players"]:
+            p["slug"] = S.slugify(p["name"])
+            p["holes"] = 18 * len(p["rounds"])
+            p["per_shot"] = p["money"] / p["total"] if p["money"] else 0
+            p["per_hole"] = p["money"] / p["holes"] if p["money"] else 0
+            p["per_round"] = p["money"] / len(p["rounds"]) if p["money"] else 0
+            p["per_min"] = p["money"] / (len(p["rounds"]) * MIN_PER_ROUND) if p["money"] else 0
+            p["to_par"] = p["total"] - ev["par"] * len(p["rounds"]) if ev["par"] else None
+    players = {}
+    for ev in data["events"]:
+        for p in ev["players"]:
+            g = players.setdefault(p["slug"], {"slug": p["slug"], "name": p["name"], "results": []})
+            g["results"].append((ev, p))
+    for g in players.values():
+        g["money"] = sum(p["money"] for _, p in g["results"])
+        g["shots"] = sum(p["total"] for _, p in g["results"])
+        g["rounds"] = sum(len(p["rounds"]) for _, p in g["results"])
+        g["holes"] = g["rounds"] * 18
+        g["miles"] = sum(ev["miles_per_round"] * len(p["rounds"]) for ev, p in g["results"])
+        g["per_shot"] = g["money"] / g["shots"] if g["shots"] else 0
+    data["players"] = players
+    return data
+
+
+def shot_prices(ev):
+    """Money between consecutive scores: what one shot was worth at each point of the leaderboard."""
+    groups = []
+    for p in ev["players"]:
+        if p["amateur"]:
+            continue
+        if not groups or groups[-1]["total"] != p["total"]:
+            groups.append({"total": p["total"], "money": p["money"], "names": [p["name"]], "place": p["place"]})
+        else:
+            groups[-1]["names"].append(p["name"])
+    out = []
+    for a, b in zip(groups, groups[1:]):
+        strokes = b["total"] - a["total"]
+        if strokes > 0 and a["money"] > b["money"]:
+            out.append({"a": a, "b": b, "strokes": strokes, "worth": (a["money"] - b["money"]) / strokes})
+    return out
+
+
+def glink(p):
+    return f'<a href="/golf/players/{p["slug"]}/">{e(p["name"])}</a>'
+
+
+def stat_tiles(items):
+    return '<div class="tiles">' + "".join(
+        f'<div class="tile"><span class="label">{ic(i)}{e(l)}</span><b>{e(v)}</b><small>{e(s)}</small></div>' for i, l, v, s in items) + "</div>"
+
+
+def golf_crumbs(*extra):
+    return [("Home", "/"), ("Golf", "/golf/")] + list(extra)
+
+
+# ---------- a major's prize money page ----------
+
+def render_event(assets, data, ev):
+    ps = ev["players"]
+    win = ps[0]
+    pros = [p for p in ps if not p["amateur"]]
+    prices = shot_prices(ev)
+    top_gap = prices[0] if prices else None
+    paid = sum(p["money"] for p in ps)
+    title_name = f"{ev['name']} prize money {ev['year']}"
+    answer = (f"The {e(ev['year'])} {e(ev['name'])} paid <strong>{usd(paid)}</strong> to the {len(pros)} professionals who made the cut. "
+              f"{glink(win)} won <strong>{usd(win['money'])}</strong> (about {gbp_of(win['money'])}) for {win['total']} shots: "
+              f"<strong>{usd(win['per_shot'])} a shot</strong>, or {usd(win['per_hole'])} for every hole he played.")
+    if top_gap:
+        answer += (f" One shot between first and second was worth {usd(top_gap['worth'])}.")
+    tiles = stat_tiles([
+        ("trophy", "Winner's share", usd_c(win["money"]), f"{win['name']}, {gbp_of(win['money'])}"),
+        ("ball", "Winner per shot", usd(win["per_shot"]), f"{win['total']} shots, {gbp_of(win['per_shot'])}"),
+        ("clock", "Winner per minute", usd(win["per_min"]), f"about {round(len(win['rounds']) * MIN_PER_ROUND / 60)} hours on the course"),
+        ("coins", "Paid out", usd_c(paid), f"to {len(pros)} players who made the cut"),
+    ])
+    head = ("<tr><th>Pos</th><th>Player</th><th class='n'>Score</th><th class='n'>Prize money</th>"
+            "<th class='n'>Per shot</th><th class='n opt'>Per hole</th><th class='n opt'>In pounds</th></tr>")
+    body = "".join(
+        f"<tr><td>{e(p['place'])}</td><td>{glink(p)}{' <small>(amateur)</small>' if p['amateur'] else ''}</td>"
+        f"<td class='n'>{p['total']}{par_txt(p)}</td>"
+        f"<td class='n'>{usd(p['money']) if p['money'] else '–'}</td><td class='n ppm'>{usd(p['per_shot']) if p['money'] else '–'}</td>"
+        f"<td class='n opt'>{usd(p['per_hole']) if p['money'] else '–'}</td><td class='n opt'>{gbp_of(p['money']) if p['money'] else '–'}</td></tr>"
+        for p in ps)
+    table = f"<div class='tscroll'><table class='wtable'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
+    price_rows = "".join(
+        f"<tr><td>{e(x['a']['place'])} ({x['a']['total']}) v {e(x['b']['place'])} ({x['b']['total']})</td>"
+        f"<td class='n ppm'>{usd(x['worth'])}</td></tr>" for x in prices[:8])
+    price_html = ""
+    if prices:
+        price_html = (f'<section><h2>{ic("ball", "h-ic")}The price of one shot</h2>'
+                      f"<p class='lede'>How much more each finishing score paid than the next one down. At the top, a single stroke was worth "
+                      f"{usd(prices[0]['worth'])}: that's what {e(prices[0]['b']['names'][0])} lost by one shot.</p>"
+                      "<div class='tscroll'><table class='wtable'><thead><tr><th>Places (score)</th><th class='n'>One shot worth</th></tr></thead>"
+                      f"<tbody>{price_rows}</tbody></table></div></section>")
+    miles = ev["miles_per_round"] * len(win["rounds"])
+    course = (f'<section><h2>{ic("compass", "h-ic")}The course</h2><p class="lede">{e(ev["course"])}, {e(ev["location"])}: par {ev["par"]}, '
+              f"{ev['yardage']:,} yards. Over four rounds a player walks roughly {miles:.0f} miles, so {e(win['name'])} earned about "
+              f"{usd(win['money'] / miles)} for every mile he walked.</p></section>") if ev["yardage"] else ""
+    qas = [(f"How much did the winner of the {ev['year']} {ev['name']} get?",
+            f"{e(win['name'])} won {usd(win['money'])} (about {gbp_of(win['money'])}), which works out at {usd(win['per_shot'])} for each of his {win['total']} shots."),
+           (f"What was the total prize money at the {ev['year']} {ev['name']}?",
+            f"The advertised purse was {usd(ev['purse'])}. The payouts to players who made the cut listed here add up to {usd(paid)}."),
+           (f"How much did last place get at the {ev['year']} {ev['name']}?",
+            f"The lowest-placed professional who made the cut, {e(pros[-1]['name'])}, earned {usd(pros[-1]['money'])}: {usd(pros[-1]['per_shot'])} a shot."),
+           ("Do amateurs get prize money?",
+            "No. Amateurs can't accept prize money; at the US Open the USGA can cover their expenses instead."),
+           ("Where do these figures come from?",
+            f"The final leaderboard and official payouts as published for the tournament (<a href='{e(ev['source'])}' rel='nofollow noopener'>source</a>). {RATE_NOTE}")]
+    crumbs = golf_crumbs((title_name, ev["path"]))
+    others = "".join(f'<a href="{o["path"]}">{ic("trophy")}{e(o["name"])} {o["year"]}</a>' for o in data["events"] if o is not ev)
+    body = (S.crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Golf</span><span>{e(ev["dates"])}</span><span>{e(ev["course"])}</span></div>'
+            + f"<h1>{e(title_name)}</h1><p class='answer'>{answer}</p></header>" + tiles
+            + f'<section><h2>{ic("list", "h-ic")}Every payout, per shot and per hole</h2>{table}</section>'
+            + price_html + course + S.faq_html(qas)
+            + f'<section><h2>{ic("trophy", "h-ic")}The other majors</h2><div class="chips">{others}</div></section>'
+            + f"<p class='source'>{ic('note')} Scores and payouts: <a href='{e(ev['source'])}' rel='nofollow noopener'>published final leaderboard</a>. {RATE_NOTE}</p>")
+    title = S.with_brand(f"{ev['name']} prize money {ev['year']}: every payout per shot")
+    desc = (f"{ev['name']} {ev['year']} prize money: {win['name']} won {usd(win['money'])}, {usd(win['per_shot'])} a shot. "
+            f"Every player's payout per shot and per hole, and what one shot was worth.")
+    ld = [S.itemlist_ld(title_name, [(p["name"], f"/golf/players/{p['slug']}/") for p in ps[:20]]), S.faq_ld(qas), S.crumbs_ld(crumbs)]
+    return S.page(assets, path=ev["path"], title=title, description=desc, body=body, current="/golf/", jsonld=ld)
+
+
+# ---------- a golfer's page ----------
+
+def render_golfer(assets, data, g):
+    name = g["name"]
+    rows = "".join(
+        f"<tr><td><a href='{ev['path']}'>{e(ev['name'])}</a></td><td>{e(p['place'])}</td><td class='n'>{p['total']}</td>"
+        f"<td class='n'>{usd(p['money']) if p['money'] else '–'}</td><td class='n ppm'>{usd(p['per_shot']) if p['money'] else '–'}</td></tr>"
+        for ev, p in g["results"])
+    table = ("<div class='tscroll'><table class='wtable'><thead><tr><th>Major</th><th>Pos</th><th class='n'>Shots</th>"
+             f"<th class='n'>Prize money</th><th class='n'>Per shot</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    n = len(g["results"])
+    amateur = all(p["amateur"] for _, p in g["results"])
+    year = g["results"][0][0]["year"]
+    if amateur or not g["money"]:
+        answer = f"{e(name)} played {n} major{'s' if n != 1 else ''} to the finish in {year} as an amateur, so took home no prize money."
+    else:
+        answer = (f"{e(name)} earned <strong>{usd(g['money'])}</strong> (about {gbp_of(g['money'])}) from {n} major{'s' if n != 1 else ''} in {year}. "
+                  f"Over {g['shots']:,} shots that's <strong>{usd(g['per_shot'])} a shot</strong>, or {usd(g['money'] / g['holes'])} a hole.")
+    est = []
+    if g["money"]:
+        caddie = sum(p["money"] * caddie_share(p["place"]) for _, p in g["results"])
+        minutes = g["rounds"] * MIN_PER_ROUND
+        est = [("Per minute on the course", usd(g["money"] / minutes), f"over about {round(minutes / 60)} hours of golf"),
+               ("Per round", usd(g["money"] / g["rounds"]), f"{g['rounds']} rounds"),
+               ("Per mile walked", usd(g["money"] / g["miles"]) if g["miles"] else "–", f"about {g['miles']:.0f} miles"),
+               ("Caddie's cut", usd(caddie), "at the customary share")]
+    balls = g["rounds"] * BALLS_PER_ROUND
+    fun = [("ball", f"About <strong>{balls} balls</strong> used across those rounds, worth about £{balls * BALL_GBP:,.0f}."),
+           ("glove", f"About <strong>{g['rounds'] * GLOVES_PER_ROUND} gloves</strong>, about £{g['rounds'] * GLOVES_PER_ROUND * GLOVE_GBP:,.0f}.")]
+    if g["money"]:
+        balls_bought = g["money"] / USD_PER_GBP / BALL_GBP
+        fun.append(("coins", f"The prize money would buy about <strong>{balls_bought:,.0f} premium golf balls</strong>."))
+        pl = [p for p in (data.get("_pl") or []) if p.get("ppm")]
+        if pl:
+            gpm = g["money"] / USD_PER_GBP / (g["rounds"] * MIN_PER_ROUND)
+            near = min(pl, key=lambda p: abs(p["ppm"] - gpm))
+            fun.append(("clock", f"At about {S.money(gpm)} a minute on the course, he earns at a similar rate per minute to "
+                                 f"<a href='/premier-league/players/{near['slug']}/'>{e(near['display'])}</a> on the pitch ({S.money(near['ppm'])} a Premier League minute)."))
+    fun_html = ('<section><h2>' + ic("sparkle", "h-ic") + 'In numbers</h2><div class="facts"><ul class="facts">'
+                + "".join(f"<li>{ic(i)}<span>{t}</span></li>" for i, t in fun) + f"</ul></div><p class='source'>{e(ASSUMPTIONS)}</p></section>")
+    crumbs = golf_crumbs((name, f"/golf/players/{g['slug']}/"))
+    best = max(g["results"], key=lambda r: r[1]["money"])
+    qas = [(f"How much prize money did {name} win in the {year} majors?",
+            f"{usd(g['money'])} from {n} major{'s' if n != 1 else ''} where he made the cut." if g["money"] else "None: he played as an amateur."),
+           (f"How much does {name} earn per shot?",
+            f"{usd(g['per_shot'])} a shot across his {year} majors, {g['shots']:,} shots in all." if g["money"] else "Nothing: amateurs can't take prize money."),
+           (f"What was {name}'s best major of {year}?",
+            f"The {best[0]['name']}, where he finished {best[1]['place']} and earned {usd(best[1]['money'])}." if best[1]["money"] else f"The {best[0]['name']}, finishing {best[1]['place']}.")]
+    body = (S.crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Golf</span><span>{year} majors</span></div>'
+            + f"<h1>{e(name)} prize money {year}</h1><p class='answer'>{answer}</p></header>"
+            + (stat_tiles([("trophy", "Majors prize money", usd_c(g["money"]), gbp_of(g["money"])),
+                           ("ball", "Per shot", usd(g["per_shot"]), f"{g['shots']:,} shots")]
+                          + [(i, l, v, s) for i, (l, v, s) in zip(["clock", "calendar", "compass", "users"], est)]) if g["money"] else "")
+            + f'<section><h2>{ic("list", "h-ic")}Majors in {year}</h2>{table}<p class="source">Majors where he made the cut and finished four rounds.</p></section>'
+            + fun_html + S.faq_html(qas)
+            + f"<p class='source'>{ic('note')} Prize money in US dollars as published by each tournament. {RATE_NOTE}</p>")
+    title = S.with_brand(f"{name} prize money {year}: earnings per shot")
+    desc = (f"{name}'s {year} majors prize money: {usd(g['money'])}, {usd(g['per_shot'])} a shot. Per hole, per round and per minute, plus balls, gloves and the caddie's cut."
+            if g["money"] else f"{name} at the {year} majors: scores and what amateurs get.")
+    person = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": name, "jobTitle": "Professional golfer",
+                                                                                     "url": S.SITE_URL + f"/golf/players/{g['slug']}/"}}
+    return S.page(assets, path=f"/golf/players/{g['slug']}/", title=title, description=desc, body=body, current="/golf/",
+                  jsonld=[person, S.faq_ld(qas), S.crumbs_ld(crumbs)])
+
+
+# ---------- golf hub ----------
+
+def render_hub(assets, data):
+    evs = data["events"]
+    year = max(ev["year"] for ev in evs)
+    top = sorted((g for g in data["players"].values() if g["money"]), key=lambda g: -g["money"])
+    dearest = max((p for ev in evs for p in ev["players"]), key=lambda p: p["per_shot"])
+    dearest_ev = next(ev for ev in evs if dearest in ev["players"])
+    gaps = sorted(((ev, x) for ev in evs for x in shot_prices(ev)), key=lambda t: -t[1]["worth"])
+    gap_ev, gap = gaps[0]
+    answer = (f"Across the four {year} majors, the most expensive shots belonged to {glink(dearest)}: <strong>{usd(dearest['per_shot'])} a shot</strong> "
+              f"winning the {e(dearest_ev['name'])}. The most valuable single stroke came at the {e(gap_ev['name'])}, where one shot between "
+              f"{e(gap['a']['place'])} and {e(gap['b']['place'])} was worth <strong>{usd(gap['worth'])}</strong>.")
+    cards = "".join(
+        f'<a class="game" href="{ev["path"]}"><h3>{ic("trophy")}{e(ev["name"])} {ev["year"]}</h3>'
+        f'<p>{e(ev["players"][0]["name"])} won {usd_c(ev["players"][0]["money"])}: {usd(ev["players"][0]["per_shot"])} a shot.</p></a>' for ev in evs)
+    rows = "".join(
+        f"<tr><td class='n'>{i + 1}</td><td>{glink(g)}</td><td class='n opt'>{len(g['results'])}</td><td class='n'>{usd(g['money'])}</td>"
+        f"<td class='n ppm'>{usd(g['per_shot'])}</td><td class='n opt'>{gbp_of(g['money'])}</td></tr>" for i, g in enumerate(top[:25]))
+    table = ("<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Player</th><th class='n opt'>Majors</th>"
+             f"<th class='n'>Prize money</th><th class='n'>Per shot</th><th class='n opt'>In pounds</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    qas = [(f"Who earned the most from the {year} golf majors?",
+            f"{e(top[0]['name'])}, with {usd(top[0]['money'])} from {len(top[0]['results'])} majors: {usd(top[0]['per_shot'])} a shot."),
+           ("How is prize money per shot worked out?",
+            "Each player's official prize money divided by the strokes he took over four rounds. Only players who made the cut earn prize money."),
+           ("What's coming next?", "Season money lists for the PGA Tour, DP World Tour and LIV Golf, LIV signing fees per round, and the 2027 majors as they're played.")]
+    crumbs = [("Home", "/"), ("Golf", "/golf/")]
+    body = (S.crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Golf</span><span>{year} majors</span></div>'
+            + f"<h1>Golf prize money per shot</h1><p class='answer'>{answer}</p></header>"
+            + f'<style>{S.HOME_CSS}</style><div class="games">{cards}</div>'
+            + f'<section><h2>{ic("trophy", "h-ic")}Top earners across the {year} majors</h2>{table}</section>'
+            + S.faq_html(qas)
+            + f"<p class='source'>{ic('note')} Scores and payouts from each major's published final leaderboard. {RATE_NOTE}</p>")
+    ld = [S.itemlist_ld(f"Golf majors prize money {year}", [(f"{ev['name']} prize money {ev['year']}", ev["path"]) for ev in evs]),
+          S.faq_ld(qas), S.crumbs_ld(crumbs)]
+    return S.page(assets, path="/golf/", title=S.with_brand(f"Golf prize money per shot: the {year} majors"),
+                  description=f"What golf's {year} majors paid per shot, per hole and per minute: every payout at the Masters, PGA Championship, US Open and The Open.",
+                  body=body, current="/golf/", jsonld=ld)
+
+
+def end_date(ev):
+    """Last day of the event from strings like 'April 9–12, 2026' or '16–19 July 2026'."""
+    txt = ev["dates"].replace("–", "-")
+    for fmt_re, order in ((r"(\w+) \d+-(\d+), (\d{4})", "mdy"), (r"\d+-(\d+) (\w+) (\d{4})", "dmy"), (r"(\w+) \d+ - \w+ (\d+), (\d{4})", "mdy")):
+        m = re.search(fmt_re, txt)
+        if m:
+            a, b, y = m.groups()
+            mon, day = (a, b) if order == "mdy" else (b, a)
+            try:
+                return datetime.datetime.strptime(f"{day} {mon} {y}", "%d %B %Y").date().isoformat()
+            except ValueError:
+                pass
+    return f"{ev['year']}-12-31"
+
+
+def render(assets, out, pl_players=None):
+    """Write every golf page. Returns {url: lastmod}."""
+    data = load()
+    if not data or not data["events"]:
+        return {}
+    data["_pl"] = pl_players or []
+    dates = {}
+    S.write(out / "golf" / "index.html", render_hub(assets, data))
+    dates["/golf/"] = max(end_date(ev) for ev in data["events"])
+    for ev in data["events"]:
+        S.write(out / ev["path"].strip("/") / "index.html", render_event(assets, data, ev))
+        dates[ev["path"]] = end_date(ev)
+    for g in data["players"].values():
+        S.write(out / "golf" / "players" / g["slug"] / "index.html", render_golfer(assets, data, g))
+        dates[f"/golf/players/{g['slug']}/"] = max(end_date(ev) for ev, _ in g["results"])
+    if og.AVAILABLE:
+        C = lambda path, **kw: og.card(out / S.og_path(path).lstrip("/"), tint=TINT, **kw)
+        evs = data["events"]
+        C("/golf/", kicker=f"Golf · {evs[0]['year']} majors", title="Prize money per shot", line="Every payout at the four majors, per shot and per hole.")
+        for ev in evs:
+            w = ev["players"][0]
+            C(ev["path"], kicker=f"Golf · {ev['course']}", title=f"{ev['name']} prize money", big=usd(w["per_shot"]),
+              big_label=f"a shot: {w['name']}", line=f"{usd(w['money'])} for {w['total']} shots · {ev['year']}")
+        for g in data["players"].values():
+            if g["money"]:
+                C(f"/golf/players/{g['slug']}/", kicker=f"Golf · {g['results'][0][0]['year']} majors", title=f"{g['name']}",
+                  big=usd(g["per_shot"]), big_label="per shot", line=f"{usd(g['money'])} from {len(g['results'])} majors")
+    return dates
