@@ -77,6 +77,7 @@ def gameweek_teams(fpl, players, gws):
     pos_of = {e["id"]: POSITIONS.get(e["element_type"]) for e in fpl["elements"]}
     tracked = {p["id"]: p for p in players}
     out = []
+    history = {"gws": [], "players": {str(pid): {"m": [], "p": []} for pid in tracked}}
     for gw in gws:
         try:
             live = load_live(gw)
@@ -84,6 +85,11 @@ def gameweek_teams(fpl, players, gws):
             print(f"GW{gw} live stats unavailable: {exc}")
             continue
         stats = {x["id"]: x["stats"] for x in live["elements"]}
+        history["gws"].append(gw)
+        for pid in tracked:  # every tracked player's minutes and FPL points, for the draft's season replay
+            st = stats.get(pid, {})
+            history["players"][str(pid)]["m"].append(st.get("minutes", 0))
+            history["players"][str(pid)]["p"].append(st.get("total_points", 0))
         scale = {}
         for pos in POSITIONS.values():
             vals = [s["bps"] for pid, s in stats.items() if pos_of.get(pid) == pos and s["minutes"] >= XI_MIN_MINUTES]
@@ -118,7 +124,7 @@ def gameweek_teams(fpl, players, gws):
         }
         used = {pid for ids in teams.values() for pid in ids}
         out.append({"gw": gw, "teams": teams, "stats": {str(pid): rows[pid] for pid in used}})
-    return out
+    return out, history
 
 
 def manager_records(fpl, season_start, built_at):
@@ -239,12 +245,13 @@ def main(argv=None, render=False):
             "squad_minutes": sum(e["minutes"] for e in squad),
         })
 
-    gameweeks = gameweek_teams(fpl, players, [ev["id"] for ev in finished])
+    gameweeks, history = gameweek_teams(fpl, players, [ev["id"] for ev in finished])
     built_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     managers = manager_records(fpl, season_start, built_at)
 
     out = {
         "gameweeks": gameweeks,
+        "history": history,
         "season": season,
         "season_start": season_start,
         "gameweek": finished[-1]["id"] if finished else 0,

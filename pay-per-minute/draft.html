@@ -253,6 +253,18 @@ footer a { color: inherit; }
 .sgrid b { font: 600 22px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
 .sgrid small { color: var(--muted); font-size: 12px; }
 .best-list { color: var(--muted); font-size: 14px; }
+.season { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.seasonh { margin: 0; font: 900 24px/1 var(--display); text-transform: uppercase; }
+.chartwrap { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px 6px 4px; }
+.chartwrap svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; gap: 16px; justify-content: center; font-size: 12px; color: var(--muted); padding: 4px 0; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; } .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.lockrow { display: grid; gap: 6px; justify-items: start; border-top: 1px solid var(--line); padding-top: 14px; }
+.locks { background: var(--sheet); border: 1px solid var(--line); border-left: 6px solid var(--ink); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; }
+.locks h3 { margin: 0; }
+.locks p { display: flex; gap: 8px; font-size: 14px; } .locks .ic { flex: none; color: var(--accent); margin-right: 4px; }
+.rivalbox { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+.rivalbox h3 { margin: 0; }
 .notice { background: var(--good-soft); border-radius: 6px; padding: 10px 14px; font-size: 14px; }
 @media (max-width: 720px) {
   .slot .disc { width: 40px; height: 40px; } .slot .tname { font-size: 11px; } .slot { width: 22%; }
@@ -290,6 +302,7 @@ footer a { color: inherit; }
       <button class="btn ghost" type="button" id="clear"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Start again</button>
     </div>
     <div class="budget" aria-live="polite"><div class="row1"><span><span class="label">Spent</span> <b id="spent">£0</b></span><span><span class="label">Left</span> <b id="left">£1,000,000</b></span><span class="label" id="filled">0 of 11 picked</span></div><div class="bar"><i id="bar" style="width:0"></i></div></div>
+    <div class="locks" id="locks" hidden></div>
     <div class="pitch" id="pitch" aria-label="Your formation. Choose a position to pick a player."></div>
     <section class="picker" id="picker" aria-labelledby="picker-h">
       <header>
@@ -312,6 +325,16 @@ footer a { color: inherit; }
       </div>
       <textarea class="copybox" id="copybox" rows="3" readonly aria-label="Your team, ready to copy" hidden></textarea>
       <p class="status" id="copy-status" role="status"></p>
+      <div class="rivalbox" id="rival" hidden></div>
+      <div class="season" id="season" hidden>
+        <h3 class="seasonh">How your XI did this season</h3>
+        <p class="prompt">Real FPL points from every gameweek so far if you'd fielded this XI all season, against the highest-scoring XI anyone could have picked under the same cap and formation.</p>
+        <div class="sgrid" id="season-grid"></div>
+        <div class="chartwrap"><svg id="season-chart" role="img" width="100%" height="190"></svg>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Your XI</span><span><i style="background:var(--muted);opacity:.45"></i>Highest-scoring XI under the cap</span></div></div>
+        <p class="best-list" id="season-notes"></p>
+      </div>
+      <div class="lockrow"><button class="btn" type="button" id="lock">Lock in</button><p class="status" id="lock-status" role="status"></p></div>
     </section>
   </section>
 
@@ -379,24 +402,24 @@ function renderPicker() {
   $("plist").innerHTML = rows.join("") || `<p class="prompt" style="padding:14px">No players match that search.</p>`;
 }
 
-function bestXI() {
-  const key = `${cap}|${form}`; if (bestCache[key]) return bestCache[key];
+function bestBy(scoreOf, cacheKey) {
+  const key = `${cap}|${form}|${cacheKey}`; if (bestCache[key]) return bestCache[key];
   const U = 1000, W = Math.floor(cap / U), NEG = -1e9;
-  // For each position: best rating sum for exactly n players within w thousand pounds, with the picks.
+  // For each position: best score for exactly n players within w thousand pounds, with the picks.
   const perPos = POSS.map((pos, pi) => {
     const need = FORMS[form][pi], cands = ALL.filter(p => p.pos === pos);
-    let dp = Array.from({ length: need + 1 }, (_, c) => new Float64Array(W + 1).fill(c ? NEG : 0));
-    let pick = Array.from({ length: need + 1 }, () => Array(W + 1).fill(null));
+    const dp = Array.from({ length: need + 1 }, (_, c) => new Float64Array(W + 1).fill(c ? NEG : 0));
+    const pick = Array.from({ length: need + 1 }, () => Array(W + 1).fill(null));
     for (const p of cands) {
-      const cw = Math.ceil(p.weekly / U);
+      const cw = Math.ceil(p.weekly / U), sc = scoreOf(p);
       for (let c = need; c >= 1; c--) for (let w = W; w >= cw; w--) {
-        const v = dp[c - 1][w - cw] + p.rating;
+        const v = dp[c - 1][w - cw] + sc;
         if (v > dp[c][w]) { dp[c][w] = v; pick[c][w] = [p.id, pick[c - 1][w - cw]]; }
       }
     }
     return { best: dp[need], pick: pick[need] };
   });
-  // Combine positions by spending w on GK, then DEF, then MID, rest on FWD.
+  // Combine positions: spend a on the positions so far and b on the next one.
   let acc = new Float64Array(W + 1).fill(0), how = Array(W + 1).fill(null).map(() => []);
   for (const { best, pick } of perPos) {
     const nacc = new Float64Array(W + 1).fill(NEG), nhow = Array(W + 1).fill(null);
@@ -406,20 +429,96 @@ function bestXI() {
   let bw = 0; for (let w = 0; w <= W; w++) if (acc[w] > acc[bw]) bw = w;
   const flat = l => { const out = []; while (l) { out.push(l[0]); l = l[1]; } return out; };
   const ids = (how[bw] || []).flatMap(flat);
-  const res = { ids, rating: acc[bw] / 11, wages: ids.reduce((t, id) => t + byId[id].weekly, 0) };
+  const res = { ids, total: acc[bw], wages: ids.reduce((t, id) => t + byId[id].weekly, 0) };
   bestCache[key] = res; return res;
+}
+function bestXI() { const r = bestBy(p => p.rating, "rating"); return { ...r, rating: r.total / 11 }; }
+
+// ---- season replay, gameweek lock-ins, head to head ----
+let H = null, D0 = null, rival = null;
+const ptsOf = (id, g) => (H && H.players[id] ? H.players[id].p[g] || 0 : 0);
+const teamPts = ids => H.gws.map((_, g) => ids.reduce((t, id) => t + ptsOf(id, g), 0));
+const seasonPts = ids => teamPts(ids).reduce((a, b) => a + b, 0);
+
+function chart(mine, best) {
+  const svg = $("season-chart"), Wd = Math.max(300, svg.parentElement.clientWidth - 4), Hh = 190, m = { t: 14, r: 6, b: 26, l: 30 };
+  const n = mine.length, max = Math.max(10, ...mine, ...best), step = (Wd - m.l - m.r) / n, bw = Math.max(3, Math.min(14, step / 2 - 3));
+  const y = v => m.t + (1 - v / max) * (Hh - m.t - m.b);
+  let g = "";
+  for (let t = 0; t <= max; t += max > 80 ? 20 : 10) g += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${t}</text>`;
+  mine.forEach((v, i) => {
+    const cx = m.l + step * i + step / 2, gw = H.gws[i];
+    g += `<rect x="${cx - bw - 1}" y="${y(v)}" width="${bw}" height="${Hh - m.b - y(v)}" rx="2" fill="var(--accent)"><title>GW${gw}: your XI ${v} pts</title></rect>`;
+    g += `<rect x="${cx + 1}" y="${y(best[i])}" width="${bw}" height="${Hh - m.b - y(best[i])}" rx="2" fill="var(--muted)" opacity=".45"><title>GW${gw}: highest-scoring £${cap / 1000}k XI ${best[i]} pts</title></rect>`;
+    if (n <= 20 || i % 2 === 0) g += `<text x="${cx}" y="${Hh - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${gw}</text>`;
+  });
+  svg.setAttribute("viewBox", `0 0 ${Wd} ${Hh}`); svg.innerHTML = g;
+  svg.setAttribute("aria-label", `Your XI's FPL points by gameweek against the best XI under the cap`);
+}
+
+function renderSeason() {
+  const P = picked(), full = P.length === slots().length;
+  $("season").hidden = !(full && H && H.gws.length);
+  if ($("season").hidden) return;
+  const seasonOf = p => H.gws.reduce((t, _, g) => t + ptsOf(p.id, g), 0);
+  const ids = P.map(p => p.id), best = bestBy(seasonOf, "season").ids, mine = teamPts(ids), top = teamPts(best);
+  const tot = mine.reduce((a, b) => a + b, 0), btot = top.reduce((a, b) => a + b, 0);
+  const hi = mine.indexOf(Math.max(...mine)), lo = mine.indexOf(Math.min(...mine));
+  const per = P.map(p => ({ p, pts: H.gws.reduce((t, _, g) => t + ptsOf(p.id, g), 0) })).map(x => ({ ...x, per: x.pts / (x.p.weekly / 1000) }));
+  const mvp = per.reduce((a, b) => b.per > a.per ? b : a), dud = per.reduce((a, b) => b.per < a.per ? b : a);
+  $("season-grid").innerHTML = [["Season points", tot], ["Most possible", btot], ["Best week", `${mine[hi]} (GW${H.gws[hi]})`], ["Worst week", `${mine[lo]} (GW${H.gws[lo]})`]]
+    .map(([l, v]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
+  $("season-notes").innerHTML = `<b>MVP:</b> ${esc(mvp.p.name)}, ${mvp.pts} points on ${k(mvp.p.weekly)} a week. <b>Dud:</b> ${esc(dud.p.name)}, ${dud.pts} points on ${k(dud.p.weekly)} a week.`;
+  chart(mine, top);
+}
+
+const nextGw = () => (D0.gameweek || 0) + 1;
+function locks() { return store.get("ppm-draft-locks") || []; }
+function lockIn() {
+  const L = locks().filter(l => l.gw !== nextGw());
+  L.push({ gw: nextGw(), cap, form, ids: picked().map(p => p.id) });
+  store.set("ppm-draft-locks", L.slice(-12));
+  renderLocks(); $("lock-status").textContent = `Locked in for gameweek ${nextGw()}. Come back after it's played to see how your XI scored.`;
+}
+function renderLocks() {
+  const L = locks().sort((a, b) => b.gw - a.gw);
+  $("lock").innerHTML = `${ic("calendar")}Lock in for gameweek ${nextGw()}`;
+  $("lock").disabled = !team.every(Boolean);
+  if (!L.length) { $("locks").hidden = true; return; }
+  const saved = { cap, form };
+  const rows = L.map(l => {
+    const g = H ? H.gws.indexOf(l.gw) : -1;
+    if (g < 0) return `<p><span>${ic("clock")} Gameweek ${l.gw}: locked in, waiting for it to be played.</span></p>`;
+    const mine = l.ids.reduce((t, id) => t + ptsOf(id, g), 0);
+    cap = l.cap; form = l.form; const best = bestBy(p => ptsOf(p.id, g), `gw${l.gw}`); cap = saved.cap; form = saved.form;
+    return `<p><span>${ic(mine >= best.total * 0.8 ? "tick" : "calendar")} Gameweek ${l.gw}: your locked XI scored <b>${mine}</b> points. The best ${k(l.cap)} ${l.form} that week scored ${best.total} (${Math.round(mine / Math.max(1, best.total) * 100)}%).</span></p>`;
+  });
+  $("locks").hidden = false; $("locks").innerHTML = `<h3 class="label">Your gameweek lock-ins</h3>` + rows.join("");
+}
+
+function renderRival() {
+  const full = team.every(Boolean);
+  if (!rival || !full || JSON.stringify(rival.ids) === JSON.stringify(team) || rival.cap !== cap) { $("rival").hidden = true; return; }
+  const them = rival.ids.map(id => byId[id]).filter(Boolean); if (them.length !== 11) { $("rival").hidden = true; return; }
+  const rt = them.reduce((t, p) => t + p.rating, 0) / 11, mt = picked().reduce((t, p) => t + p.rating, 0) / 11;
+  const rp = H ? seasonPts(rival.ids) : 0, mp = H ? seasonPts(picked().map(p => p.id)) : 0;
+  const win = (mt > rt) + (mp > rp);
+  $("rival").hidden = false;
+  $("rival").innerHTML = `<h3 class="label">You v the shared XI</h3><div class="sgrid"><div><b>${mt.toFixed(2)} v ${rt.toFixed(2)}</b><small>Team rating</small></div><div><b>${mp} v ${rp}</b><small>Season points</small></div></div>
+    <p class="final">${win === 2 ? "You win on both. Send it back to them." : win === 1 ? "One each. Call it a draw." : "Their XI wins this one. Back to the drawing board."}</p>`;
 }
 
 function renderScore() {
   const P = picked(), full = P.length === slots().length;
   $("score").hidden = !full;
-  if (!full) return;
+  if (!full) { if (H) renderLocks(); return; }
   const avg = P.reduce((t, p) => t + p.rating, 0) / P.length, best = bestXI(), pct = Math.round(avg / best.rating * 100);
   const verdict = pct >= 99 ? "Perfect. You found the best XI money can buy." : pct >= 95 ? "Elite recruitment. Sporting director material." : pct >= 90 ? "Very tidy business." : pct >= 85 ? "Decent, but there are bargains you missed." : "The board would like a word about value for money.";
   $("verdict").textContent = verdict;
   $("sgrid").innerHTML = [["Team rating", avg.toFixed(2)], ["Best possible", best.rating.toFixed(2)], ["Score", pct + "%"], ["Wage bill", k(spent()) + "/wk"]]
     .map(([l, v]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
   $("bestlist").textContent = "";
+  renderSeason(); renderRival(); renderLocks();
 }
 
 function link() {
@@ -449,6 +548,8 @@ function bind() {
     active = null; save(); renderPitch(); renderScore(); idlePicker(); });
   $("clear").addEventListener("click", () => { resetTeam(); active = 0; save(); renderPitch(); renderPicker(); renderScore(); });
   $("showbest").addEventListener("click", () => { const b = bestXI(); $("bestlist").textContent = `Best ${k(cap)} ${form}: ${b.ids.map(id => byId[id].name).join(", ")} (${k(b.wages)}/wk, rating ${b.rating.toFixed(2)}).`; });
+  $("lock").addEventListener("click", lockIn);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderSeason, 150); });
   $("share").addEventListener("click", () => {
     const P = picked(), avg = P.reduce((t, p) => t + p.rating, 0) / P.length, pct = Math.round(avg / bestXI().rating * 100);
     const text = `My ${k(cap)} wage-cap XI (${form}) rated ${avg.toFixed(2)}, ${pct}% of the best possible:\n${P.map(p => p.name).join(", ")}\n${link()}`;
@@ -465,6 +566,7 @@ fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.j
   const rk = (arr, key, desc) => { const s = [...arr].sort((a, b) => desc ? b[key] - a[key] : a[key] - b[key]); return new Map(s.map((p, i) => [p.id, 100 - i / (s.length - 1) * 100])); };
   const rr = rk(ALL, "rating", true), cr = rk(ALL, "ppm", false);
   ALL.forEach(p => { p.value = Math.round((rr.get(p.id) + cr.get(p.id)) / 2); byId[p.id] = p; });
+  D0 = data; H = data.history || null;
   if (data.season) $("season-label").textContent = `Premier League ${data.season} · mini game`;
   const params = new URLSearchParams(location.search), xi = params.get("xi");
   let loaded = false;
@@ -472,12 +574,13 @@ fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.j
     const [c, f, ids] = xi.split(".");
     const fm = Object.keys(FORMS).find(x => x.replace(/-/g, "") === f);
     if (fm && [500, 1000, 2000].includes(+c)) { cap = +c * 1000; form = fm; resetTeam((ids || "").split("-").map(Number)); loaded = true;
+      rival = { cap, form, ids: [...team] };
       $("shared").hidden = false; $("shared").textContent = "You're looking at someone's shared team. Change any player to make it your own, or press Start again."; }
   }
   if (!loaded) { const s = store.get("ppm-draft"); if (s && FORMS[s.form]) { cap = s.cap; form = s.form; resetTeam(s.team); } else resetTeam(); }
   $("cap").value = String(cap); $("formation").value = form;
   $("loading").hidden = true; $("builder").hidden = false;
-  bind(); renderPitch(); renderScore(); idlePicker();
+  bind(); renderPitch(); renderScore(); idlePicker(); renderLocks();
 }).catch(err => { $("loading").className = "status error"; $("loading").textContent = "Couldn't load the players. Refresh to try again."; console.warn(err); });
 </script>
 </body>
