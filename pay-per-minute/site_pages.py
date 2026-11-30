@@ -224,7 +224,8 @@ GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/prem
 GOLF_MENU = [("/golf/", "trophy", "Prize money per shot"), ("/golf/masters/prize-money/", "target", "The Masters"),
              ("/golf/pga-championship/prize-money/", "target", "PGA Championship"), ("/golf/us-open/prize-money/", "target", "US Open"),
              ("/golf/the-open/prize-money/", "target", "The Open"),
-             ("/golf/money-list/", "coins", "Money lists 2026"), ("/golf/liv-signing-fees/", "wallet", "LIV signing fees")]
+             ("/golf/money-list/", "coins", "Money lists 2026"), ("/golf/liv-signing-fees/", "wallet", "LIV signing fees"),
+             ("/golf/higher-or-lower/", "shuffle", "Golf higher or lower"), ("/golf-v-football/", "clock", "Golfers v footballers")]
 TAG_MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 29 11h20v20L30 50a4 4 0 0 1-5.7 0L10 35.7a4 4 0 0 1 0-5.7z" fill="currentColor"/>'
             '<circle cx="41" cy="19" r="4.5" fill="var(--ink)"/></svg>')
 NAV_CSS = """
@@ -272,7 +273,7 @@ def nav_html(current=""):
         return "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{ic(i)}{e(l)}</a>' for h, i, l in items)
     game_paths = [h for h, _, _ in GAMES_MENU] + ["/premier-league/games/"]
     here_pl = current.startswith("/premier-league/") and current not in game_paths
-    here_golf = current.startswith("/golf/")
+    here_golf = current.startswith("/golf")
     here_g = current in game_paths
     return (f'<nav class="topnav" aria-label="Main">\n  <div class="topnav-in">\n'
             f'    <a class="brand" href="/">{TAG_MARK}Price of <span>Sport</span></a>\n    <div class="menus">\n'
@@ -520,7 +521,8 @@ def render_player(assets, data, p):
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta">{chip(p["team"])}<span>{e(club)}</span><span>{POS_WORD[p["pos"]].capitalize()}</span><span>{e(season)}</span></div>'
             + f"<h1>{e(name)} salary</h1><p class='answer'>{answer}</p></header>"
-            + tiles_html + note_html + earn_html + fun_html + actions_html + club_html + near_html + faq_html(qas)
+            + tiles_html + note_html + earn_html + fun_html + actions_html
+            + receipt_html(f"/receipts/premier-league/{p['slug']}.png", name) + club_html + near_html + faq_html(qas)
             + f"<p class='source'>{ic('note')} Wage source: "
             + (f'<a href="{e(p["source_url"])}" rel="nofollow noopener">{e(source_text(p))}</a>' if p.get("source_url") else e(source_text(p)))
             + ". Reported estimate, before tax, excluding bonuses. "
@@ -1344,6 +1346,33 @@ def render_about(assets, data):
 
 # ---------- share cards ----------
 
+def receipt_items(p):
+    items = []
+    if p["ppm"]:
+        items.append(("1 x minute played", money(p["ppm"])))
+    if p["pos"] == "GK":
+        if p.get("saves"):
+            items.append(("1 x save", compact(p["earned"] / p["saves"])))
+        if p.get("cs"):
+            items.append(("1 x clean sheet", compact(p["earned"] / p["cs"])))
+    else:
+        if p["goals"]:
+            items.append(("1 x goal", compact(p["earned"] / p["goals"])))
+        if p["assists"]:
+            items.append(("1 x assist", compact(p["earned"] / p["assists"])))
+    items.append(("1 x week", gbp(p["weekly"])))
+    items.append(("Meal deal earned every", f"{4 / (p['weekly'] / 604800):.1f} sec"))
+    return items[:6]
+
+
+def receipt_html(path, name):
+    return (f'<section><h2>{ic("receipt", "h-ic")}Share {e(name)}\'s receipt</h2>'
+            f'<p class="lede">The bill, itemised. Save it and post it anywhere.</p>'
+            f'<a href="{path}" download><img src="{path}" alt="Price of Sport receipt for {e(name)}" width="540" height="675" loading="lazy" '
+            f'style="max-width:100%;height:auto;border-radius:8px;display:block"></a>'
+            f'<a class="cta" href="{path}" download>{ic("receipt")}Download the receipt</a></section>')
+
+
 def make_cards(data, ranks):
     if not og.AVAILABLE:
         print("Pillow or fonts missing: share cards skipped", flush=True)
@@ -1357,6 +1386,9 @@ def make_cards(data, ranks):
     C("/premier-league/", kicker=f"Premier League {season} · after gameweek {gw}", title="Pay per minute",
       line="Every player's wage divided by the minutes they actually play.")
     for p in players:
+        og.receipt(OUT / "receipts" / "premier-league" / f"{p['slug']}.png", title=p["display"],
+                   sub=f"{p['club']} · {season} · after GW{gw}", items=receipt_items(p),
+                   total=("Paid so far", compact(p["earned"])), tint=CLUB_COLOURS.get(p["team"], "#D62F28"))
         C(f"/premier-league/players/{p['slug']}/", kicker=f"{p['club']} · {POS_WORD[p['pos']]} · {season}", title=f"{p['display']} salary",
           big=money(p["ppm"]) if p["ppm"] else compact(p["earned"]), big_label="per minute played" if p["ppm"] else "paid without a league minute",
           line=f"£{p['weekly']:,} a week · {p['minutes']:,} league minutes", tint=CLUB_COLOURS.get(p["team"], "#D62F28"))

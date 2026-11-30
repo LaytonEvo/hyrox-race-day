@@ -297,7 +297,7 @@ def render_golfer(assets, data, g):
                            ("ball", "Per shot", usd(g["per_shot"]), f"{g['shots']:,} shots")]
                           + [(i, l, v, s) for i, (l, v, s) in zip(["clock", "calendar", "compass", "users"], est)]) if g["money"] else "")
             + f'<section><h2>{ic("list", "h-ic")}Majors in {year}</h2>{table}<p class="source">Majors where he made the cut and finished four rounds.</p></section>'
-            + fun_html + S.faq_html(qas)
+            + fun_html + (S.receipt_html(f"/receipts/golf/{g['slug']}.png", name) if g["money"] else "") + S.faq_html(qas)
             + f"<p class='source'>{ic('note')} Prize money in US dollars as published by each tournament. {RATE_NOTE}</p>")
     title = S.with_brand(f"{name} prize money {year}: earnings per shot")
     desc = (f"{name}'s {year} majors prize money: {usd(g['money'])}, {usd(g['per_shot'])} a shot. Per hole, per round and per minute, plus balls, gloves and the caddie's cut."
@@ -340,7 +340,9 @@ def render_hub(assets, data):
             + f"<h1>Golf prize money per shot</h1><p class='answer'>{answer}</p></header>"
             + f'<style>{S.HOME_CSS}</style><div class="games">{cards}'
               f'<a class="game" href="/golf/money-list/"><h3>{ic("coins")}Money lists 2026</h3><p>PGA Tour, LIV and DP World Tour prize money, per event.</p></a>'
-              f'<a class="game" href="/golf/liv-signing-fees/"><h3>{ic("wallet")}LIV signing fees</h3><p>The reported fees, per season and per day.</p></a></div>'
+              f'<a class="game" href="/golf/liv-signing-fees/"><h3>{ic("wallet")}LIV signing fees</h3><p>The reported fees, per season and per day.</p></a>'
+              f'<a class="game" href="/golf-v-football/"><h3>{ic("clock")}Golfers v footballers</h3><p>Who earns more per minute of work?</p></a>'
+              f'<a class="game" href="/golf/higher-or-lower/"><h3>{ic("shuffle")}Golf higher or lower</h3><p>Who earned more per shot? Keep the streak going.</p></a></div>'
             + f'<section><h2>{ic("trophy", "h-ic")}Top earners across the {year} majors</h2>{table}</section>'
             + S.faq_html(qas)
             + f"<p class='source'>{ic('note')} Scores and payouts from each major's published final leaderboard. {RATE_NOTE}</p>")
@@ -448,6 +450,127 @@ def render_liv(assets, data, fees, season):
                   body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
 
 
+# ---------- golf higher or lower ----------
+
+GAME_CSS = """
+.hol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hol .card { border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); padding: 18px; display: grid; gap: 8px; align-content: start; min-height: 190px; }
+.hol .card h2 { font-size: clamp(24px, 6vw, 40px); }
+.hol .card .v { font: 600 clamp(26px, 6vw, 40px)/1 var(--mono); color: var(--accent); }
+.hol .card small { color: var(--muted); }
+.hol-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hol-actions button { font: 600 16px/1 var(--sans, inherit); padding: 14px 20px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.hol-actions button.ghost { background: transparent; color: var(--ink); }
+.hol-score { font: 600 14px/1 var(--mono); color: var(--muted); }
+.hol-msg { min-height: 1.5em; font-weight: 600; }
+.seen-chips { display: flex; flex-wrap: wrap; gap: 6px; } .seen-chips a { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--sheet); font-size: 13px; }
+@media (max-width: 520px) { .hol { grid-template-columns: 1fr; } .hol .card { min-height: 0; } }
+"""
+
+GAME_JS = """
+(function () {
+  const P = JSON.parse(document.getElementById('golf-data').textContent);
+  const $ = id => document.getElementById(id);
+  const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let cur, next, score = 0, best = 0, seen = [], busy = false;
+  try { best = +localStorage.getItem('pos-golf-hol-best') || 0; } catch (e) {}
+  const pick = () => { let q; do { q = P[Math.floor(Math.random() * P.length)]; } while (q === cur || Math.abs(q.v - cur.v) < 1); return q; };
+  const card = (p, show) => `<small>${esc(p.e)}</small><h2>${esc(p.n)}</h2><div class="v">${show ? usd(p.v) : '?'}</div><small>${show ? 'per shot' : 'per shot: higher or lower?'}</small>`;
+  function render() {
+    $('a').innerHTML = card(cur, true); $('b').innerHTML = card(next, false);
+    $('score').textContent = `Streak ${score} · best ${best}`; $('msg').textContent = '';
+    $('again').hidden = true; $('hi').hidden = $('lo').hidden = false; busy = false;
+  }
+  function guess(higher) {
+    if (busy) return; busy = true;
+    const right = higher ? next.v >= cur.v : next.v <= cur.v;
+    $('b').innerHTML = card(next, true);
+    if (!seen.includes(next)) seen.push(next);
+    if (right) {
+      score++; if (score > best) { best = score; try { localStorage.setItem('pos-golf-hol-best', best); } catch (e) {} }
+      $('msg').textContent = `Yes: ${next.n} earned ${usd(next.v)} a shot.`;
+      setTimeout(() => { cur = next; next = pick(); render(); }, 1100);
+    } else {
+      $('msg').textContent = `No: ${next.n} earned ${usd(next.v)} a shot. Final streak: ${score}.`;
+      $('hi').hidden = $('lo').hidden = true; $('again').hidden = false;
+      $('seen').innerHTML = '<h3 class="label">See their prize money</h3><div class="seen-chips">' +
+        seen.slice(-12).map(p => `<a href="/golf/players/${p.s}/">${esc(p.n)}</a>`).join('') + '</div>';
+    }
+  }
+  function start() { score = 0; cur = P[Math.floor(Math.random() * P.length)]; seen = [cur]; next = pick(); $('seen').innerHTML = ''; render(); }
+  $('hi').onclick = () => guess(true); $('lo').onclick = () => guess(false); $('again').onclick = start;
+  start();
+})();
+"""
+
+
+def render_game(assets, data):
+    pool = [{"n": g["name"], "s": g["slug"], "v": round(g["per_shot"], 2),
+             "e": ", ".join(f"{p['place']} {ev['name']}" for ev, p in g["results"])} for g in data["players"].values() if g["money"]]
+    crumbs = golf_crumbs(("Higher or lower", "/golf/higher-or-lower/"))
+    qas = [("How does golf higher or lower work?",
+            "You see one golfer's prize money per shot from the majors. Guess whether the next golfer earned more or less per shot. Keep going for a streak."),
+           ("Where do the numbers come from?", "Official prize money from each major divided by the shots each player took. <a href='/golf/'>All the figures</a>.")]
+    body = (S.crumbs_html(crumbs)
+            + '<header class="ph"><div class="meta"><span>Golf</span><span>Game</span></div>'
+            + "<h1>Golf higher or lower</h1><p class='answer'>Who earned more <strong>per shot</strong> at the majors? Keep the streak going.</p></header>"
+            + f"<style>{GAME_CSS}</style>"
+            + '<p class="hol-score" id="score"></p><div class="hol"><div class="card" id="a"></div><div class="card" id="b"></div></div>'
+            + '<div class="hol-actions"><button id="hi" type="button">Higher</button><button id="lo" type="button" class="ghost">Lower</button>'
+              '<button id="again" type="button" hidden>Play again</button></div><p class="hol-msg" id="msg" role="status"></p><div id="seen"></div>'
+            + f'<script type="application/json" id="golf-data">{json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")}</script>'
+            + f"<script>{GAME_JS}</script>" + S.faq_html(qas))
+    return S.page(assets, path="/golf/higher-or-lower/", title=S.with_brand("Golf higher or lower: prize money per shot"),
+                  description="Who earned more per shot at golf's majors? A free higher-or-lower game built on official prize money.",
+                  body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
+
+
+# ---------- golfer v footballer ----------
+
+def render_versus(assets, data):
+    pl = [p for p in (data.get("_pl") or []) if p.get("ppm") and p["minutes"] >= 270]
+    if not pl:
+        return None
+    golfers = []
+    for g in data["players"].values():
+        if g["money"]:
+            gpm = g["money"] / USD_PER_GBP / (g["rounds"] * MIN_PER_ROUND)
+            golfers.append((g, gpm, min(pl, key=lambda p: abs(p["ppm"] - gpm))))
+    golfers.sort(key=lambda t: -t[1])
+    top_g, top_gpm, _ = golfers[0]
+    top_f = max(pl, key=lambda p: p["ppm"])
+    haaland = next((p for p in pl if p["slug"] == "erling-haaland"), top_f)
+    need_round = haaland["ppm"] * MIN_PER_ROUND * USD_PER_GBP
+    beats = sum(1 for p in pl if p["ppm"] < top_gpm)
+    flink = lambda p: f'<a href="/premier-league/players/{p["slug"]}/">{e(p["display"])}</a>'
+    answer = (f"The best-paid golfer per minute of work was {glink(top_g)}: about <strong>{S.money(top_gpm)} a minute</strong> on the "
+              f"course at the {top_g['results'][0][0]['year']} majors. That's more than {beats} of the {len(pl)} regular Premier League players we track earn per minute played. "
+              f"{flink(haaland)} costs {S.money(haaland['ppm'])} per league minute; to match that, a golfer would need about {usd_c(need_round)} for every round.")
+    rows = "".join(
+        f"<tr><td class='n'>{i + 1}</td><td>{glink(g)}</td><td class='n ppm'>{S.money(gpm)}</td><td>{flink(f)}</td><td class='n'>{S.money(f['ppm'])}</td></tr>"
+        for i, (g, gpm, f) in enumerate(golfers[:25]))
+    table = ("<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Golfer</th><th class='n'>£ per minute</th>"
+             f"<th>Paid like</th><th class='n'>£ per minute</th></tr></thead><tbody>{rows}</tbody></table></div>")
+    qas = [("Who earns more per minute, golfers or footballers?",
+            f"Mostly footballers. The best-paid golfer per minute, {e(top_g['name'])}, earned about {S.money(top_gpm)} a minute at the majors, more than {beats} of {len(pl)} "
+            "regular Premier League players. But footballers are paid every week whether they play or not, while golfers only earn prize money when they make the cut."),
+           ("How is a golfer's pay per minute worked out?",
+            f"Prize money from the majors divided by the time on the course, at about 4 hours 45 minutes a round, converted to pounds. {RATE_NOTE}"),
+           ("How is a footballer's pay per minute worked out?",
+            "Reported wages paid so far this season divided by Premier League minutes played. <a href='/premier-league/'>See every player</a>.")]
+    crumbs = [("Home", "/"), ("Golfers v footballers", "/golf-v-football/")]
+    body = (S.crumbs_html(crumbs)
+            + '<header class="ph"><div class="meta"><span>Golf</span><span>Premier League</span><span>Per minute</span></div>'
+            + f"<h1>Golfers v footballers: who earns more per minute?</h1><p class='answer'>{answer}</p></header>"
+            + f'<section><h2>{ic("clock", "h-ic")}Top golfers and the footballer paid like them</h2>{table}'
+            + f"<p class='source'>Golfers: majors prize money per minute on the course. Footballers: wages per Premier League minute, {e(str(len(pl)))} players with 270+ minutes. {RATE_NOTE}</p></section>"
+            + S.faq_html(qas))
+    return S.page(assets, path="/golf-v-football/", title=S.with_brand("Golfers v footballers: who earns more per minute?"),
+                  description=f"{top_g['name']} earned about {S.money(top_gpm)} a minute at golf's majors. How the top golfers compare with Premier League footballers, per minute of work.",
+                  body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
+
+
 def end_date(ev):
     """Last day of the event from strings like 'April 9–12, 2026' or '16–19 July 2026'."""
     txt = ev["dates"].replace("–", "-")
@@ -475,6 +598,12 @@ def render(assets, out, pl_players=None):
     for ev in data["events"]:
         S.write(out / ev["path"].strip("/") / "index.html", render_event(assets, data, ev))
         dates[ev["path"]] = end_date(ev)
+    S.write(out / "golf" / "higher-or-lower" / "index.html", render_game(assets, data))
+    vs = render_versus(assets, data)
+    if vs:
+        S.write(out / "golf-v-football" / "index.html", vs)
+        dates["/golf-v-football/"] = dates["/golf/"]
+    dates["/golf/higher-or-lower/"] = dates["/golf/"]
     season, fees = read_csv("season_2026.csv"), read_csv("liv_fees.csv")
     if season:
         S.write(out / "golf" / "money-list" / "index.html", render_money_list(assets, data, season))
@@ -495,6 +624,12 @@ def render(assets, out, pl_players=None):
               big_label=f"a shot: {w['name']}", line=f"{usd(w['money'])} for {w['total']} shots · {ev['year']}")
         for g in data["players"].values():
             if g["money"]:
+                og.receipt(out / "receipts" / "golf" / f"{g['slug']}.png", title=g["name"], tint=TINT,
+                           sub=f"{g['results'][0][0]['year']} majors · {len(g['results'])} played",
+                           items=[("1 x shot", usd(g["per_shot"])), ("1 x hole", usd(g["money"] / g["holes"])),
+                                  ("1 x round", usd_c(g["money"] / g["rounds"])), ("1 x mile walked", usd_c(g["money"] / g["miles"]) if g["miles"] else "-"),
+                                  ("Caddie's cut", usd_c(sum(p["money"] * caddie_share(p["place"]) for _, p in g["results"])))],
+                           total=("Majors total", usd_c(g["money"])))
                 C(f"/golf/players/{g['slug']}/", kicker=f"Golf · {g['results'][0][0]['year']} majors", title=f"{g['name']}",
                   big=usd(g["per_shot"]), big_label="per shot", line=f"{usd(g['money'])} from {len(g['results'])} majors")
     return dates
