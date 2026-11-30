@@ -66,7 +66,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         """Send the other form of the domain (with or without www.) to the canonical one, so search engines see one site."""
         host = (self.headers.get("Host") or "").split(":")[0].lower()
         base = CANONICAL_HOST[4:] if CANONICAL_HOST.startswith("www.") else CANONICAL_HOST
-        if CANONICAL_HOST and host != CANONICAL_HOST and host in (base, "www." + base):
+        alias = host in (base, "www." + base) or host.endswith(".up.railway.app")  # Railway's own address too
+        if CANONICAL_HOST and host != CANONICAL_HOST and alias and not self.path.startswith("/health"):
             self.send_response(301)
             self.send_header("Location", f"https://{CANONICAL_HOST}{self.path}")
             self.end_headers()
