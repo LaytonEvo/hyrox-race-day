@@ -24,6 +24,35 @@ BALL_GBP = 4.60              # a premium tour ball at about £55 a dozen
 GLOVES_PER_ROUND = 1
 GLOVE_GBP = 25.0
 CADDIE = [(1, 0.10), (10, 0.07), (999, 0.05)]  # typical caddie share: 10% for a win, 7% for a top 10, 5% otherwise
+# Paying their own way: rough, clearly labelled estimates (all USD).
+REGION = {**{c: "na" for c in ("USA", "CAN", "MEX")},
+          **{c: "eu" for c in ("ENG", "SCO", "WAL", "NIR", "IRL", "SWE", "ESP", "DNK", "NOR", "DEU", "AUT", "BEL", "FIN", "FRA", "ITA", "NLD", "POL")},
+          **{c: "oc" for c in ("AUS", "NZL")}, **{c: "as" for c in ("JPN", "KOR", "CHN", "PHL", "THA", "IND", "TWN")},
+          **{c: "af" for c in ("ZAF", "ZIM")}, **{c: "sa" for c in ("CHL", "COL", "VEN", "ARG", "PAR", "BRA")}}
+FARE = {  # typical economy return fare from a player's home region to a venue region
+    "na": {"us": 450, "uk": 1000}, "eu": {"us": 750, "uk": 250}, "oc": {"us": 1800, "uk": 1700},
+    "as": {"us": 1300, "uk": 1000}, "af": {"us": 1400, "uk": 900}, "sa": {"us": 900, "uk": 1200}}
+VENUE = {  # venue region and a typical hotel night during the event week (major weeks push prices up)
+    "masters": ("us", 600, "Augusta"), "pga-championship": ("us", 350, "Philadelphia"),
+    "us-open": ("us", 700, "the Hamptons"), "the-open": ("uk", 330, "Southport")}
+NIGHTS = 7
+KIT = [("Driver", 549), ("Fairway wood", 329), ("Hybrid", 279), ("Irons, 4 to PW", 1399), ("Three wedges", 537),
+       ("Putter", 399), ("Tour bag", 349), ("Shoes", 180)]  # retail, GBP
+KIT_GBP = sum(v for _, v in KIT)
+COSTS_NOTE = ("Flights are a typical economy return from the player's home country; hotels are a typical room for the week "
+              f"({NIGHTS} nights) at event-week prices; kit is a full bag at UK retail prices. Tour pros usually get kit free and travel far better. All estimates.")
+
+
+def shots_txt(x):
+    return "less than one shot" if x < 1 else f"{round(x)} shot{'s' if round(x) != 1 else ''}"
+
+
+def week_cost(ev, country):
+    region, night, _ = VENUE.get(ev["key"], ("us", 400, ""))
+    fare = FARE.get(REGION.get(country, "na"), FARE["na"])[region]
+    return fare, night * NIGHTS
+
+
 ASSUMPTIONS = ("Estimates assume a tour round takes about 4 hours 45 minutes, players walk about 1.4 times the course's yardage, "
                f"use {BALLS_PER_ROUND} balls a round at about £{BALL_GBP:.2f} each and a new £{GLOVE_GBP:.0f} glove each round, and that "
                "caddies take the customary share of prize money: about 10% for a win, 7% for a top 10 and 5% otherwise. Real deals vary.")
@@ -166,6 +195,17 @@ def render_event(assets, data, ev):
     course = (f'<section><h2>{ic("compass", "h-ic")}The course</h2><p class="lede">{e(ev["course"])}, {e(ev["location"])}: par {ev["par"]}, '
               f"{ev['yardage']:,} yards. Over four rounds a player walks roughly {miles:.0f} miles, so {e(win['name'])} earned about "
               f"{usd(win['money'] / miles)} for every mile he walked.</p></section>") if ev["yardage"] else ""
+    region, night, town = VENUE.get(ev["key"], ("us", 400, ""))
+    fare_home, hotel = week_cost(ev, win["country"])
+    week = fare_home + hotel
+    cheapest = min(pros, key=lambda p: p["money"])
+    cost_html = (f'<section><h2>{ic("house", "h-ic")}If they paid their own way</h2>'
+                 f"<p class='lede'>A week in {e(town)} at {e(ev['name'].replace('The ', ''))}-week prices: about {usd(night)} a night for {NIGHTS} nights ({usd(hotel)}), plus an economy flight. "
+                 f"For {e(win['name'])}, flying from home, that's about <strong>{usd(week)}</strong>, which his prize money covered in "
+                 f"<strong>{shots_txt(week / win['per_shot'])}</strong>. "
+                 f"Even last place, {e(cheapest['name'])}, cleared it in {max(1, round(sum(week_cost(ev, cheapest['country'])) / cheapest['per_shot']))} shots. "
+                 f"A player who missed the cut went home with no prize money and a bill of roughly {usd_c(FARE['na'][region] + hotel)} to {usd_c(FARE['oc'][region] + hotel)}.</p>"
+                 f"<p class='source'>{e(COSTS_NOTE)}</p></section>")
     qas = [(f"How much did the winner of the {ev['year']} {ev['name']} get?",
             f"{e(win['name'])} won {usd(win['money'])} (about {gbp_of(win['money'])}), which works out at {usd(win['per_shot'])} for each of his {win['total']} shots."),
            (f"What was the total prize money at the {ev['year']} {ev['name']}?",
@@ -182,7 +222,7 @@ def render_event(assets, data, ev):
             + f'<header class="ph"><div class="meta"><span>Golf</span><span>{e(ev["dates"])}</span><span>{e(ev["course"])}</span></div>'
             + f"<h1>{e(title_name)}</h1><p class='answer'>{answer}</p></header>" + tiles
             + f'<section><h2>{ic("list", "h-ic")}Every payout, per shot and per hole</h2>{table}</section>'
-            + price_html + course + S.faq_html(qas)
+            + price_html + course + cost_html + S.faq_html(qas)
             + f'<section><h2>{ic("trophy", "h-ic")}The other majors</h2><div class="chips">{others}</div></section>'
             + f"<p class='source'>{ic('note')} Scores and payouts: <a href='{e(ev['source'])}' rel='nofollow noopener'>published final leaderboard</a>. {RATE_NOTE}</p>")
     title = S.with_brand(f"{ev['name']} prize money {ev['year']}: every payout per shot")
@@ -230,7 +270,17 @@ def render_golfer(assets, data, g):
             near = min(pl, key=lambda p: abs(p["ppm"] - gpm))
             fun.append(("clock", f"At about {S.money(gpm)} a minute on the course, he earns at a similar rate per minute to "
                                  f"<a href='/premier-league/players/{near['slug']}/'>{e(near['display'])}</a> on the pitch ({S.money(near['ppm'])} a Premier League minute)."))
-    fun_html = ('<section><h2>' + ic("sparkle", "h-ic") + 'In numbers</h2><div class="facts"><ul class="facts">'
+    trips = [(ev, *week_cost(ev, p["country"])) for ev, p in g["results"]]
+    travel = sum(f + h for _, f, h in trips)
+    kit_usd = KIT_GBP * USD_PER_GBP
+    own_rows = "".join(f"<tr><td>{e(ev['name'])}</td><td class='n'>{usd(f)}</td><td class='n'>{usd(h)}</td><td class='n'>{usd(f + h)}</td></tr>" for ev, f, h in trips)
+    own_html = (f'<section><h2>{ic("house", "h-ic")}If he paid his own way</h2>'
+                "<div class='tscroll'><table class='wtable'><thead><tr><th>Major</th><th class='n'>Flight</th><th class='n'>Hotel</th><th class='n'>Week</th></tr></thead>"
+                f"<tbody>{own_rows}</tbody></table></div><p class='lede'>Flights and hotels for his {n} major{'s' if n != 1 else ''} come to about <strong>{usd(travel)}</strong>, "
+                f"and a full bag of kit at retail prices about {usd(kit_usd)} (£{KIT_GBP:,})."
+                + (f" His prize money covered the lot in about <strong>{max(1, round((travel + kit_usd) / g['per_shot']))} shots</strong>." if g["money"] else "")
+                + f"</p><p class='source'>{e(COSTS_NOTE)}</p></section>")
+    fun_html = own_html + ('<section><h2>' + ic("sparkle", "h-ic") + 'In numbers</h2><div class="facts"><ul class="facts">'
                 + "".join(f"<li>{ic(i)}<span>{t}</span></li>" for i, t in fun) + f"</ul></div><p class='source'>{e(ASSUMPTIONS)}</p></section>")
     crumbs = golf_crumbs((name, f"/golf/players/{g['slug']}/"))
     best = max(g["results"], key=lambda r: r[1]["money"])

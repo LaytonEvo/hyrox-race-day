@@ -17,6 +17,7 @@
      "name": "Rory McIlroy",
      "wiki": "Rory McIlroy",
      "amateur": false,
+     "country": "NIR",
      "rounds": [
       67,
       65,
@@ -31,6 +32,7 @@
      "name": "Scottie Scheffler",
      "wiki": "Scottie Scheffler",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       74,
@@ -45,6 +47,7 @@
      "name": "Tyrrell Hatton",
      "wiki": "Tyrrell Hatton",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       74,
       66,
@@ -59,6 +62,7 @@
      "name": "Russell Henley",
      "wiki": "Russell Henley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       71,
@@ -73,6 +77,7 @@
      "name": "Justin Rose",
      "wiki": "Justin Rose",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       70,
       69,
@@ -87,6 +92,7 @@
      "name": "Cameron Young",
      "wiki": "Cameron Young",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       67,
@@ -101,6 +107,7 @@
      "name": "Sam Burns",
      "wiki": "Sam Burns",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       71,
@@ -115,6 +122,7 @@
      "name": "Collin Morikawa",
      "wiki": "Collin Morikawa",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       69,
@@ -129,6 +137,7 @@
      "name": "Max Homa",
      "wiki": "Max Homa",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       70,
@@ -143,6 +152,7 @@
      "name": "Xander Schauffele",
      "wiki": "Xander Schauffele",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       72,
@@ -157,6 +167,7 @@
      "name": "Jake Knapp",
      "wiki": "Jake Knapp",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       69,
@@ -171,6 +182,7 @@
      "name": "Patrick Cantlay",
      "wiki": "Patrick Cantlay",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       77,
       67,
@@ -185,6 +197,7 @@
      "name": "Jason Day",
      "wiki": "Jason Day",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       69,
       71,
@@ -199,6 +212,7 @@
      "name": "Brooks Koepka",
      "wiki": "Brooks Koepka",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       69,
@@ -213,6 +227,7 @@
      "name": "Hideki Matsuyama",
      "wiki": "Hideki Matsuyama",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       72,
       70,
@@ -227,6 +242,7 @@
      "name": "Patrick Reed",
      "wiki": "Patrick Reed",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       69,
@@ -241,6 +257,7 @@
      "name": "Jordan Spieth",
      "wiki": "Jordan Spieth",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       73,
@@ -255,6 +272,7 @@
      "name": "Matt Fitzpatrick",
      "wiki": "Matt Fitzpatrick",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       74,
       69,
@@ -269,6 +287,7 @@
      "name": "Viktor Hovland",
      "wiki": "Viktor Hovland",
      "amateur": false,
+     "country": "NOR",
      "rounds": [
       75,
       71,
@@ -283,6 +302,7 @@
      "name": "Maverick McNealy",
      "wiki": "Maverick McNealy",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       77,
       70,
@@ -297,6 +317,7 @@
      "name": "Ludvig Åberg",
      "wiki": "Ludvig Åberg",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       74,
       70,
@@ -311,6 +332,7 @@
      "name": "Keegan Bradley",
      "wiki": "Keegan Bradley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       74,
@@ -325,6 +347,7 @@
      "name": "Wyndham Clark",
      "wiki": "Wyndham Clark",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       68,
@@ -339,6 +362,7 @@
      "name": "Michael Brennan",
      "wiki": "Michael Brennan (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       71,
@@ -353,6 +377,7 @@
      "name": "Brian Campbell",
      "wiki": "Brian Campbell (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       73,
@@ -367,6 +392,7 @@
      "name": "Chris Gotterup",
      "wiki": "Chris Gotterup",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       69,
@@ -381,6 +407,7 @@
      "name": "Matt McCarty",
      "wiki": "Matt McCarty (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       73,
@@ -395,6 +422,7 @@
      "name": "Adam Scott",
      "wiki": "Adam Scott (golfer)",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       72,
       74,
@@ -409,6 +437,7 @@
      "name": "Sam Stevens",
      "wiki": "Sam Stevens (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       74,
@@ -423,6 +452,7 @@
      "name": "Harris English",
      "wiki": "Harris English",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       71,
@@ -437,6 +467,7 @@
      "name": "Shane Lowry",
      "wiki": "Shane Lowry",
      "amateur": false,
+     "country": "IRL",
      "rounds": [
       70,
       69,
@@ -451,6 +482,7 @@
      "name": "Alex Norén",
      "wiki": "Alex Norén",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       77,
       71,
@@ -465,6 +497,7 @@
      "name": "Tommy Fleetwood",
      "wiki": "Tommy Fleetwood",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       68,
@@ -479,6 +512,7 @@
      "name": "Ben Griffin",
      "wiki": "Ben Griffin (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       69,
@@ -493,6 +527,7 @@
      "name": "Brian Harman",
      "wiki": "Brian Harman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       79,
       69,
@@ -507,6 +542,7 @@
      "name": "Dustin Johnson",
      "wiki": "Dustin Johnson",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       71,
@@ -521,6 +557,7 @@
      "name": "Gary Woodland",
      "wiki": "Gary Woodland",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       75,
@@ -535,6 +572,7 @@
      "name": "Ryan Gerard",
      "wiki": "Ryan Gerard",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       72,
@@ -549,6 +587,7 @@
      "name": "Li Haotong",
      "wiki": "Li Haotong",
      "amateur": false,
+     "country": "CHN",
      "rounds": [
       71,
       69,
@@ -563,6 +602,7 @@
      "name": "Jon Rahm",
      "wiki": "Jon Rahm",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       78,
       70,
@@ -577,6 +617,7 @@
      "name": "Jacob Bridgeman",
      "wiki": "Jacob Bridgeman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       74,
@@ -591,6 +632,7 @@
      "name": "Kristoffer Reitan",
      "wiki": "Kristoffer Reitan",
      "amateur": false,
+     "country": "NOR",
      "rounds": [
       72,
       69,
@@ -605,6 +647,7 @@
      "name": "Sepp Straka",
      "wiki": "Sepp Straka",
      "amateur": false,
+     "country": "AUT",
      "rounds": [
       73,
       72,
@@ -619,6 +662,7 @@
      "name": "Nick Taylor",
      "wiki": "Nick Taylor (golfer)",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       71,
       72,
@@ -633,6 +677,7 @@
      "name": "Justin Thomas",
      "wiki": "Justin Thomas",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       74,
@@ -647,6 +692,7 @@
      "name": "Im Sung-jae",
      "wiki": "Im Sung-jae",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       76,
       69,
@@ -661,6 +707,7 @@
      "name": "Kim Si-woo",
      "wiki": "Kim Si-woo",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       75,
       73,
@@ -675,6 +722,7 @@
      "name": "Aaron Rai",
      "wiki": "Aaron Rai",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       74,
@@ -689,6 +737,7 @@
      "name": "Corey Conners",
      "wiki": "Corey Conners",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       75,
       73,
@@ -703,6 +752,7 @@
      "name": "Marco Penge",
      "wiki": "Marco Penge",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       76,
       69,
@@ -717,6 +767,7 @@
      "name": "Kurt Kitayama",
      "wiki": "Kurt Kitayama",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       79,
@@ -731,6 +782,7 @@
      "name": "Sergio García",
      "wiki": "Sergio García",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       72,
       75,
@@ -745,6 +797,7 @@
      "name": "Rasmus Højgaard",
      "wiki": "Rasmus Højgaard",
      "amateur": false,
+     "country": "DNK",
      "rounds": [
       78,
       70,
@@ -759,6 +812,7 @@
      "name": "Charl Schwartzel",
      "wiki": "Charl Schwartzel",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       75,
       73,
@@ -787,6 +841,7 @@
      "name": "Aaron Rai",
      "wiki": "Aaron Rai",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       70,
       69,
@@ -801,6 +856,7 @@
      "name": "Jon Rahm",
      "wiki": "Jon Rahm",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       69,
       70,
@@ -815,6 +871,7 @@
      "name": "Alex Smalley",
      "wiki": "Alex Smalley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       69,
@@ -829,6 +886,7 @@
      "name": "Ludvig Åberg",
      "wiki": "Ludvig Åberg",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       72,
       66,
@@ -843,6 +901,7 @@
      "name": "Matti Schmid",
      "wiki": "Matti Schmid",
      "amateur": false,
+     "country": "DEU",
      "rounds": [
       69,
       72,
@@ -857,6 +916,7 @@
      "name": "Justin Thomas",
      "wiki": "Justin Thomas",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       69,
@@ -871,6 +931,7 @@
      "name": "Rory McIlroy",
      "wiki": "Rory McIlroy",
      "amateur": false,
+     "country": "NIR",
      "rounds": [
       74,
       67,
@@ -885,6 +946,7 @@
      "name": "Xander Schauffele",
      "wiki": "Xander Schauffele",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       73,
@@ -899,6 +961,7 @@
      "name": "Cameron Smith",
      "wiki": "Cameron Smith (golfer)",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       69,
       71,
@@ -913,6 +976,7 @@
      "name": "Chris Gotterup",
      "wiki": "Chris Gotterup",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       65,
@@ -927,6 +991,7 @@
      "name": "Kurt Kitayama",
      "wiki": "Kurt Kitayama",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       69,
@@ -941,6 +1006,7 @@
      "name": "Patrick Reed",
      "wiki": "Patrick Reed",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       72,
@@ -955,6 +1021,7 @@
      "name": "Justin Rose",
      "wiki": "Justin Rose",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       70,
       73,
@@ -969,6 +1036,7 @@
      "name": "Matt Fitzpatrick",
      "wiki": "Matt Fitzpatrick",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       70,
       72,
@@ -983,6 +1051,7 @@
      "name": "Max Greyserman",
      "wiki": "Max Greyserman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       69,
@@ -997,6 +1066,7 @@
      "name": "Ben Griffin",
      "wiki": "Ben Griffin (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       70,
@@ -1011,6 +1081,7 @@
      "name": "Scottie Scheffler",
      "wiki": "Scottie Scheffler",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       71,
@@ -1025,6 +1096,7 @@
      "name": "Pádraig Harrington",
      "wiki": "Pádraig Harrington",
      "amateur": false,
+     "country": "IRL",
      "rounds": [
       74,
       69,
@@ -1039,6 +1111,7 @@
      "name": "Stephan Jäger",
      "wiki": "Stephan Jäger",
      "amateur": false,
+     "country": "DEU",
      "rounds": [
       67,
       70,
@@ -1053,6 +1126,7 @@
      "name": "Min Woo Lee",
      "wiki": "Min Woo Lee",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       67,
       70,
@@ -1067,6 +1141,7 @@
      "name": "Maverick McNealy",
      "wiki": "Maverick McNealy",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       67,
@@ -1081,6 +1156,7 @@
      "name": "Joaquín Niemann",
      "wiki": "Joaquín Niemann",
      "amateur": false,
+     "country": "CHL",
      "rounds": [
       69,
       73,
@@ -1095,6 +1171,7 @@
      "name": "David Puig",
      "wiki": "David Puig",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       71,
       67,
@@ -1109,6 +1186,7 @@
      "name": "Jordan Spieth",
      "wiki": "Jordan Spieth",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -1123,6 +1201,7 @@
      "name": "Sam Burns",
      "wiki": "Sam Burns",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       72,
@@ -1137,6 +1216,7 @@
      "name": "Bud Cauley",
      "wiki": "Bud Cauley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -1151,6 +1231,7 @@
      "name": "Daniel Hillier",
      "wiki": "Daniel Hillier",
      "amateur": false,
+     "country": "NZL",
      "rounds": [
       71,
       69,
@@ -1165,6 +1246,7 @@
      "name": "Tom Hoge",
      "wiki": "Tom Hoge",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       70,
@@ -1179,6 +1261,7 @@
      "name": "Hideki Matsuyama",
      "wiki": "Hideki Matsuyama",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       70,
       67,
@@ -1193,6 +1276,7 @@
      "name": "Alex Norén",
      "wiki": "Alex Norén",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       71,
       73,
@@ -1207,6 +1291,7 @@
      "name": "Andrew Novak",
      "wiki": "Andrew Novak",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       70,
@@ -1221,6 +1306,7 @@
      "name": "Nick Taylor",
      "wiki": "Nick Taylor (golfer)",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       69,
       72,
@@ -1235,6 +1321,7 @@
      "name": "Cameron Young",
      "wiki": "Cameron Young",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       67,
@@ -1249,6 +1336,7 @@
      "name": "Daniel Berger",
      "wiki": "Daniel Berger (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       70,
@@ -1263,6 +1351,7 @@
      "name": "Christiaan Bezuidenhout",
      "wiki": "Christiaan Bezuidenhout",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       72,
       72,
@@ -1277,6 +1366,7 @@
      "name": "Patrick Cantlay",
      "wiki": "Patrick Cantlay",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       69,
@@ -1291,6 +1381,7 @@
      "name": "Ryan Fox",
      "wiki": "Ryan Fox",
      "amateur": false,
+     "country": "NZL",
      "rounds": [
       70,
       70,
@@ -1305,6 +1396,7 @@
      "name": "Ryo Hisatsune",
      "wiki": "Ryo Hisatsune",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       67,
       73,
@@ -1319,6 +1411,7 @@
      "name": "Martin Kaymer",
      "wiki": "Martin Kaymer",
      "amateur": false,
+     "country": "DEU",
      "rounds": [
       67,
       75,
@@ -1333,6 +1426,7 @@
      "name": "Kim Si-woo",
      "wiki": "Kim Si-woo",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       71,
       67,
@@ -1347,6 +1441,7 @@
      "name": "Li Haotong",
      "wiki": "Li Haotong",
      "amateur": false,
+     "country": "CHN",
      "rounds": [
       71,
       69,
@@ -1361,6 +1456,7 @@
      "name": "Aldrich Potgieter",
      "wiki": "Aldrich Potgieter",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       67,
       70,
@@ -1375,6 +1471,7 @@
      "name": "Chandler Blanchet",
      "wiki": "Chandler Blanchet",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       73,
@@ -1389,6 +1486,7 @@
      "name": "Nicolai Højgaard",
      "wiki": "Nicolai Højgaard",
      "amateur": false,
+     "country": "DNK",
      "rounds": [
       69,
       75,
@@ -1403,6 +1501,7 @@
      "name": "Dustin Johnson",
      "wiki": "Dustin Johnson",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       70,
@@ -1417,6 +1516,7 @@
      "name": "Michael Kim",
      "wiki": "Michael Kim (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       70,
@@ -1431,6 +1531,7 @@
      "name": "Chris Kirk",
      "wiki": "Chris Kirk",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       70,
@@ -1445,6 +1546,7 @@
      "name": "Shane Lowry",
      "wiki": "Shane Lowry",
      "amateur": false,
+     "country": "IRL",
      "rounds": [
       68,
       76,
@@ -1459,6 +1561,7 @@
      "name": "Denny McCarthy",
      "wiki": "Denny McCarthy",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       71,
@@ -1473,6 +1576,7 @@
      "name": "Taylor Pendrith",
      "wiki": "Taylor Pendrith",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       72,
       72,
@@ -1487,6 +1591,7 @@
      "name": "Kristoffer Reitan",
      "wiki": "Kristoffer Reitan",
      "amateur": false,
+     "country": "NOR",
      "rounds": [
       71,
       72,
@@ -1501,6 +1606,7 @@
      "name": "Jhonattan Vegas",
      "wiki": "Jhonattan Vegas",
      "amateur": false,
+     "country": "VEN",
      "rounds": [
       73,
       71,
@@ -1515,6 +1621,7 @@
      "name": "Matt Wallace",
      "wiki": "Matt Wallace (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       71,
@@ -1529,6 +1636,7 @@
      "name": "Corey Conners",
      "wiki": "Corey Conners",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       68,
       73,
@@ -1543,6 +1651,7 @@
      "name": "Brooks Koepka",
      "wiki": "Brooks Koepka",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -1557,6 +1666,7 @@
      "name": "Mikael Lindberg",
      "wiki": "Mikael Lindberg",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       71,
       71,
@@ -1571,6 +1681,7 @@
      "name": "Collin Morikawa",
      "wiki": "Collin Morikawa",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -1585,6 +1696,7 @@
      "name": "Andrew Putnam",
      "wiki": "Andrew Putnam",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       71,
@@ -1599,6 +1711,7 @@
      "name": "Rickie Fowler",
      "wiki": "Rickie Fowler",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       71,
@@ -1613,6 +1726,7 @@
      "name": "Brian Harman",
      "wiki": "Brian Harman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       73,
@@ -1627,6 +1741,7 @@
      "name": "Rico Hoey",
      "wiki": "Rico Hoey",
      "amateur": false,
+     "country": "PHL",
      "rounds": [
       70,
       70,
@@ -1641,6 +1756,7 @@
      "name": "Sahith Theegala",
      "wiki": "Sahith Theegala",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       73,
@@ -1655,6 +1771,7 @@
      "name": "Sami Välimäki",
      "wiki": "Sami Välimäki",
      "amateur": false,
+     "country": "FIN",
      "rounds": [
       73,
       70,
@@ -1669,6 +1786,7 @@
      "name": "Jason Day",
      "wiki": "Jason Day",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       69,
       70,
@@ -1683,6 +1801,7 @@
      "name": "Rasmus Højgaard",
      "wiki": "Rasmus Højgaard",
      "amateur": false,
+     "country": "DNK",
      "rounds": [
       72,
       71,
@@ -1697,6 +1816,7 @@
      "name": "Casey Jarvis",
      "wiki": "Casey Jarvis",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       70,
       72,
@@ -1711,6 +1831,7 @@
      "name": "Keith Mitchell",
      "wiki": "Keith Mitchell (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       69,
@@ -1725,6 +1846,7 @@
      "name": "Sam Stevens",
      "wiki": "Sam Stevens (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       73,
@@ -1739,6 +1861,7 @@
      "name": "Luke Donald",
      "wiki": "Luke Donald",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       73,
@@ -1753,6 +1876,7 @@
      "name": "Ryan Gerard",
      "wiki": "Ryan Gerard",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -1767,6 +1891,7 @@
      "name": "Kazuki Higa",
      "wiki": "Kazuki Higa",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       71,
       71,
@@ -1781,6 +1906,7 @@
      "name": "William Mouw",
      "wiki": "William Mouw",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       70,
@@ -1795,6 +1921,7 @@
      "name": "John Parry",
      "wiki": "John Parry (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       73,
       71,
@@ -1809,6 +1936,7 @@
      "name": "Dan Brown",
      "wiki": "Dan Brown (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       68,
       75,
@@ -1823,6 +1951,7 @@
      "name": "Alex Fitzpatrick",
      "wiki": "Alex Fitzpatrick",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       72,
       70,
@@ -1837,6 +1966,7 @@
      "name": "Rasmus Neergaard-Petersen",
      "wiki": "Rasmus Neergaard-Petersen",
      "amateur": false,
+     "country": "DNK",
      "rounds": [
       72,
       72,
@@ -1851,6 +1981,7 @@
      "name": "Elvis Smylie",
      "wiki": "Elvis Smylie",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       72,
       72,
@@ -1865,6 +1996,7 @@
      "name": "Johnny Keefer",
      "wiki": "Johnny Keefer",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       72,
@@ -1879,6 +2011,7 @@
      "name": "Ben Kern",
      "wiki": "Ben Kern",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       67,
@@ -1893,6 +2026,7 @@
      "name": "Michael Brennan",
      "wiki": "Michael Brennan (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       72,
@@ -1907,6 +2041,7 @@
      "name": "Brian Campbell",
      "wiki": "Brian Campbell (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       72,
@@ -1935,6 +2070,7 @@
      "name": "Wyndham Clark",
      "wiki": "Wyndham Clark",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       64,
       69,
@@ -1949,6 +2085,7 @@
      "name": "Sam Burns",
      "wiki": "Sam Burns",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       68,
@@ -1963,6 +2100,7 @@
      "name": "Tom Kim",
      "wiki": "Tom Kim",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       70,
       67,
@@ -1977,6 +2115,7 @@
      "name": "Keith Mitchell",
      "wiki": "Keith Mitchell (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       70,
@@ -1991,6 +2130,7 @@
      "name": "J. T. Poston",
      "wiki": "J. T. Poston",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       71,
@@ -2005,6 +2145,7 @@
      "name": "Scottie Scheffler",
      "wiki": "Scottie Scheffler",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       68,
@@ -2019,6 +2160,7 @@
      "name": "Tyrrell Hatton",
      "wiki": "Tyrrell Hatton",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       74,
       68,
@@ -2033,6 +2175,7 @@
      "name": "Joaquín Niemann",
      "wiki": "Joaquín Niemann",
      "amateur": false,
+     "country": "CHL",
      "rounds": [
       78,
       65,
@@ -2047,6 +2190,7 @@
      "name": "Sam Stevens",
      "wiki": "Sam Stevens (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       69,
@@ -2061,6 +2205,7 @@
      "name": "Gary Woodland",
      "wiki": "Gary Woodland",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       73,
@@ -2075,6 +2220,7 @@
      "name": "Tommy Fleetwood",
      "wiki": "Tommy Fleetwood",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       70,
       71,
@@ -2089,6 +2235,7 @@
      "name": "John Parry",
      "wiki": "John Parry (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       71,
@@ -2103,6 +2250,7 @@
      "name": "Aaron Rai",
      "wiki": "Aaron Rai",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       74,
       67,
@@ -2117,6 +2265,7 @@
      "name": "Justin Rose",
      "wiki": "Justin Rose",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       70,
@@ -2131,6 +2280,7 @@
      "name": "Xander Schauffele",
      "wiki": "Xander Schauffele",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       66,
@@ -2145,6 +2295,7 @@
      "name": "Sahith Theegala",
      "wiki": "Sahith Theegala",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       67,
@@ -2159,6 +2310,7 @@
      "name": "Ludvig Åberg",
      "wiki": "Ludvig Åberg",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       69,
       72,
@@ -2173,6 +2325,7 @@
      "name": "Akshay Bhatia",
      "wiki": "Akshay Bhatia",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       70,
@@ -2187,6 +2340,7 @@
      "name": "Ben Griffin",
      "wiki": "Ben Griffin (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       70,
@@ -2201,6 +2355,7 @@
      "name": "Collin Morikawa",
      "wiki": "Collin Morikawa",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       65,
@@ -2215,6 +2370,7 @@
      "name": "Justin Thomas",
      "wiki": "Justin Thomas",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       68,
@@ -2229,6 +2385,7 @@
      "name": "Matt Fitzpatrick",
      "wiki": "Matt Fitzpatrick",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       67,
       70,
@@ -2243,6 +2400,7 @@
      "name": "Corey Conners",
      "wiki": "Corey Conners",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       69,
       72,
@@ -2257,6 +2415,7 @@
      "name": "Pierceson Coody",
      "wiki": "Pierceson Coody",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       71,
@@ -2271,6 +2430,7 @@
      "name": "Ryder Cowan",
      "wiki": "Ryder Cowan",
      "amateur": true,
+     "country": "USA",
      "rounds": [
       68,
       72,
@@ -2285,6 +2445,7 @@
      "name": "Alex Fitzpatrick",
      "wiki": "Alex Fitzpatrick",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       69,
@@ -2299,6 +2460,7 @@
      "name": "Ryan Fox",
      "wiki": "Ryan Fox",
      "amateur": false,
+     "country": "NZL",
      "rounds": [
       70,
       73,
@@ -2313,6 +2475,7 @@
      "name": "Emiliano Grillo",
      "wiki": "Emiliano Grillo",
      "amateur": false,
+     "country": "ARG",
      "rounds": [
       73,
       70,
@@ -2327,6 +2490,7 @@
      "name": "Ben James",
      "wiki": "Ben James",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -2341,6 +2505,7 @@
      "name": "Ben Kohles",
      "wiki": "Ben Kohles",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       71,
@@ -2355,6 +2520,7 @@
      "name": "Jackson Koivun",
      "wiki": "Jackson Koivun",
      "amateur": true,
+     "country": "USA",
      "rounds": [
       72,
       71,
@@ -2369,6 +2535,7 @@
      "name": "Zac Blair",
      "wiki": "Zac Blair",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       70,
@@ -2383,6 +2550,7 @@
      "name": "Keegan Bradley",
      "wiki": "Keegan Bradley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       71,
@@ -2397,6 +2565,7 @@
      "name": "Brian Harman",
      "wiki": "Brian Harman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       71,
@@ -2411,6 +2580,7 @@
      "name": "Dustin Johnson",
      "wiki": "Dustin Johnson",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       66,
       77,
@@ -2425,6 +2595,7 @@
      "name": "Max McGreevy",
      "wiki": "Max McGreevy",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       73,
@@ -2439,6 +2610,7 @@
      "name": "Rory McIlroy",
      "wiki": "Rory McIlroy",
      "amateur": false,
+     "country": "NIR",
      "rounds": [
       69,
       71,
@@ -2453,6 +2625,7 @@
      "name": "Maverick McNealy",
      "wiki": "Maverick McNealy",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       68,
@@ -2467,6 +2640,7 @@
      "name": "Jacob Bridgeman",
      "wiki": "Jacob Bridgeman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       71,
@@ -2481,6 +2655,7 @@
      "name": "Johnny Keefer",
      "wiki": "Johnny Keefer",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       70,
@@ -2495,6 +2670,7 @@
      "name": "Robert MacIntyre",
      "wiki": "Robert MacIntyre",
      "amateur": false,
+     "country": "SCO",
      "rounds": [
       70,
       74,
@@ -2509,6 +2685,7 @@
      "name": "Miles Russell",
      "wiki": "Miles Russell (golfer)",
      "amateur": true,
+     "country": "USA",
      "rounds": [
       72,
       71,
@@ -2523,6 +2700,7 @@
      "name": "Michael Brennan",
      "wiki": "Michael Brennan (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       71,
@@ -2537,6 +2715,7 @@
      "name": "Laurie Canter",
      "wiki": "Laurie Canter",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       72,
       72,
@@ -2551,6 +2730,7 @@
      "name": "Chris Gotterup",
      "wiki": "Chris Gotterup",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       75,
       69,
@@ -2565,6 +2745,7 @@
      "name": "Max Greyserman",
      "wiki": "Max Greyserman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       73,
@@ -2579,6 +2760,7 @@
      "name": "Harry Higgs",
      "wiki": "Harry Higgs",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       68,
@@ -2593,6 +2775,7 @@
      "name": "Ryo Hisatsune",
      "wiki": "Ryo Hisatsune",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       71,
       69,
@@ -2607,6 +2790,7 @@
      "name": "Im Sung-jae",
      "wiki": "Im Sung-jae",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       74,
       68,
@@ -2621,6 +2805,7 @@
      "name": "Michael Kim",
      "wiki": "Michael Kim (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       72,
@@ -2635,6 +2820,7 @@
      "name": "Niklas Nørgaard",
      "wiki": "Niklas Nørgaard",
      "amateur": false,
+     "country": "DNK",
      "rounds": [
       71,
       70,
@@ -2649,6 +2835,7 @@
      "name": "Cameron Young",
      "wiki": "Cameron Young",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       70,
@@ -2663,6 +2850,7 @@
      "name": "Adrien Dumont de Chassart",
      "wiki": "Adrien Dumont de Chassart",
      "amateur": false,
+     "country": "BEL",
      "rounds": [
       71,
       71,
@@ -2677,6 +2865,7 @@
      "name": "Ángel Hidalgo",
      "wiki": "Ángel Hidalgo",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       69,
       74,
@@ -2691,6 +2880,7 @@
      "name": "Kurt Kitayama",
      "wiki": "Kurt Kitayama",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       68,
@@ -2705,6 +2895,7 @@
      "name": "Bud Cauley",
      "wiki": "Bud Cauley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       72,
@@ -2719,6 +2910,7 @@
      "name": "Nico Echavarría",
      "wiki": "Nico Echavarría",
      "amateur": false,
+     "country": "COL",
      "rounds": [
       71,
       73,
@@ -2733,6 +2925,7 @@
      "name": "Marek Fleming",
      "wiki": "Marek Fleming",
      "amateur": true,
+     "country": "USA",
      "rounds": [
       72,
       72,
@@ -2747,6 +2940,7 @@
      "name": "Jordan Spieth",
      "wiki": "Jordan Spieth",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       70,
@@ -2761,6 +2955,7 @@
      "name": "Peter Uihlein",
      "wiki": "Peter Uihlein",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       79,
@@ -2775,6 +2970,7 @@
      "name": "Spencer Tibbits",
      "wiki": "Spencer Tibbits",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       74,
@@ -2789,6 +2985,7 @@
      "name": "Jackson Van Paris",
      "wiki": "Jackson Van Paris",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       72,
@@ -2803,6 +3000,7 @@
      "name": "Eric Lee",
      "wiki": "Eric Lee (golfer)",
      "amateur": true,
+     "country": "USA",
      "rounds": [
       74,
       70,
@@ -2817,6 +3015,7 @@
      "name": "Caleb Surratt",
      "wiki": "Caleb Surratt",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       75,
       69,
@@ -2831,6 +3030,7 @@
      "name": "Russell Henley",
      "wiki": "Russell Henley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       73,
@@ -2845,6 +3045,7 @@
      "name": "Hideki Matsuyama",
      "wiki": "Hideki Matsuyama",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       71,
       73,
@@ -2859,6 +3060,7 @@
      "name": "William Mouw",
      "wiki": "William Mouw",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       70,
@@ -2873,6 +3075,7 @@
      "name": "James Nicholas",
      "wiki": "James Nicholas (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       72,
@@ -2887,6 +3090,7 @@
      "name": "Andrew Putnam",
      "wiki": "Andrew Putnam",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       74,
       68,
@@ -2901,6 +3105,7 @@
      "name": "Neal Shipley",
      "wiki": "Neal Shipley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       73,
@@ -2915,6 +3120,7 @@
      "name": "Patrick Rodgers",
      "wiki": "Patrick Rodgers",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       71,
@@ -2929,6 +3135,7 @@
      "name": "Dylan Wu",
      "wiki": "Dylan Wu",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       71,
@@ -2957,6 +3164,7 @@
      "name": "Ryan Fox",
      "wiki": "Ryan Fox",
      "amateur": false,
+     "country": "NZL",
      "rounds": [
       72,
       68,
@@ -2971,6 +3179,7 @@
      "name": "Cameron Young",
      "wiki": "Cameron Young",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       67,
@@ -2985,6 +3194,7 @@
      "name": "Sam Burns",
      "wiki": "Sam Burns",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       62,
@@ -2999,6 +3209,7 @@
      "name": "Tommy Fleetwood",
      "wiki": "Tommy Fleetwood",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       69,
       67,
@@ -3013,6 +3224,7 @@
      "name": "Scottie Scheffler",
      "wiki": "Scottie Scheffler",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       68,
@@ -3027,6 +3239,7 @@
      "name": "Lucas Herbert",
      "wiki": "Lucas Herbert",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       70,
       62,
@@ -3041,6 +3254,7 @@
      "name": "Casey Jarvis",
      "wiki": "Casey Jarvis",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       73,
       67,
@@ -3055,6 +3269,7 @@
      "name": "Kim Si-woo",
      "wiki": "Kim Si-woo",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       68,
       67,
@@ -3069,6 +3284,7 @@
      "name": "Ludvig Åberg",
      "wiki": "Ludvig Åberg",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       71,
       66,
@@ -3083,6 +3299,7 @@
      "name": "Ryan Gerard",
      "wiki": "Ryan Gerard",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       67,
@@ -3097,6 +3314,7 @@
      "name": "Russell Henley",
      "wiki": "Russell Henley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       71,
@@ -3111,6 +3329,7 @@
      "name": "Rasmus Neergaard-Petersen",
      "wiki": "Rasmus Neergaard-Petersen",
      "amateur": false,
+     "country": "DNK",
      "rounds": [
       72,
       66,
@@ -3125,6 +3344,7 @@
      "name": "Adam Scott",
      "wiki": "Adam Scott (golfer)",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       72,
       66,
@@ -3139,6 +3359,7 @@
      "name": "Corey Conners",
      "wiki": "Corey Conners",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       71,
       67,
@@ -3153,6 +3374,7 @@
      "name": "Bryson DeChambeau",
      "wiki": "Bryson DeChambeau",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       68,
@@ -3167,6 +3389,7 @@
      "name": "Im Sung-jae",
      "wiki": "Im Sung-jae",
      "amateur": false,
+     "country": "KOR",
      "rounds": [
       66,
       72,
@@ -3181,6 +3404,7 @@
      "name": "Hideki Matsuyama",
      "wiki": "Hideki Matsuyama",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       72,
       67,
@@ -3195,6 +3419,7 @@
      "name": "Dan Brown",
      "wiki": "Dan Brown (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       66,
       71,
@@ -3209,6 +3434,7 @@
      "name": "Bud Cauley",
      "wiki": "Bud Cauley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       68,
@@ -3223,6 +3449,7 @@
      "name": "Rickie Fowler",
      "wiki": "Rickie Fowler",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       69,
@@ -3237,6 +3464,7 @@
      "name": "Chris Gotterup",
      "wiki": "Chris Gotterup",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       68,
@@ -3251,6 +3479,7 @@
      "name": "Alex Norén",
      "wiki": "Alex Norén",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       71,
       69,
@@ -3265,6 +3494,7 @@
      "name": "Marco Penge",
      "wiki": "Marco Penge",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       72,
       68,
@@ -3279,6 +3509,7 @@
      "name": "Collin Morikawa",
      "wiki": "Collin Morikawa",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       68,
       70,
@@ -3293,6 +3524,7 @@
      "name": "Kristoffer Reitan",
      "wiki": "Kristoffer Reitan",
      "amateur": false,
+     "country": "NOR",
      "rounds": [
       69,
       71,
@@ -3307,6 +3539,7 @@
      "name": "Xander Schauffele",
      "wiki": "Xander Schauffele",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       69,
@@ -3321,6 +3554,7 @@
      "name": "Jordan Smith",
      "wiki": "Jordan Smith (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       68,
       70,
@@ -3335,6 +3569,7 @@
      "name": "Jacob Bridgeman",
      "wiki": "Jacob Bridgeman",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       69,
@@ -3349,6 +3584,7 @@
      "name": "Patrick Cantlay",
      "wiki": "Patrick Cantlay",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       68,
@@ -3363,6 +3599,7 @@
      "name": "Pierceson Coody",
      "wiki": "Pierceson Coody",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       70,
@@ -3377,6 +3614,7 @@
      "name": "Max Homa",
      "wiki": "Max Homa",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       69,
@@ -3391,6 +3629,7 @@
      "name": "Cameron John",
      "wiki": "Cameron John (golfer)",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       70,
       67,
@@ -3405,6 +3644,7 @@
      "name": "Kazuma Kobori",
      "wiki": "Kazuma Kobori",
      "amateur": false,
+     "country": "NZL",
      "rounds": [
       70,
       69,
@@ -3419,6 +3659,7 @@
      "name": "Brooks Koepka",
      "wiki": "Brooks Koepka",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       71,
@@ -3433,6 +3674,7 @@
      "name": "Shane Lowry",
      "wiki": "Shane Lowry",
      "amateur": false,
+     "country": "IRL",
      "rounds": [
       69,
       68,
@@ -3447,6 +3689,7 @@
      "name": "Robert MacIntyre",
      "wiki": "Robert MacIntyre",
      "amateur": false,
+     "country": "SCO",
      "rounds": [
       67,
       69,
@@ -3461,6 +3704,7 @@
      "name": "Victor Perez",
      "wiki": "Victor Perez (golfer)",
      "amateur": false,
+     "country": "FRA",
      "rounds": [
       68,
       69,
@@ -3475,6 +3719,7 @@
      "name": "John Parry",
      "wiki": "John Parry (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       71,
       68,
@@ -3489,6 +3734,7 @@
      "name": "Jackson Suber",
      "wiki": "Jackson Suber",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       65,
       69,
@@ -3503,6 +3749,7 @@
      "name": "Thomas Detry",
      "wiki": "Thomas Detry",
      "amateur": false,
+     "country": "BEL",
      "rounds": [
       67,
       69,
@@ -3517,6 +3764,7 @@
      "name": "Kurt Kitayama",
      "wiki": "Kurt Kitayama",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       71,
@@ -3531,6 +3779,7 @@
      "name": "Rory McIlroy",
      "wiki": "Rory McIlroy",
      "amateur": false,
+     "country": "NIR",
      "rounds": [
       72,
       67,
@@ -3545,6 +3794,7 @@
      "name": "J. J. Spaun",
      "wiki": "J. J. Spaun",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       67,
@@ -3559,6 +3809,7 @@
      "name": "Michael Thorbjornsen",
      "wiki": "Michael Thorbjornsen",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       68,
@@ -3573,6 +3824,7 @@
      "name": "Matt Wallace",
      "wiki": "Matt Wallace (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       69,
       67,
@@ -3587,6 +3839,7 @@
      "name": "Josele Ballester",
      "wiki": "Josele Ballester",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       71,
       70,
@@ -3601,6 +3854,7 @@
      "name": "Eugenio Chacarra",
      "wiki": "Eugenio Chacarra",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       70,
       70,
@@ -3615,6 +3869,7 @@
      "name": "Hennie du Plessis",
      "wiki": "Hennie du Plessis",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       70,
       69,
@@ -3629,6 +3884,7 @@
      "name": "Francesco Molinari",
      "wiki": "Francesco Molinari",
      "amateur": false,
+     "country": "ITA",
      "rounds": [
       67,
       69,
@@ -3643,6 +3899,7 @@
      "name": "Jon Rahm",
      "wiki": "Jon Rahm",
      "amateur": false,
+     "country": "ESP",
      "rounds": [
       69,
       67,
@@ -3657,6 +3914,7 @@
      "name": "Patrick Reed",
      "wiki": "Patrick Reed",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       66,
@@ -3671,6 +3929,7 @@
      "name": "Matthew Southgate",
      "wiki": "Matthew Southgate",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       69,
       69,
@@ -3685,6 +3944,7 @@
      "name": "Michael Brennan",
      "wiki": "Michael Brennan (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       72,
       68,
@@ -3699,6 +3959,7 @@
      "name": "Eric Cole",
      "wiki": "Eric Cole (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       76,
       64,
@@ -3713,6 +3974,7 @@
      "name": "Ryo Hisatsune",
      "wiki": "Ryo Hisatsune",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       68,
       73,
@@ -3727,6 +3989,7 @@
      "name": "Shaun Norris",
      "wiki": "Shaun Norris (golfer)",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       69,
       70,
@@ -3741,6 +4004,7 @@
      "name": "Alex Smalley",
      "wiki": "Alex Smalley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       67,
       73,
@@ -3755,6 +4019,7 @@
      "name": "Sahith Theegala",
      "wiki": "Sahith Theegala",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       71,
       69,
@@ -3769,6 +4034,7 @@
      "name": "Ben Griffin",
      "wiki": "Ben Griffin (golfer)",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       70,
@@ -3783,6 +4049,7 @@
      "name": "Naoyuki Kataoka",
      "wiki": "Naoyuki Kataoka",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       73,
       68,
@@ -3797,6 +4064,7 @@
      "name": "Johnny Keefer",
      "wiki": "Johnny Keefer",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       68,
@@ -3811,6 +4079,7 @@
      "name": "Min Woo Lee",
      "wiki": "Min Woo Lee",
      "amateur": false,
+     "country": "AUS",
      "rounds": [
       70,
       71,
@@ -3825,6 +4094,7 @@
      "name": "Aldrich Potgieter",
      "wiki": "Aldrich Potgieter",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       69,
       72,
@@ -3839,6 +4109,7 @@
      "name": "Nick Taylor",
      "wiki": "Nick Taylor (golfer)",
      "amateur": false,
+     "country": "CAN",
      "rounds": [
       68,
       71,
@@ -3853,6 +4124,7 @@
      "name": "Justin Thomas",
      "wiki": "Justin Thomas",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       69,
@@ -3867,6 +4139,7 @@
      "name": "Peter Uihlein",
      "wiki": "Peter Uihlein",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       73,
       68,
@@ -3881,6 +4154,7 @@
      "name": "Nico Echavarría",
      "wiki": "Nico Echavarría",
      "amateur": false,
+     "country": "COL",
      "rounds": [
       71,
       67,
@@ -3895,6 +4169,7 @@
      "name": "Sepp Straka",
      "wiki": "Sepp Straka",
      "amateur": false,
+     "country": "AUT",
      "rounds": [
       68,
       70,
@@ -3909,6 +4184,7 @@
      "name": "Tyrrell Hatton",
      "wiki": "Tyrrell Hatton",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       69,
       68,
@@ -3923,6 +4199,7 @@
      "name": "Andy Sullivan",
      "wiki": "Andy Sullivan (golfer)",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       70,
       69,
@@ -3937,6 +4214,7 @@
      "name": "Laurie Canter",
      "wiki": "Laurie Canter",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       69,
       71,
@@ -3951,6 +4229,7 @@
      "name": "M. J. Daffue",
      "wiki": "M. J. Daffue",
      "amateur": false,
+     "country": "ZAF",
      "rounds": [
       67,
       72,
@@ -3965,6 +4244,7 @@
      "name": "Alex Fitzpatrick",
      "wiki": "Alex Fitzpatrick",
      "amateur": false,
+     "country": "ENG",
      "rounds": [
       69,
       67,
@@ -3979,6 +4259,7 @@
      "name": "Keegan Bradley",
      "wiki": "Keegan Bradley",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       69,
       72,
@@ -3993,6 +4274,7 @@
      "name": "Kazuki Higa",
      "wiki": "Kazuki Higa",
      "amateur": false,
+     "country": "JPN",
      "rounds": [
       73,
       68,
@@ -4007,6 +4289,7 @@
      "name": "Marcus Plunkett",
      "wiki": "Marcus Plunkett",
      "amateur": false,
+     "country": "USA",
      "rounds": [
       70,
       71,
@@ -4021,6 +4304,7 @@
      "name": "Jack McDonald",
      "wiki": "Jack McDonald (golfer)",
      "amateur": false,
+     "country": "SCO",
      "rounds": [
       70,
       71,
@@ -4035,6 +4319,7 @@
      "name": "Jesper Svensson",
      "wiki": "Jesper Svensson (golfer)",
      "amateur": false,
+     "country": "SWE",
      "rounds": [
       73,
       66,

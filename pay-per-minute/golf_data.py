@@ -82,7 +82,8 @@ def leaderboard(text):
                 money = 0 if own is None else money
         row_money = 0 if amateur else (own if own is not None else money)
         rounds = [int(x) for x in m.group(3).split("-")]
-        rows.append({"place": place, "name": name, "wiki": (m.group(1) or name).strip(), "amateur": amateur,
+        flag = re.search(r"\{\{flagicon\|([A-Z]{3})", line)
+        rows.append({"place": place, "name": name, "wiki": (m.group(1) or name).strip(), "amateur": amateur, "country": flag.group(1) if flag else "",
                      "rounds": rounds, "total": int(m.group(4)), "money": row_money})
     return rows
 
