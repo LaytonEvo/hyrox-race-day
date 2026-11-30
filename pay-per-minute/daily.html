@@ -220,6 +220,11 @@ footer a { color: inherit; }
 .recap .ok .ic { color: var(--good); } .recap .bad .ic { color: var(--accent); }
 .countdown { font: 600 18px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) { .stats b { font-size: 20px; } .grid-share { font-size: 28px; } }
+.seen-h { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.seen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.seen-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 13px; }
+.seen-chips a:hover { border-color: var(--ink); }
+.seen-chips .chip { font-size: 10px; padding: 2px 5px; }
 </style>
 </head>
 <body>
@@ -265,6 +270,7 @@ footer a { color: inherit; }
     <textarea class="copybox" id="copybox" rows="3" readonly aria-label="Your result, ready to copy" hidden></textarea>
     <p class="status" id="copy-status" role="status"></p>
     <div class="recap" id="recap"></div>
+    <div class="seen" id="seen"></div>
     <p class="prompt">Next puzzle in <span class="countdown" id="countdown"></span></p>
   </section>
 
@@ -310,6 +316,15 @@ const fmt0 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP"
 const fmt2 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = v => v >= 100 ? fmt0.format(Math.round(v)) : fmt2.format(v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+// Players who came up this game, linked to their salary pages on the finish screen.
+const SEEN = new Map();
+function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
+function seenHTML(list) {
+  const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
+  if (!ps.length) return "";
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+}
 const $ = id => document.getElementById(id);
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -326,7 +341,7 @@ const byHash = (arr, salt) => [...arr].sort((a, b) => hash(salt + a.key) - hash(
 function buildPools(data) {
   const days = Math.max(0, (new Date(data.built_at) - new Date(data.season_start)) / 864e5);
   const P = data.players.map(p => ({ ...p, nm: p.display || p.name, earned: p.weekly / 7 * days, tint: CLUB_COLOURS[p.team] || "#555" }));
-  const card = (p, label, v, icon, sub) => ({ key: `${label}|${p.id}`, label, v, icon, sub, tint: p.tint });
+  const card = (p, label, v, icon, sub) => ({ key: `${label}|${p.id}`, label, v, icon, sub, tint: p.tint, p });
   const playing = P.filter(p => p.minutes >= 270);
   const football = [];
   for (const p of playing) {
@@ -461,6 +476,7 @@ function finish() {
     .map(([l, v]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
   $("recap").innerHTML = puzzle.map((r, i) => { const big = r.items[0].v > r.items[1].v ? r.items[0] : r.items[1], small = big === r.items[0] ? r.items[1] : r.items[0];
     return `<p class="${answers[i] ? "ok" : "bad"}">${ic(answers[i] ? "tick" : "cross")}<span><b>${esc(big.label)}</b> (${money(big.v)}) beat ${esc(small.label)} (${money(small.v)}).</span></p>`; }).join("");
+  $("seen").innerHTML = seenHTML(puzzle.flatMap(r => r.items.map(x => x.p)));
   $("done-h").focus({ preventScroll: true });
   tick();
 }

@@ -167,6 +167,11 @@ footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.seen-h { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.seen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.seen-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 13px; }
+.seen-chips a:hover { border-color: var(--ink); }
+.seen-chips .chip { font-size: 10px; padding: 2px 5px; }
 </style>
 </head>
 <body>
@@ -216,6 +221,7 @@ footer a { color: inherit; }
     </div>
     <textarea class="copybox" id="copybox" rows="2" readonly aria-label="Your result, ready to copy" hidden></textarea>
     <p class="status" id="copy-status" role="status"></p>
+    <div class="seen" id="seen"></div>
   </section>
 
   <p class="sr" id="live" aria-live="polite"></p>
@@ -239,6 +245,15 @@ const fmt2 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP"
 const n0 = new Intl.NumberFormat("en-GB");
 const money = v => v >= 100 ? fmt0.format(v) : fmt2.format(v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+// Players who came up this game, linked to their salary pages on the finish screen.
+const SEEN = new Map();
+function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
+function seenHTML(list) {
+  const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
+  if (!ps.length) return "";
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+}
 const $ = id => document.getElementById(id);
 const POS = { GK: "Goalkeeper", DEF: "Defender", MID: "Midfielder", FWD: "Forward" };
 const MODES = {
@@ -281,6 +296,7 @@ function pickChallenger() {
 function remember(p) { recent.push(p.id); if (recent.length > Math.min(40, pool.length - 5)) recent.shift(); }
 
 function cardHTML(p, side) {
+  seen(p);
   const m = MODES[mode];
   const colour = CLUB_COLOURS[p.team] || "#555";
   const full = "";
@@ -381,6 +397,7 @@ function endRun(clean) {
     : score === 0 ? `<b>0</b> this time. Best so far: <b>${best}</b>.`
     : `You got <b>${score}</b> in a row${isPB ? ", a new personal best" : `. Best so far: <b>${best}</b>`}.`;
   $("final").innerHTML = lines;
+  $("seen").innerHTML = seenHTML();
   $("copybox").hidden = true; $("copy-status").textContent = "";
   $("over").hidden = false;
   $("over-h").focus({ preventScroll: true });
@@ -388,7 +405,7 @@ function endRun(clean) {
 }
 
 function start() {
-  over = false; busy = false; recent = [];
+  over = false; busy = false; recent = []; SEEN.clear();
   prevBest = getBest();
   $("over").hidden = true;
   setScore(0, false);

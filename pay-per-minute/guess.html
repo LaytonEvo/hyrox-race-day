@@ -243,6 +243,11 @@ footer a { color: inherit; }
 .recap p b { font-family: var(--mono); }
 .grid-share { font-size: 32px; letter-spacing: 4px; text-align: center; }
 @media (max-width: 720px) { .gcard { padding: 14px; gap: 10px; } .facts b { font-size: 17px; } .ticks { padding: 0 54px; font-size: 11px; } }
+.seen-h { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.seen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.seen-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 13px; }
+.seen-chips a:hover { border-color: var(--ink); }
+.seen-chips .chip { font-size: 10px; padding: 2px 5px; }
 </style>
 </head>
 <body>
@@ -313,6 +318,15 @@ const POS = { GK: "Goalkeeper", DEF: "Defender", MID: "Midfielder", FWD: "Forwar
 const LO = 5000, HI = 600000, ROUNDS = 5;
 const fmt0 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+// Players who came up this game, linked to their salary pages on the finish screen.
+const SEEN = new Map();
+function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
+function seenHTML(list) {
+  const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
+  if (!ps.length) return "";
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+}
 const $ = id => document.getElementById(id);
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -374,7 +388,7 @@ function finish() {
   const verdict = total >= 400 ? "You should work in a club's finance department." : total >= 300 ? "Agent material." : total >= 200 ? "Solid guesswork." : total >= 100 ? "Football wages are wild." : "Better stick to the transfer rumours.";
   $("final").innerHTML = `You scored <b>${total}/${ROUNDS * 100}</b>. ${verdict} Best so far: <b>${best}</b>.`;
   $("grid").textContent = results.map(r => square(r.pts)).join("");
-  $("recap").innerHTML = results.map(r => `<p><span>${esc(r.p.display || r.p.name)}: you said ${fmt0.format(r.g)}, actually ${fmt0.format(r.p.weekly)}</span><b>+${r.pts}</b></p>`).join("");
+  $("recap").innerHTML = results.map(r => `<p><span>${r.p.slug ? `<a href="/premier-league/players/${r.p.slug}/">${esc(r.p.display || r.p.name)}</a>` : esc(r.p.display || r.p.name)}: you said ${fmt0.format(r.g)}, actually ${fmt0.format(r.p.weekly)}</span><b>+${r.pts}</b></p>`).join("");
   $("copybox").hidden = true; $("copy-status").textContent = "";
   $("play").hidden = true; $("over").hidden = false; $("over-h").focus({ preventScroll: true });
 }

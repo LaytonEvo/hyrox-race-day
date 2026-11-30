@@ -272,6 +272,11 @@ footer a { color: inherit; }
   .plist { max-height: 360px; }
   .picker .ctrls input[type=search] { flex-basis: 100%; }
 }
+.seen-h { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.seen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.seen-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 13px; }
+.seen-chips a:hover { border-color: var(--ink); }
+.seen-chips .chip { font-size: 10px; padding: 2px 5px; }
 </style>
 </head>
 <body>
@@ -325,6 +330,7 @@ footer a { color: inherit; }
       </div>
       <textarea class="copybox" id="copybox" rows="3" readonly aria-label="Your team, ready to copy" hidden></textarea>
       <p class="status" id="copy-status" role="status"></p>
+      <div class="seen" id="seen"></div>
       <div class="rivalbox" id="rival" hidden></div>
       <div class="season" id="season" hidden>
         <h3 class="seasonh">How your XI did this season</h3>
@@ -353,6 +359,15 @@ const POSS = ["GK", "DEF", "MID", "FWD"], POSN = { GK: "Goalkeeper", DEF: "Defen
 const fmt0 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 const k = v => v >= 1e6 ? "£" + (+(v / 1e6).toFixed(2)) + "m" : "£" + Math.round(v / 1000) + "k";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+// Players who came up this game, linked to their salary pages on the finish screen.
+const SEEN = new Map();
+function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
+function seenHTML(list) {
+  const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
+  if (!ps.length) return "";
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+}
 const $ = id => document.getElementById(id);
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -512,6 +527,7 @@ function renderScore() {
   const P = picked(), full = P.length === slots().length;
   $("score").hidden = !full;
   if (!full) { if (H) renderLocks(); return; }
+  $("seen").innerHTML = seenHTML(P).replace("See their salaries", "Your XI's salaries");
   const avg = P.reduce((t, p) => t + p.rating, 0) / P.length, best = bestXI(), pct = Math.round(avg / best.rating * 100);
   const verdict = pct >= 99 ? "Perfect. You found the best XI money can buy." : pct >= 95 ? "Elite recruitment. Sporting director material." : pct >= 90 ? "Very tidy business." : pct >= 85 ? "Decent, but there are bargains you missed." : "The board would like a word about value for money.";
   $("verdict").textContent = verdict;

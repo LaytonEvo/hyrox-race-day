@@ -204,6 +204,11 @@ footer a { color: inherit; }
   .pick .price { font-size: 26px; }
   .ask { font-size: 22px; }
 }
+.seen-h { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.seen-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.seen-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink); text-decoration: none; font-size: 13px; }
+.seen-chips a:hover { border-color: var(--ink); }
+.seen-chips .chip { font-size: 10px; padding: 2px 5px; }
 </style>
 </head>
 <body>
@@ -251,6 +256,7 @@ footer a { color: inherit; }
     </div>
     <textarea class="copybox" id="copybox" rows="2" readonly aria-label="Your result, ready to copy" hidden></textarea>
     <p class="status" id="copy-status" role="status"></p>
+    <div class="seen" id="seen"></div>
   </section>
 
   <footer>
@@ -294,6 +300,15 @@ const fmt0 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP"
 const fmt2 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = v => v >= 100 ? fmt0.format(Math.round(v)) : fmt2.format(v);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+// Players who came up this game, linked to their salary pages on the finish screen.
+const SEEN = new Map();
+function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
+function seenHTML(list) {
+  const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
+  if (!ps.length) return "";
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+}
 const $ = id => document.getElementById(id);
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -307,10 +322,10 @@ function buildCosts(data) {
   const out = [];
   for (const p of data.players) {
     const earned = p.weekly / 7 * days, nm = p.display || p.name, tint = CLUB_COLOURS[p.team] || "#555";
-    const add = (n, label, icon, sub) => { if (n > 0) out.push({ v: earned / n, label, icon, sub, tint }); };
-    out.push({ v: p.weekly, label: `A week of ${nm}'s wages`, icon: "calendar", sub: `${p.team} · reported weekly wage`, tint });
+    const add = (n, label, icon, sub) => { if (n > 0) out.push({ v: earned / n, label, icon, sub, tint, p }); };
+    out.push({ v: p.weekly, label: `A week of ${nm}'s wages`, icon: "calendar", sub: `${p.team} · reported weekly wage`, tint, p });
     if (p.minutes >= 270) {
-      out.push({ v: earned / p.minutes, label: `One minute of ${nm}`, icon: "clock", sub: `${p.team} · pay per league minute played`, tint });
+      out.push({ v: earned / p.minutes, label: `One minute of ${nm}`, icon: "clock", sub: `${p.team} · pay per league minute played`, tint, p });
       if (p.pos === "GK") {
         add(p.saves, `One ${nm} save`, "glove", `${p.team} · ${p.saves} league saves`);
         add(p.cs, `One ${nm} clean sheet`, "sheet", `${p.team} · ${p.cs} clean sheets`);
@@ -343,6 +358,7 @@ function newRound() {
 }
 
 function card(el, item, real) {
+  seen(item.p);
   el.classList.toggle("real", real);
   el.classList.remove("won", "lost");
   el.style.setProperty("--tint", real ? "var(--good)" : item.tint);
@@ -395,13 +411,14 @@ function choose(side) {
 }
 
 function endRun() {
+  $("seen").innerHTML = seenHTML();
   $("final").innerHTML = score ? `You got <b>${score}</b> right in a row. Best so far: <b>${Math.max(score, +store.get(BEST) || 0)}</b>.` : `<b>0</b> this time. Football wages are hard to guess.`;
   $("copybox").hidden = true; $("copy-status").textContent = "";
   $("over").hidden = false; $("over-h").focus({ preventScroll: true });
   $("over").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" });
 }
 
-function start() { score = 0; $("score").textContent = 0; $("over").hidden = true; show(); }
+function start() { SEEN.clear(); score = 0; $("score").textContent = 0; $("over").hidden = true; show(); }
 
 $("pickA").addEventListener("click", () => choose("A"));
 $("pickB").addEventListener("click", () => choose("B"));
