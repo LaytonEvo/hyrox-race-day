@@ -223,7 +223,8 @@ GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/prem
               ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
 GOLF_MENU = [("/golf/", "trophy", "Prize money per shot"), ("/golf/masters/prize-money/", "target", "The Masters"),
              ("/golf/pga-championship/prize-money/", "target", "PGA Championship"), ("/golf/us-open/prize-money/", "target", "US Open"),
-             ("/golf/the-open/prize-money/", "target", "The Open")]
+             ("/golf/the-open/prize-money/", "target", "The Open"),
+             ("/golf/money-list/", "coins", "Money lists 2026"), ("/golf/liv-signing-fees/", "wallet", "LIV signing fees")]
 TAG_MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 29 11h20v20L30 50a4 4 0 0 1-5.7 0L10 35.7a4 4 0 0 1 0-5.7z" fill="currentColor"/>'
             '<circle cx="41" cy="19" r="4.5" fill="var(--ink)"/></svg>')
 NAV_CSS = """

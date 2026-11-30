@@ -288,7 +288,9 @@ def render_hub(assets, data):
     body = (S.crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Golf</span><span>{year} majors</span></div>'
             + f"<h1>Golf prize money per shot</h1><p class='answer'>{answer}</p></header>"
-            + f'<style>{S.HOME_CSS}</style><div class="games">{cards}</div>'
+            + f'<style>{S.HOME_CSS}</style><div class="games">{cards}'
+              f'<a class="game" href="/golf/money-list/"><h3>{ic("coins")}Money lists 2026</h3><p>PGA Tour, LIV and DP World Tour prize money, per event.</p></a>'
+              f'<a class="game" href="/golf/liv-signing-fees/"><h3>{ic("wallet")}LIV signing fees</h3><p>The reported fees, per season and per day.</p></a></div>'
             + f'<section><h2>{ic("trophy", "h-ic")}Top earners across the {year} majors</h2>{table}</section>'
             + S.faq_html(qas)
             + f"<p class='source'>{ic('note')} Scores and payouts from each major's published final leaderboard. {RATE_NOTE}</p>")
@@ -297,6 +299,103 @@ def render_hub(assets, data):
     return S.page(assets, path="/golf/", title=S.with_brand(f"Golf prize money per shot: the {year} majors"),
                   description=f"What golf's {year} majors paid per shot, per hole and per minute: every payout at the Masters, PGA Championship, US Open and The Open.",
                   body=body, current="/golf/", jsonld=ld)
+
+
+# ---------- season money lists and LIV fees ----------
+
+def read_csv(name):
+    import csv
+    p = S.HERE / "golf" / name
+    return list(csv.DictReader(open(p, encoding="utf-8"))) if p.exists() else []
+
+
+def gname(data, name):
+    slug = S.slugify(name)
+    return f'<a href="/golf/players/{slug}/">{e(name)}</a>' if slug in data["players"] else e(name)
+
+
+def render_money_list(assets, data, rows):
+    tours = [("PGA Tour", "USD"), ("LIV Golf", "USD"), ("DP World Tour", "EUR")]
+    sections, top = [], {}
+    for tour, cur in tours:
+        rs = [r for r in rows if r["tour"] == tour]
+        if not rs:
+            continue
+        top[tour] = rs[0]
+        fmt = (lambda v: f"€{v:,.0f}") if cur == "EUR" else usd
+        body = "".join(
+            f"<tr><td class='n'>{r['position']}</td><td>{gname(data, r['player'])}</td><td class='n'>{fmt(int(r['prize_money']))}</td>"
+            f"<td class='n opt'>{usd(int(r['bonus_usd'])) if r['bonus_usd'] else '–'}</td>"
+            f"<td class='n opt'>{r['events'] or '–'}</td><td class='n ppm'>{fmt(int(r['prize_money']) / int(r['events'])) if r['events'] else '–'}</td></tr>" for r in rs)
+        note = {"LIV Golf": "Individual prize money; the season-end bonus is shown separately. Team winnings aren't included. LIV announced on 5 November 2026 that it was shutting down.",
+                "DP World Tour": "Official money in euros for the Race to Dubai's top 10, ordered by money; bonuses from the season-end pool are in US dollars.",
+                "PGA Tour": "Official money. Places 11 to 25 come from mid-October earnings tables that match the final rounded totals."}[tour]
+        srcs = sorted({(r["source_name"], r["source_url"]) for r in rs})
+        sections.append(f'<section><h2>{ic("trophy", "h-ic")}{e(tour)} money list 2026</h2>'
+                        "<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Player</th><th class='n'>Prize money</th>"
+                        "<th class='n opt'>Bonus</th><th class='n opt'>Events</th><th class='n'>Per event</th></tr></thead>"
+                        f"<tbody>{body}</tbody></table></div><p class='source'>{e(note)} Sources: "
+                        + " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(n)}</a>' for n, u in srcs) + ".</p></section>")
+    pga, liv = top.get("PGA Tour"), top.get("LIV Golf")
+    answer = ""
+    if pga:
+        answer = (f"{gname(data, pga['player'])} topped the 2026 PGA Tour money list with <strong>{usd(int(pga['prize_money']))}</strong>"
+                  + (f", about <strong>{usd(int(pga['prize_money']) / int(pga['events']))} for each of his {pga['events']} events</strong>" if pga["events"] else "") + ".")
+    if liv:
+        answer += (f" On LIV, {gname(data, liv['player'])} led with {usd(int(liv['prize_money']))} plus a {usd(int(liv['bonus_usd'] or 0))} season bonus.")
+    qas = [("Who earned the most prize money in golf in 2026?",
+            f"{e(pga['player'])}, with {usd(int(pga['prize_money']))} of official PGA Tour money." if pga else ""),
+           ("Do these figures include LIV signing fees or sponsorship?",
+            "No. They're prize money only. Sponsorship and appearance fees are private, and LIV signing fees are on <a href='/golf/liv-signing-fees/'>their own page</a>."),
+           ("Why do some players appear on more than one list?",
+            "Majors and some other events count on more than one tour, so the same prize money can appear on both the PGA Tour and DP World Tour lists.")]
+    crumbs = golf_crumbs(("Money lists 2026", "/golf/money-list/"))
+    body = (S.crumbs_html(crumbs)
+            + '<header class="ph"><div class="meta"><span>Golf</span><span>2026 season</span></div>'
+            + f"<h1>Golf money list 2026</h1><p class='answer'>{answer}</p></header>" + "".join(sections) + S.faq_html(qas)
+            + f"<p class='source'>{ic('note')} {RATE_NOTE}</p>")
+    return S.page(assets, path="/golf/money-list/", title=S.with_brand("Golf money list 2026: PGA Tour, LIV and DP World Tour"),
+                  description="2026 golf prize money: the PGA Tour, LIV Golf and DP World Tour money lists, with prize money per event where it's known.",
+                  body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
+
+
+def render_liv(assets, data, fees, season):
+    today = datetime.date(2026, 11, 30)
+    left = {"Brooks Koepka": datetime.date(2025, 12, 1)}
+    liv_money = {r["player"]: int(r["prize_money"]) + int(r["bonus_usd"] or 0) for r in season if r["tour"] == "LIV Golf"}
+    rows = []
+    for f in fees:
+        fee = int(f["reported_fee_usd"])
+        y, m = map(int, f["signed"].split("-"))
+        days = ((left.get(f["player"]) or today) - datetime.date(y, m, 1)).days
+        rows.append((f, fee, fee / int(f["seasons"]), fee / days, liv_money.get(f["player"])))
+    rows.sort(key=lambda r: -r[1])
+    body_rows = "".join(
+        f"<tr><td>{gname(data, f['player'])}</td><td class='n'>{usd_c(fee)}</td><td class='n opt'>{e(f['signed'][:4])}</td>"
+        f"<td class='n opt'>{usd_c(per_season)}</td><td class='n ppm'>{usd(per_day)}</td>"
+        f"<td class='n opt'>{usd_c(won) if won else '–'}</td></tr>" for f, fee, per_season, per_day, won in rows)
+    table = ("<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='n'>Reported fee</th><th class='n opt'>Signed</th>"
+             "<th class='n opt'>Per season</th><th class='n'>Per day</th><th class='n opt'>2026 LIV prize money</th></tr></thead>"
+             f"<tbody>{body_rows}</tbody></table></div>")
+    notes = "".join(f"<li>{ic('note')}<span><b>{e(f['player'])}</b>: {e(f['note'])}. <a href='{e(f['source_url'])}' rel='nofollow noopener'>{e(f['source_name'])}</a></span></li>" for f, *_ in rows)
+    top = rows[0]
+    answer = (f"The biggest reported LIV Golf signing fee was {gname(data, top[0]['player'])}'s, at more than <strong>{usd_c(top[1])}</strong>. "
+              f"Spread over his {top[0]['seasons']} LIV seasons, that's about <strong>{usd_c(top[2])} a season</strong>, or {usd(top[3])} for every day since he signed. "
+              "LIV announced on 5 November 2026 that it was shutting down.")
+    qas = [("How much did LIV Golf pay its players to join?",
+            "Upfront fees were never published. Press reports put the biggest at $100m to $300m or more; every figure here is a reported estimate, with its source."),
+           ("Is LIV Golf still going?", "No. LIV Golf announced on 5 November 2026 that it was shutting down (reported by CBS News)."),
+           ("How is 'per day' worked out?", "The reported fee divided by the days from the month he signed to 30 November 2026, or to when he left LIV.")]
+    crumbs = golf_crumbs(("LIV signing fees", "/golf/liv-signing-fees/"))
+    body = (S.crumbs_html(crumbs)
+            + '<header class="ph"><div class="meta"><span>Golf</span><span>LIV Golf 2022 to 2026</span></div>'
+            + f"<h1>LIV Golf signing fees: the cost per season and per day</h1><p class='answer'>{answer}</p></header>"
+            + f'<section><h2>{ic("wallet", "h-ic")}Reported signing fees</h2>{table}</section>'
+            + f'<section><h2>{ic("note", "h-ic")}Where each figure comes from</h2><div class="facts"><ul class="facts">{notes}</ul></div></section>'
+            + S.faq_html(qas))
+    return S.page(assets, path="/golf/liv-signing-fees/", title=S.with_brand("LIV Golf signing fees: cost per season and per day"),
+                  description="LIV Golf's reported signing fees, from Rahm's $300m+ to Mickelson's $200m, worked out per season and per day, next to what each won on LIV in 2026.",
+                  body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
 
 
 def end_date(ev):
@@ -326,6 +425,13 @@ def render(assets, out, pl_players=None):
     for ev in data["events"]:
         S.write(out / ev["path"].strip("/") / "index.html", render_event(assets, data, ev))
         dates[ev["path"]] = end_date(ev)
+    season, fees = read_csv("season_2026.csv"), read_csv("liv_fees.csv")
+    if season:
+        S.write(out / "golf" / "money-list" / "index.html", render_money_list(assets, data, season))
+        dates["/golf/money-list/"] = "2026-11-24"
+    if fees:
+        S.write(out / "golf" / "liv-signing-fees" / "index.html", render_liv(assets, data, fees, season))
+        dates["/golf/liv-signing-fees/"] = "2026-11-30"
     for g in data["players"].values():
         S.write(out / "golf" / "players" / g["slug"] / "index.html", render_golfer(assets, data, g))
         dates[f"/golf/players/{g['slug']}/"] = max(end_date(ev) for ev, _ in g["results"])

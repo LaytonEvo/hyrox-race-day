@@ -1,0 +1,47 @@
+tour,position,player,prize_money,currency,bonus_usd,events,source_name,source_url
+PGA Tour,1,Scottie Scheffler,30937525,USD,,20,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,2,Cameron Young,15068482,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,3,Matt Fitzpatrick,14679817,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,4,Wyndham Clark,14661436,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,5,Jacob Bridgeman,11589508,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,6,Rory McIlroy,11573749,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,7,Viktor Hovland,11495826,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,8,Ryan Gerard,10475998,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,9,Chris Gotterup,10446028,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,10,Kim Si-woo,10271694,USD,,,PGA Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_PGA_Tour
+PGA Tour,11,Collin Morikawa,10034478,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,12,Sam Burns,9356540,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,13,Ludvig Åberg,8854414,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,14,Akshay Bhatia,8401049,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,15,Xander Schauffele,8290575,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,16,Russell Henley,8153228,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,17,Tommy Fleetwood,7714605,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,18,Min Woo Lee,7678395,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,19,Kristoffer Reitan,6828739,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,20,Patrick Cantlay,6492346,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,21,Alex Fitzpatrick,6377756,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,22,Hideki Matsuyama,6180807,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,23,J.T. Poston,6166154,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,24,Ryan Fox,5913659,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+PGA Tour,25,Alex Smalley,5817408,USD,,,bet365 News PGA Tour earnings,https://news.bet365.com/en-us/article/2026-pga-tour-earnings-top-50-players/2026101317390916050
+LIV Golf,1,Jon Rahm,19991708,USD,6000000,12,Golfweek LIV earnings list,https://golfweek-eu.usatoday.com/story/sports/golf/liv/2026/08/24/liv-golf-highest-paid-players-2026-earnings/91438716007/
+LIV Golf,2,Bryson DeChambeau,15191250,USD,3000000,,Golfweek LIV earnings list,https://golfweek-eu.usatoday.com/story/sports/golf/liv/2026/08/24/liv-golf-highest-paid-players-2026-earnings/91438716007/
+LIV Golf,3,Joaquín Niemann,11188639,USD,1000000,,Golfweek LIV earnings list,https://golfweek-eu.usatoday.com/story/sports/golf/liv/2026/08/24/liv-golf-highest-paid-players-2026-earnings/91438716007/
+LIV Golf,4,Lucas Herbert,10917681,USD,,,Golfweek LIV earnings list,https://golfweek-eu.usatoday.com/story/sports/golf/liv/2026/08/24/liv-golf-highest-paid-players-2026-earnings/91438716007/
+LIV Golf,5,Tyrrell Hatton,9116125,USD,,11,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+LIV Golf,6,Thomas Detry,7059988,USD,,,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+LIV Golf,7,Anthony Kim,6349369,USD,,,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+LIV Golf,8,David Puig,6240036,USD,,12,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+LIV Golf,9,Sergio Garcia,5768488,USD,,12,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+LIV Golf,10,Harold Varner III,5684002,USD,,,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+LIV Golf,11,Abraham Ancer,5676889,USD,,12,Golfweek LIV earnings list (via Yahoo Sports),https://sports.yahoo.com/articles/made-most-money-liv-golf-160125116.html
+DP World Tour,1,Rory McIlroy,7220000,EUR,2000000,13,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,2,Tyrrell Hatton,5340000,EUR,750000,13,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,3,Aaron Rai,4280000,EUR,300000,9,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,4,Patrick Reed,3620000,EUR,550000,22,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,5,Ryan Fox,3580000,EUR,200000,13,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,6,Eugenio Chacarra,3570000,EUR,1000000,31,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,7,Jon Rahm,3240000,EUR,350000,9,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,8,Casey Jarvis,2130000,EUR,450000,28,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,9,Jayden Schaper,1860000,EUR,250000,27,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
+DP World Tour,10,Daniel Hillier,1730000,EUR,150000,25,DP World Tour official money (via Wikipedia),https://en.wikipedia.org/wiki/2026_European_Tour
