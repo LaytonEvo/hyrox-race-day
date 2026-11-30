@@ -17,6 +17,8 @@ import og
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "site"
+# IndexNow key: public by design (it's served at /<key>.txt); it only proves we control the site when we ping Bing.
+INDEXNOW_KEY = "cf7abdfe87c1a4da0e89a01596b80a73"
 SITE_URL = os.environ.get("SITE_URL", "https://web-production-3f6f022b.up.railway.app").rstrip("/")
 
 CLUB_NAMES = {
@@ -1328,11 +1330,39 @@ def render(data=None):
 
     make_cards(data, ranks)
 
-    today = data["built_at"][:10]
+    lastmod = page_dates(data, urls)
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{e(SITE_URL + u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{e(SITE_URL + u)}</loc><lastmod>{lastmod[u]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(OUT / f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     print(f"Rendered {len(urls)} pages into {OUT.name}/", flush=True)
+    return lastmod
+
+
+def page_dates(data, urls):
+    """When each page's numbers last really changed, for the sitemap.
+
+    Stamping every page with the build date (several times a day) teaches Google to ignore the dates. Instead player and
+    club pages change when that club last finished a match, a gameweek page when that gameweek ended, and the league-wide
+    pages when the latest match finished. Older data.json files without these dates fall back to the build date.
+    """
+    gw_dates = data.get("gameweek_dates") or {}
+    teams = data.get("team_dates") or {}
+    latest = max(list(teams.values()) + list(gw_dates.values()), default=data["built_at"][:10])
+    player_date = {p["slug"]: teams.get(p["team"], latest) for p in data["players"]}
+    club_date = {slugify(CLUB_NAMES[t]): d for t, d in teams.items() if t in CLUB_NAMES}
+    out = {}
+    for u in urls:
+        m = re.match(r"/premier-league/(players|clubs|team-of-the-week)/([^/]+)/$", u)
+        if m and m.group(1) == "players":
+            out[u] = player_date.get(m.group(2), latest)
+        elif m and m.group(1) == "clubs":
+            out[u] = club_date.get(m.group(2), latest)
+        elif m and m.group(2).startswith("gameweek-"):
+            out[u] = gw_dates.get(m.group(2)[9:], latest)
+        else:
+            out[u] = latest
+    return out
 
 
 if __name__ == "__main__":

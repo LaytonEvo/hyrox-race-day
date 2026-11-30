@@ -127,18 +127,45 @@ def gameweek_teams(fpl, players, gws):
     return out, history
 
 
-def manager_records(fpl, season_start, built_at):
+def finished_fixtures():
+    try:
+        req = urllib.request.Request(FIXTURES_URL, headers={"User-Agent": "pay-per-minute/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return [f for f in json.load(r) if f.get("finished") and f.get("kickoff_time")]
+    except Exception as exc:
+        print(f"Fixtures unavailable: {exc}")
+        return []
+
+
+def gameweek_dates(events, fixtures):
+    """The day each finished gameweek's last match kicked off: when its numbers stopped changing (used for sitemap dates)."""
+    out = {}
+    for f in fixtures:
+        if f.get("event"):
+            out[f["event"]] = max(out.get(f["event"], ""), f["kickoff_time"][:10])
+    for ev in events:  # no fixtures feed: fall back to the deadline
+        if ev["finished"] and ev["id"] not in out:
+            out[ev["id"]] = ev["deadline_time"][:10]
+    return {str(k): v for k, v in sorted(out.items())}
+
+
+def team_dates(fpl, fixtures):
+    """The day each club last finished a match: when its players' numbers last changed."""
+    short = {t["id"]: t["short_name"] for t in fpl["teams"]}
+    out = {}
+    for f in fixtures:
+        for side in ("team_h", "team_a"):
+            t = short.get(f.get(side))
+            if t:
+                out[t] = max(out.get(t, ""), f["kickoff_time"][:10])
+    return out
+
+
+def manager_records(fpl, season_start, built_at, fixtures):
     """Join managers.csv with results from the FPL fixtures feed: games, points and pay during each manager's spell."""
     path = HERE / "managers.csv"
     if not path.exists():
         return []
-    try:
-        req = urllib.request.Request(FIXTURES_URL, headers={"User-Agent": "pay-per-minute/1.0"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            fixtures = [f for f in json.load(r) if f.get("finished") and f.get("kickoff_time")]
-    except Exception as exc:
-        print(f"Fixtures unavailable: {exc}")
-        fixtures = []
     short = {t["id"]: t["short_name"] for t in fpl["teams"]}
     start0 = datetime.datetime.fromisoformat(season_start.replace("Z", "+00:00"))
     now = datetime.datetime.fromisoformat(built_at)
@@ -247,7 +274,8 @@ def main(argv=None, render=False):
 
     gameweeks, history = gameweek_teams(fpl, players, [ev["id"] for ev in finished])
     built_at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    managers = manager_records(fpl, season_start, built_at)
+    fixtures = finished_fixtures()
+    managers = manager_records(fpl, season_start, built_at, fixtures)
 
     out = {
         "gameweeks": gameweeks,
@@ -255,6 +283,8 @@ def main(argv=None, render=False):
         "season": season,
         "season_start": season_start,
         "gameweek": finished[-1]["id"] if finished else 0,
+        "gameweek_dates": gameweek_dates(events, fixtures),
+        "team_dates": team_dates(fpl, fixtures),
         "built_at": built_at,
         "managers": managers,
         "rating_min_minutes": RATING_MIN_MINUTES,
@@ -266,10 +296,10 @@ def main(argv=None, render=False):
     tmp = HERE / "data.json.tmp"  # write then rename, so the server never serves a half-written file
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(HERE / "data.json")
+    print(f"{len(players)} players written, GW{out['gameweek']}, {len(missing)} unmatched: {missing}, {len(departed)} left the league")
     if render:
         import site_pages
-        site_pages.render(out)
-    print(f"{len(players)} players written, GW{out['gameweek']}, {len(missing)} unmatched: {missing}, {len(departed)} left the league")
+        return site_pages.render(out)
 
 
 if __name__ == "__main__":

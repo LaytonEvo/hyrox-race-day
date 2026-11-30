@@ -5,7 +5,7 @@ Railway runs this with PORT set. On start, and then every REFRESH_HOURS (default
 rebuilds data.json and re-renders every page into site/. If a refresh fails, the pages from
 the last good build keep being served; on a cold start it renders from the committed data.json.
 """
-import functools, http.server, os, pathlib, threading, time, traceback
+import functools, http.server, json, os, pathlib, threading, time, traceback, urllib.request
 
 import build
 import site_pages
@@ -16,9 +16,42 @@ PORT = int(os.environ.get("PORT", "8080"))
 REFRESH_SECONDS = float(os.environ.get("REFRESH_HOURS", "6")) * 3600
 
 
+_dates = {}  # url -> lastmod from the previous refresh in this process
+
+
+def ping_indexnow(lastmod):
+    """Tell Bing (and the other IndexNow engines) which pages changed, so they re-crawl within minutes.
+
+    Only runs on the real domain. Pages count as changed when their sitemap date moved since the last refresh; on a fresh
+    start (every deploy) we only send pages whose numbers changed in the last two days, to avoid resending the whole site.
+    """
+    global _dates
+    site = site_pages.SITE_URL
+    if not lastmod or "priceofsport.com" not in site:
+        return
+    if _dates:
+        changed = [u for u, d in lastmod.items() if _dates.get(u) != d]
+    else:
+        cutoff = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 2 * 86400))
+        changed = [u for u, d in lastmod.items() if d >= cutoff]
+    _dates = dict(lastmod)
+    if not changed:
+        return
+    body = json.dumps({"host": site.split("//", 1)[1], "key": site_pages.INDEXNOW_KEY,
+                       "keyLocation": f"{site}/{site_pages.INDEXNOW_KEY}.txt",
+                       "urlList": [site + u for u in changed][:10000]}).encode()
+    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, method="POST",
+                                 headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(f"IndexNow: sent {len(changed)} changed pages ({r.status})", flush=True)
+    except Exception as exc:
+        print(f"IndexNow ping failed: {exc}", flush=True)
+
+
 def refresh_once():
     try:
-        build.main([], render=True)
+        ping_indexnow(build.main([], render=True))
         return True
     except Exception:
         traceback.print_exc()

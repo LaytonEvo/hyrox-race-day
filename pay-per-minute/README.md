@@ -40,4 +40,6 @@ Full squads for all 20 clubs; cup and European minutes; £ per goal leaderboard;
 - Games: `/premier-league/daily/`, `/draft/`, `/guess-the-wage/`, `/imposter/`, `/higher-or-lower/`, `/what-costs-more/`
 - Old flat URLs (/players/..., /game/, /premier-league-wages/ ...) 301 to the new ones (server.py). The non-canonical host form redirects to CANONICAL_HOST.
 - Railway variables: SITE_URL=https://www.priceofsport.com, CANONICAL_HOST=www.priceofsport.com
+- Sitemap dates are real: player and club pages use the club's last finished match, gameweek pages the day that gameweek ended (site_pages.page_dates).
+- IndexNow: after each refresh on the live domain, server.py tells Bing and other IndexNow engines which pages changed. The key file is /cf7abdfe87c1a4da0e89a01596b80a73.txt.
 - docs/seo-plan.md and docs/ai-search-plan.md hold the SEO and AI-search plans; docs/llms.txt.draft is a draft llms.txt.
