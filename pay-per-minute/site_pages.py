@@ -463,6 +463,22 @@ def render_player(assets, data, p):
                  + player_table(mates[:12], highlight=p, show_club=False)
                  + f'<a class="cta" href="/premier-league/clubs/{p["club_slug"]}/">{ic("shield")}All {e(club)} wages</a></section>')
 
+    earn_rows = [("second", per_sec), ("minute", p["weekly"] / 10080), ("hour", p["weekly"] / 168), ("day", p["weekly"] / 7),
+                 ("week", p["weekly"]), ("month", p["weekly"] * 52 / 12), ("year", yearly)]
+    earn_html = (f'<section><h2>{ic("clock", "h-ic")}How much does {e(name)} earn a second, minute and day?</h2>'
+                 f"<p class='lede'>His reported wage, spread evenly around the clock, before tax.</p>"
+                 "<div class='tscroll'><table class='wtable'><thead><tr><th>Per</th><th class='n'>Earns</th></tr></thead><tbody>"
+                 + "".join(f"<tr><td>{unit.capitalize()}</td><td class='n'>{money(v) if v < 1000 else gbp(round(v))}</td></tr>" for unit, v in earn_rows)
+                 + "</tbody></table></div></section>")
+    note = (data.get("_notes") or {}).get(p["slug"])
+    note_html = ""
+    if note:
+        checked = datetime.date.fromisoformat(note["checked"]).strftime("%-d %B %Y")
+        note_html = (f'<section><h2>{ic("note", "h-ic")}{e(name)}\'s contract</h2>'
+                     + "".join(f"<p class='lede'>{e(t)}</p>" for t in note["paragraphs"])
+                     + "<p class='source'>Sources: " + " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(l)}</a>' for l, u in note["sources"])
+                     + f". Checked {checked}.</p></section>")
+
     near = sorted([q for q in players if q is not p], key=lambda q: (abs(q["weekly"] - p["weekly"]), -q["weekly"]))[:8]
     near_html = (f'<section><h2>{ic("users", "h-ic")}Paid like {e(name)}</h2><div class="chips">'
                  + "".join(f'<a href="/premier-league/players/{q["slug"]}/">{chip(q["team"])}{e(q["display"])} · {compact(q["weekly"])}/wk</a>' for q in near)
@@ -484,6 +500,8 @@ def render_player(assets, data, p):
           if ppm_txt else f"{e(name)} hasn't played a Premier League minute in {season} yet, but has still been paid {compact(p['earned'])}.")
          + f" Around the clock, the wage works out at {money(p['weekly'] / 10080)} a minute."),
         (f"Is {name} the highest-paid player at {club}?", rank_answer),
+        *([(f"When does {name}'s contract end?", f"{e(note['contract_until'][0].upper() + note['contract_until'][1:])}, according to reports. "
+                                                 + e(note["paragraphs"][0]))] if note else []),
         (f"How long does it take {name} to earn the average UK salary?",
          f"About {duration(37000 / per_sec)}, based on a £37,000 average UK salary and a {gbp(p['weekly'])} weekly wage."),
     ]
@@ -491,7 +509,7 @@ def render_player(assets, data, p):
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta">{chip(p["team"])}<span>{e(club)}</span><span>{POS_WORD[p["pos"]].capitalize()}</span><span>{e(season)}</span></div>'
             + f"<h1>{e(name)} salary</h1><p class='answer'>{answer}</p></header>"
-            + tiles_html + fun_html + actions_html + club_html + near_html + faq_html(qas)
+            + tiles_html + note_html + earn_html + fun_html + actions_html + club_html + near_html + faq_html(qas)
             + f"<p class='source'>{ic('note')} Wage source: {e(source_text(p))}. Reported estimate, before tax, excluding bonuses. "
               f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
             + f'<a class="cta" href="/premier-league/#players">{ic("list")}Compare every player</a>')
@@ -1267,6 +1285,8 @@ def write(path, text):
 def render(data=None):
     data = json.loads((HERE / "data.json").read_text(encoding="utf-8")) if data is None else json.loads(json.dumps(data))
     enrich(data)
+    notes_file = HERE / "player_notes.json"
+    data["_notes"] = json.loads(notes_file.read_text(encoding="utf-8")) if notes_file.exists() else {}
     assets = shared_assets()
     players = data["players"]
 
