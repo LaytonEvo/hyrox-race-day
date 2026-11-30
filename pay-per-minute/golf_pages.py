@@ -36,6 +36,7 @@ VENUE = {  # venue region and a typical hotel night during the event week (major
     "masters": ("us", 600, "Augusta"), "pga-championship": ("us", 350, "Philadelphia"),
     "us-open": ("us", 700, "the Hamptons"), "the-open": ("uk", 330, "Southport")}
 NIGHTS = 7
+PIMENTO = 1.50  # Augusta National's pimento cheese sandwich, famously priced at $1.50
 KIT = [("Driver", 549), ("Fairway wood", 329), ("Hybrid", 279), ("Irons, 4 to PW", 1399), ("Three wedges", 537),
        ("Putter", 399), ("Tour bag", 349), ("Shoes", 180)]  # retail, GBP
 KIT_GBP = sum(v for _, v in KIT)
@@ -94,6 +95,7 @@ def load():
     data = json.loads(GOLF.read_text(encoding="utf-8"))
     for ev in data["events"]:
         ev["slug"] = ev["key"]
+        ev["short"] = ev["name"][4:] if ev["name"].startswith("The ") else ev["name"]  # "the 2026 Masters", not "the 2026 The Masters"
         ev["path"] = f"/golf/{ev['key']}/prize-money/"
         ev["miles_per_round"] = ev["yardage"] * WALK_FACTOR / 1760 if ev["yardage"] else 0
         for p in ev["players"]:
@@ -161,7 +163,7 @@ def render_event(assets, data, ev):
     top_gap = prices[0] if prices else None
     paid = sum(p["money"] for p in ps)
     title_name = f"{ev['name']} prize money {ev['year']}"
-    answer = (f"The {e(ev['year'])} {e(ev['name'])} paid <strong>{usd(paid)}</strong> to the {len(pros)} professionals who made the cut. "
+    answer = (f"The {e(ev['year'])} {e(ev['short'])} paid <strong>{usd(paid)}</strong> to the {len(pros)} professionals who made the cut. "
               f"{glink(win)} won <strong>{usd(win['money'])}</strong> (about {gbp_of(win['money'])}) for {win['total']} shots: "
               f"<strong>{usd(win['per_shot'])} a shot</strong>, or {usd(win['per_hole'])} for every hole he played.")
     if top_gap:
@@ -206,11 +208,16 @@ def render_event(assets, data, ev):
                  f"Even last place, {e(cheapest['name'])}, cleared it in {max(1, round(sum(week_cost(ev, cheapest['country'])) / cheapest['per_shot']))} shots. "
                  f"A player who missed the cut went home with no prize money and a bill of roughly {usd_c(FARE['na'][region] + hotel)} to {usd_c(FARE['oc'][region] + hotel)}.</p>"
                  f"<p class='source'>{e(COSTS_NOTE)}</p></section>")
-    qas = [(f"How much did the winner of the {ev['year']} {ev['name']} get?",
+    if ev["key"] == "masters":
+        cost_html += (f'<section><h2>{ic("sandwich", "h-ic")}The pimento cheese index</h2><p class="lede">Augusta\'s famous pimento cheese sandwich costs '
+                      f"{usd(PIMENTO)}. {e(win['name'])}'s winnings would buy <strong>{win['money'] / PIMENTO:,.0f}</strong> of them, and each of his shots was worth "
+                      f"<strong>{win['per_shot'] / PIMENTO:,.0f} sandwiches</strong>. Last place, {e(pros[-1]['name'])}, still earned {pros[-1]['per_shot'] / PIMENTO:,.0f} "
+                      "sandwiches a shot.</p></section>")
+    qas = [(f"How much did the winner of the {ev['year']} {ev['short']} get?",
             f"{e(win['name'])} won {usd(win['money'])} (about {gbp_of(win['money'])}), which works out at {usd(win['per_shot'])} for each of his {win['total']} shots."),
-           (f"What was the total prize money at the {ev['year']} {ev['name']}?",
+           (f"What was the total prize money at the {ev['year']} {ev['short']}?",
             f"The advertised purse was {usd(ev['purse'])}. The payouts to players who made the cut listed here add up to {usd(paid)}."),
-           (f"How much did last place get at the {ev['year']} {ev['name']}?",
+           (f"How much did last place get at the {ev['year']} {ev['short']}?",
             f"The lowest-placed professional who made the cut, {e(pros[-1]['name'])}, earned {usd(pros[-1]['money'])}: {usd(pros[-1]['per_shot'])} a shot."),
            ("Do amateurs get prize money?",
             "No. Amateurs can't accept prize money; at the US Open the USGA can cover their expenses instead."),
@@ -342,6 +349,8 @@ def render_hub(assets, data):
               f'<a class="game" href="/golf/money-list/"><h3>{ic("coins")}Money lists 2026</h3><p>PGA Tour, LIV and DP World Tour prize money, per event.</p></a>'
               f'<a class="game" href="/golf/liv-signing-fees/"><h3>{ic("wallet")}LIV signing fees</h3><p>The reported fees, per season and per day.</p></a>'
               f'<a class="game" href="/golf-v-football/"><h3>{ic("clock")}Golfers v footballers</h3><p>Who earns more per minute of work?</p></a>'
+              f'<a class="game" href="/golf/caddies/"><h3>{ic("briefcase")}Caddie leaderboard</h3><p>The best-paid bags at the majors, per shot carried.</p></a>'
+              f'<a class="game" href="/golf/daily/"><h3>{ic("calendar")}Golf daily challenge</h3><p>Five rounds, new every day. Who earned more?</p></a>'
               f'<a class="game" href="/golf/higher-or-lower/"><h3>{ic("shuffle")}Golf higher or lower</h3><p>Who earned more per shot? Keep the streak going.</p></a></div>'
             + f'<section><h2>{ic("trophy", "h-ic")}Top earners across the {year} majors</h2>{table}</section>'
             + S.faq_html(qas)
@@ -571,6 +580,120 @@ def render_versus(assets, data):
                   body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
 
 
+# ---------- caddie leaderboard ----------
+
+def render_caddies(assets, data):
+    rows = []
+    for g in data["players"].values():
+        if g["money"]:
+            cut = sum(p["money"] * caddie_share(p["place"]) for _, p in g["results"])
+            rows.append((g, cut, cut / g["shots"]))
+    rows.sort(key=lambda r: -r[1])
+    top = rows[0]
+    body_rows = "".join(
+        f"<tr><td class='n'>{i + 1}</td><td>{glink(g)}'s caddie</td><td class='n'>{usd(cut)}</td><td class='n ppm'>{usd(per)}</td>"
+        f"<td class='n opt'>{gbp_of(cut)}</td></tr>" for i, (g, cut, per) in enumerate(rows[:30]))
+    table = ("<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Bag</th><th class='n'>Estimated cut</th>"
+             f"<th class='n'>Per shot carried</th><th class='n opt'>In pounds</th></tr></thead><tbody>{body_rows}</tbody></table></div>")
+    year = top[0]["results"][0][0]["year"]
+    answer = (f"Carrying {glink(top[0])}'s bag was the best-paid job in golf's {year} majors: an estimated <strong>{usd(top[1])}</strong> at the customary "
+              f"caddie's share, or <strong>{usd(top[2])} for every shot</strong> he carried the clubs for. Caddies usually also get a weekly fee and expenses, not counted here.")
+    qas = [("How much do caddies get paid?",
+            "Typically a weekly fee plus a share of prize money: about 10% of a win, 7% of a top-10 finish and 5% otherwise. Deals are private and vary."),
+           (f"Which caddie earned the most at the {year} majors?",
+            f"{e(top[0]['name'])}'s, with an estimated {usd(top[1])} from the four majors.")]
+    crumbs = golf_crumbs(("Caddie leaderboard", "/golf/caddies/"))
+    body = (S.crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Golf</span><span>{year} majors</span><span>Estimates</span></div>'
+            + f"<h1>The caddie leaderboard</h1><p class='answer'>{answer}</p></header>"
+            + f'<section><h2>{ic("briefcase", "h-ic")}Best-paid bags at the {year} majors</h2>{table}<p class="source">{e(ASSUMPTIONS)}</p></section>'
+            + S.faq_html(qas))
+    return S.page(assets, path="/golf/caddies/", title=S.with_brand(f"How much do caddies earn? The {year} majors"),
+                  description=f"Estimated caddie earnings at golf's {year} majors: {top[0]['name']}'s caddie made about {usd_c(top[1])}, {usd(top[2])} per shot carried.",
+                  body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
+
+
+# ---------- golf daily challenge ----------
+
+DAILY_JS = """
+(function () {
+  const P = JSON.parse(document.getElementById('golf-data').textContent);
+  const $ = id => document.getElementById(id);
+  const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+  const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  const order = (arr, salt) => arr.map(x => [hash(salt + '|' + x.n), x]).sort((a, b) => a[0] - b[0]).map(t => t[1]);
+  const KINDS = [['s', 'per shot'], ['h', 'per hole'], ['t', 'from the majors in total']];
+  const rounds = [], used = new Set();
+  for (let r = 0; r < 5; r++) {
+    const [k, label] = KINDS[r % 3], list = order(P, today + '#' + r);
+    for (const a of list) {
+      if (used.has(a.n)) continue;
+      const b = list.find(x => x !== a && !used.has(x.n) && Math.max(x[k], a[k]) / Math.min(x[k], a[k]) > 1.3);
+      if (!b) continue;
+      used.add(a.n); used.add(b.n); rounds.push({ k, label, items: [a, b] }); break;
+    }
+  }
+  const KEY = 'pos-golf-daily-' + today;
+  let i = 0, answers = [];
+  try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.length === rounds.length) { answers = saved; i = rounds.length; } } catch (e) {}
+  function show() {
+    if (i >= rounds.length) return finish();
+    const r = rounds[i];
+    $('q').textContent = `Round ${i + 1} of ${rounds.length}: who earned more ${r.label}?`;
+    $('a').innerHTML = `<h2>${esc(r.items[0].n)}</h2><small>${esc(r.items[0].e)}</small>`;
+    $('b').innerHTML = `<h2>${esc(r.items[1].n)}</h2><small>${esc(r.items[1].e)}</small>`;
+    $('msg').textContent = ''; $('next').hidden = true; $('a').disabled = $('b').disabled = false;
+  }
+  function pick(side) {
+    const r = rounds[i], [x, y] = r.items, win = x[r.k] >= y[r.k] ? 0 : 1, ok = side === win;
+    answers.push(ok);
+    const fmt = v => usd(v);
+    $('a').innerHTML += `<div class="v">${fmt(x[r.k])}</div>`; $('b').innerHTML += `<div class="v">${fmt(y[r.k])}</div>`;
+    $('a').disabled = $('b').disabled = true;
+    $('msg').textContent = ok ? 'Correct.' : 'Not this time.'; $('next').hidden = false; i++;
+    if (i >= rounds.length) { try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch (e) {} }
+  }
+  function finish() {
+    const score = answers.filter(Boolean).length, grid = answers.map(a => a ? '🟩' : '🟥').join('');
+    $('play').hidden = true; $('done').hidden = false;
+    $('final').textContent = `You scored ${score}/${rounds.length} today. ${grid}`;
+    $('players').innerHTML = rounds.flatMap(r => r.items).map(p => `<a href="/golf/players/${p.s}/">${esc(p.n)}</a>`).join('');
+    $('share').onclick = () => {
+      const text = `Price of Sport Golf Daily ${today} ${score}/${rounds.length}\\n${grid}\\n${location.origin}/golf/daily/`;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { $('copied').textContent = 'Copied. Paste it anywhere.'; },
+        () => { $('copied').textContent = text; });
+    };
+  }
+  $('a').onclick = () => pick(0); $('b').onclick = () => pick(1); $('next').onclick = show;
+  show();
+})();
+"""
+
+
+def render_daily(assets, data):
+    pool = [{"n": g["name"], "slug": g["slug"], "e": ", ".join(f"{p['place']} {ev['short']}" for ev, p in g["results"]),
+             "s": round(g["per_shot"], 2), "h": round(g["money"] / g["holes"], 2), "t": g["money"]}
+            for g in data["players"].values() if g["money"]]
+    js = DAILY_JS.replace("p.s}/", "p.slug}/")
+    crumbs = golf_crumbs(("Golf daily", "/golf/daily/"))
+    css = GAME_CSS + ".hol button.card { text-align: left; cursor: pointer; font: inherit; color: inherit; } .hol button.card:disabled { cursor: default; }"
+    body = (S.crumbs_html(crumbs)
+            + '<header class="ph"><div class="meta"><span>Golf</span><span>Daily game</span><span>New every day</span></div>'
+            + "<h1>Golf daily challenge</h1><p class='answer'>Five rounds, the same for everyone today. Who earned more at golf's majors?</p></header>"
+            + f"<style>{css}</style><div id='play'><p class='hol-score' id='q'></p><div class='hol'><button class='card' id='a' type='button'></button>"
+              "<button class='card' id='b' type='button'></button></div><p class='hol-msg' id='msg' role='status'></p>"
+              "<div class='hol-actions'><button id='next' type='button' hidden>Next</button></div></div>"
+              "<div id='done' hidden><h2>Full time</h2><p class='hol-msg' id='final'></p><div class='hol-actions'><button id='share' type='button'>Copy result</button></div>"
+              "<p class='hol-msg' id='copied' role='status'></p><h3 class='label'>See their prize money</h3><div class='seen-chips' id='players'></div></div>"
+            + f'<script type="application/json" id="golf-data">{json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")}</script>'
+            + f"<script>{js}</script>")
+    return S.page(assets, path="/golf/daily/", title=S.with_brand("Golf daily challenge: who earned more?"),
+                  description="A free daily golf game: five rounds comparing what players earned per shot, per hole and in total at the majors. New every day.",
+                  body=body, current="/golf/", jsonld=[S.crumbs_ld(crumbs)])
+
+
 def end_date(ev):
     """Last day of the event from strings like 'April 9–12, 2026' or '16–19 July 2026'."""
     txt = ev["dates"].replace("–", "-")
@@ -599,6 +722,10 @@ def render(assets, out, pl_players=None):
         S.write(out / ev["path"].strip("/") / "index.html", render_event(assets, data, ev))
         dates[ev["path"]] = end_date(ev)
     S.write(out / "golf" / "higher-or-lower" / "index.html", render_game(assets, data))
+    S.write(out / "golf" / "caddies" / "index.html", render_caddies(assets, data))
+    S.write(out / "golf" / "daily" / "index.html", render_daily(assets, data))
+    dates["/golf/daily/"] = dates["/golf/"]
+    dates["/golf/caddies/"] = dates["/golf/"]
     vs = render_versus(assets, data)
     if vs:
         S.write(out / "golf-v-football" / "index.html", vs)

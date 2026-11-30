@@ -217,7 +217,7 @@ PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players
            ("/premier-league/#actions", "receipt", "Price per action"), ("/premier-league/#clubs", "shield", "Clubs"),
            ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"),
            ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
-           ("/premier-league/#bench", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
+           ("/premier-league/paid-to-watch/", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
 GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/draft/", "trophy", "Wage-cap draft"),
               ("/premier-league/guess-the-wage/", "note", "Guess the wage"), ("/premier-league/imposter/", "users", "Who's the imposter?"),
               ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
@@ -225,7 +225,7 @@ GOLF_MENU = [("/golf/", "trophy", "Prize money per shot"), ("/golf/masters/prize
              ("/golf/pga-championship/prize-money/", "target", "PGA Championship"), ("/golf/us-open/prize-money/", "target", "US Open"),
              ("/golf/the-open/prize-money/", "target", "The Open"),
              ("/golf/money-list/", "coins", "Money lists 2026"), ("/golf/liv-signing-fees/", "wallet", "LIV signing fees"),
-             ("/golf/higher-or-lower/", "shuffle", "Golf higher or lower"), ("/golf-v-football/", "clock", "Golfers v footballers")]
+             ("/golf/higher-or-lower/", "shuffle", "Golf higher or lower"), ("/golf-v-football/", "clock", "Golfers v footballers"), ("/golf/caddies/", "briefcase", "Caddie leaderboard"), ("/golf/daily/", "calendar", "Golf daily challenge")]
 TAG_MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 29 11h20v20L30 50a4 4 0 0 1-5.7 0L10 35.7a4 4 0 0 1 0-5.7z" fill="currentColor"/>'
             '<circle cx="41" cy="19" r="4.5" fill="var(--ink)"/></svg>')
 NAV_CSS = """
@@ -823,6 +823,83 @@ def llms_txt(data):
     return "\n".join(lines)
 
 
+# ---------- paid to watch: injuries, unplayed minutes, the bench XI ----------
+
+STATUS_WORD = {"i": "Injured", "s": "Suspended", "u": "Unavailable", "d": "Doubtful"}
+
+
+def render_paid_to_watch(assets, data):
+    players, season, gw = data["players"], data["season"], data["gameweek"]
+    gws = (data.get("history") or {}).get("gws") or []
+    available = max(1, len(gws)) * 90
+    for p in players:
+        share = max(0.0, 1 - p["minutes"] / available)
+        p["unplayed_paid"] = p["earned"] * share
+    out = [p for p in players if p["status"] in ("i", "s", "u")]
+    doubts = [p for p in players if p["status"] == "d"]
+    bill = sum(p["weekly"] for p in out)
+    by_club = {}
+    for p in out:
+        by_club.setdefault(p["team"], []).append(p)
+    clubs = sorted(by_club.items(), key=lambda kv: -sum(p["weekly"] for p in kv[1]))
+    unplayed = sorted(players, key=lambda p: -p["unplayed_paid"])
+    xi, need = [], {"GK": 1, "DEF": 4, "MID": 3, "FWD": 3}
+    for p in unplayed:
+        if need.get(p["pos"], 0):
+            xi.append(p); need[p["pos"]] -= 1
+    xi.sort(key=lambda p: ["GK", "DEF", "MID", "FWD"].index(p["pos"]))
+    worst_club = clubs[0] if clubs else None
+    answer = (f"Right now {len(out)} of the Premier League players we track are injured, suspended or unavailable, on a combined "
+              f"<strong>{compact(bill)} a week</strong>."
+              + (f" {e(CLUB_NAMES[worst_club[0]])} have the dearest treatment room: {compact(sum(p['weekly'] for p in worst_club[1]))} a week of wages sat out." if worst_club else "")
+              + f" Across the season so far, {player_link(unplayed[0])} has been paid the most for minutes he hasn't played: <strong>{compact(unplayed[0]['unplayed_paid'])}</strong>.")
+    out_rows = "".join(
+        f"<tr><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='opt'>{e(STATUS_WORD[p['status']])}</td>"
+        f"<td>{e(p['news'] or '–')}</td><td class='n'>{gbp(p['weekly'])}</td></tr>" for p in sorted(out + doubts, key=lambda p: -p["weekly"]))
+    out_table = ("<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='opt'>Status</th><th>News</th><th class='n'>Weekly</th></tr></thead>"
+                 f"<tbody>{out_rows}</tbody></table></div>")
+    club_rows = "".join(
+        f"<tr><td class='n'>{i + 1}</td><td><span class='who-cell'>{chip(t)}<a href='/premier-league/clubs/{slugify(CLUB_NAMES[t])}/'>{e(CLUB_NAMES[t])}</a></span></td>"
+        f"<td class='n opt'>{len(ps)}</td><td class='n ppm'>{compact(sum(p['weekly'] for p in ps))}</td></tr>" for i, (t, ps) in enumerate(clubs))
+    club_table = ("<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Club</th><th class='n opt'>Players out</th><th class='n'>Weekly wages sat out</th></tr></thead>"
+                  f"<tbody>{club_rows}</tbody></table></div>")
+    un_rows = "".join(
+        f"<tr><td class='n'>{i + 1}</td><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='n opt'>{p['minutes']:,} of {available:,}</td>"
+        f"<td class='n ppm'>{compact(p['unplayed_paid'])}</td></tr>" for i, p in enumerate(unplayed[:20]))
+    un_table = ("<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Player</th><th class='n opt'>Minutes played</th><th class='n'>Paid for minutes not played</th></tr></thead>"
+                f"<tbody>{un_rows}</tbody></table></div>")
+    xi_rows = "".join(f"<tr><td>{p['pos']}</td><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='n'>{p['minutes']:,}</td>"
+                      f"<td class='n ppm'>{compact(p['unplayed_paid'])}</td></tr>" for p in xi)
+    xi_html = (f'<section><h2>{ic("bench", "h-ic")}The bench XI</h2><p class="lede">The 4-3-3 that has been paid the most for minutes it didn\'t play: '
+               f"<strong>{compact(sum(p['unplayed_paid'] for p in xi))}</strong> between them this season, on a combined {compact(sum(p['weekly'] for p in xi))} a week.</p>"
+               "<div class='tscroll'><table class='wtable'><thead><tr><th>Pos</th><th>Player</th><th class='n'>Minutes</th><th class='n'>Paid, not playing</th></tr></thead>"
+               f"<tbody>{xi_rows}</tbody></table></div></section>")
+    pens = sorted([p for p in players if p.get("pen_missed")], key=lambda p: -p["earned"] / max(1, p["goals"] or 1))
+    pen_html = ""
+    if pens:
+        pen_rows = "".join(f"<tr><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='n'>{p['pen_missed']}</td>"
+                           f"<td class='n ppm'>{compact(p['earned'] / p['goals']) if p['goals'] else '–'}</td></tr>" for p in pens)
+        pen_html = (f'<section><h2>{ic("oops", "h-ic")}Missed penalties</h2><p class="lede">Each miss threw away a goal. Here\'s what a goal from each taker has cost so far.</p>'
+                    "<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='n'>Missed</th><th class='n'>Cost per goal</th></tr></thead>"
+                    f"<tbody>{pen_rows}</tbody></table></div></section>")
+    qas = [("How much do Premier League clubs pay injured players?",
+            f"The {len(out)} tracked players currently out are on {compact(bill)} a week combined. Clubs keep paying full wages while players are injured."),
+           ("Who has been paid the most for not playing this season?",
+            f"{e(unplayed[0]['display'])}: about {compact(unplayed[0]['unplayed_paid'])}, having played {unplayed[0]['minutes']:,} of a possible {available:,} league minutes."),
+           ("How is 'paid for minutes not played' worked out?",
+            f"Wages paid so far this season multiplied by the share of the {available:,} available league minutes (90 per gameweek) the player didn't play.")]
+    crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Paid to watch", "/premier-league/paid-to-watch/")]
+    body = (crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>After gameweek {gw}</span></div>'
+            + f"<h1>Paid to watch: the injury bill and the bench XI</h1><p class='answer'>{answer}</p></header>"
+            + f'<section><h2>{ic("shield", "h-ic")}The dearest treatment rooms</h2>{club_table}</section>'
+            + f'<section><h2>{ic("oops", "h-ic")}Who\'s out, and what they\'re paid</h2>{out_table}<p class="source">Status and news from the Fantasy Premier League API.</p></section>'
+            + xi_html + f'<section><h2>{ic("clock", "h-ic")}Paid most for minutes not played</h2>{un_table}</section>' + pen_html + faq_html(qas))
+    return page(assets, path="/premier-league/paid-to-watch/", title=with_brand("Paid to watch: the Premier League injury bill"),
+                description=f"What Premier League clubs pay injured and unused players: {compact(bill)} a week for the {len(out)} tracked players out now, the bench XI and missed penalties.",
+                body=body, current="/premier-league/paid-to-watch/", jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+
+
 # ---------- team of the week ----------
 
 XI_KINDS = [
@@ -891,7 +968,12 @@ def render_xi(assets, data, g, latest):
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>Gameweek {gw}</span></div>'
             + f"<h1>Team of the week{'' if latest else f': gameweek {gw}'}</h1><p class='answer'>{answer}</p></header>"
-            + "".join(sections) + faq_html(qas)
+            + "".join(sections)
+            + ("".join(f'<section><h2>{ic("receipt", "h-ic")}{"Most overpaid" if k == "overpaid" else "Best value"} of the week: {e(p["display"])}</h2>'
+                       f'<a href="{path}" download><img src="{path}" alt="{"Most overpaid" if k == "overpaid" else "Best value"} of gameweek {gw}: {e(p["display"])}" width="540" height="540" loading="lazy" style="max-width:100%;height:auto;border-radius:8px;display:block"></a>'
+                       f'<a class="cta" href="{path}" download>{ic("receipt")}Download the card</a></section>'
+                       for k, (path, p, _) in (data.get("_awards") or {}).items()) if latest else "")
+            + faq_html(qas)
             + f'<section><h2>{ic("calendar", "h-ic")}Other gameweeks</h2><div class="chips">{gw_links}</div></section>'
             + f'<a class="cta" href="/premier-league/#xi">{ic("trophy")}Open the interactive team of the week</a>')
     title = with_brand(f"Premier League team of the week: GW{gw} Value XI")
@@ -1373,6 +1455,30 @@ def receipt_html(path, name):
             f'<a class="cta" href="{path}" download>{ic("receipt")}Download the receipt</a></section>')
 
 
+def weekly_awards(data):
+    """Square social cards for the latest gameweek: most overpaid and best value. Returns their paths."""
+    gws = data.get("gameweeks") or []
+    if not gws or not og.AVAILABLE:
+        return {}
+    g = gws[-1]
+    by_id = {p["id"]: p for p in data["players"]}
+    st = g["stats"]
+    picks = {}
+    for kind, badge, key in (("overpaid", "MOST OVERPAID", min), ("value", "BEST VALUE", max)):
+        ids = [i for i in g["teams"].get(kind, []) if i in by_id and str(i) in st]
+        if not ids:
+            continue
+        pid = key(ids, key=lambda i: st[str(i)]["v"])
+        p, s_ = by_id[pid], st[str(pid)]
+        per_min = p["weekly"] / max(1, s_["m"])
+        path = f"/social/gameweek-{g['gw']}-{'most-overpaid' if kind == 'overpaid' else 'best-value'}.png"
+        og.social(OUT / path.lstrip("/"), kicker=f"Premier League · gameweek {g['gw']}", name=p["display"], badge=badge,
+                  big=money(per_min), big_label=f"per minute that week · rating {s_['r']:.1f}",
+                  line=f"{p['club']} · {gbp(p['weekly'])} a week · {s_['m']} minutes", tint=CLUB_COLOURS.get(p["team"], "#D62F28"))
+        picks[kind] = (path, p, s_)
+    return picks
+
+
 def make_cards(data, ranks):
     if not og.AVAILABLE:
         print("Pillow or fonts missing: share cards skipped", flush=True)
@@ -1475,6 +1581,8 @@ def render(data=None):
     write(PL / "average-salary" / "index.html", render_average(assets, data))
     write(PL / "games" / "index.html", render_games(assets, data))
     write(PL / "best-value-players" / "index.html", render_value(assets, data))
+    write(PL / "paid-to-watch" / "index.html", render_paid_to_watch(assets, data))
+    urls.append("/premier-league/paid-to-watch/")
     urls += ["/premier-league/average-salary/", "/premier-league/games/", "/premier-league/best-value-players/"]
     write(OUT / "llms.txt", llms_txt(data))
     for team in ranks:
@@ -1495,6 +1603,7 @@ def render(data=None):
     urls.append("/premier-league/north-south-divide/")
     gws = data.get("gameweeks") or []
     if gws:
+        data["_awards"] = weekly_awards(data)
         write(PL / "team-of-the-week" / "index.html", render_xi(assets, data, gws[-1], latest=True))
         urls.append("/premier-league/team-of-the-week/")
         for g in gws:

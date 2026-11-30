@@ -250,6 +250,7 @@ def main(argv=None, render=False):
                 "saves": e["saves"],
                 "cs": e["clean_sheets"],
                 "pen_saves": e["penalties_saved"],
+                "pen_missed": e.get("penalties_missed", 0),
                 "gc": e["goals_conceded"],
                 "photo": e["photo"].replace(".jpg", ""),
                 "status": e["status"],

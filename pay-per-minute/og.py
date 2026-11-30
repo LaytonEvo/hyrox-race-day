@@ -147,3 +147,35 @@ def receipt(out_path, *, title, sub, items, total, footer="priceofsport.com", ti
     tmp.replace(out_path)
     key_path.write_text(key)
     return True
+
+
+def social(out_path, *, kicker, name, big, big_label, line, tint="#D62F28", badge="MOST OVERPAID"):
+    """A square (1080x1080) weekly award card for social posts."""
+    if not AVAILABLE:
+        return False
+    S_ = 1080
+    img = Image.new("RGB", (S_, S_), NAVY)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, S_, 22], fill=_hex(tint))
+    x0, y0 = 80, 80
+    d.polygon([(x0, y0 + 20), (x0 + 20, y0), (x0 + 44, y0), (x0 + 44, y0 + 24), (x0 + 24, y0 + 44), (x0 + 4, y0 + 24)], fill=RED)
+    d.ellipse([x0 + 31, y0 + 7, x0 + 38, y0 + 14], fill=NAVY)
+    fb = _font(DISPLAY, 46)
+    d.text((x0 + 60, y0 - 4), "PRICE OF", font=fb, fill=WHITE)
+    d.text((x0 + 60 + d.textlength("PRICE OF ", font=fb), y0 - 4), "SPORT", font=fb, fill=RED)
+    d.rounded_rectangle([80, 200, 80 + d.textlength(badge, font=_font(MONO, 34)) + 48, 262], radius=8, fill=RED)
+    d.text((104, 210), badge, font=_font(MONO, 34), fill=WHITE)
+    d.text((80, 300), kicker.upper(), font=_font(MONO, 30), fill=MUTED)
+    nf = _fit(d, name.upper(), DISPLAY, 190, S_ - 160, 70)
+    d.text((76, 350), name.upper(), font=nf, fill=WHITE)
+    y = 350 + nf.size + 40
+    bf = _fit(d, big, MONO, 120, S_ - 160, 60)
+    d.text((80, y), big, font=bf, fill=RED); y += bf.size + 16
+    d.text((80, y), big_label, font=_font(SANS, 40), fill=WHITE); y += 80
+    d.text((80, min(y, S_ - 170)), line, font=_fit(d, line, SANS, 34, S_ - 160, 22), fill=SOFT)
+    d.text((S_ - 80, S_ - 90), "priceofsport.com", font=_font(MONO, 30), fill=MUTED, anchor="ra")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out_path.with_name(out_path.name + ".tmp")
+    img.save(tmp, "PNG")
+    tmp.replace(out_path)
+    return True
