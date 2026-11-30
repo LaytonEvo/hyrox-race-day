@@ -31,14 +31,31 @@ def refresh_forever():
         refresh_once()
 
 
+CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "").strip().lower()
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def redirect_host(self):
+        """Send www. (or any other host alias) to the canonical domain so search engines see one site."""
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        if CANONICAL_HOST and host and host.startswith("www.") and host[4:] == CANONICAL_HOST:
+            self.send_response(301)
+            self.send_header("Location", f"https://{CANONICAL_HOST}{self.path}")
+            self.end_headers()
+            return True
+        return False
+
     def do_GET(self):
+        if self.redirect_host():
+            return
         if self.path.split("?", 1)[0] == "/health":
             self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers()
             self.wfile.write(b"ok"); return
         super().do_GET()
 
     def do_HEAD(self):
+        if self.redirect_host():
+            return
         super().do_HEAD()
 
     def end_headers(self):
