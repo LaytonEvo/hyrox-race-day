@@ -8,9 +8,18 @@
    "City don't publish wages. When the deal was signed, reports put his pay at around £500,000 a week. We use Capology's estimate of £525,000 a week, which is before tax and excludes bonuses. On either figure he is the highest-paid player in the Premier League."
   ],
   "sources": [
-   ["CBS Sports: Haaland contract details", "https://www.cbssports.com/soccer/news/erling-haaland-signs-stunning-9-5-year-610000-per-week-manchester-city-contract-extension"],
-   ["NBC News: Haaland signs new contract to 2034", "https://www.nbcnews.com/sports/soccer/erling-haaland-signs-lucrative-new-contract-man-city-2034-rcna188136"],
-   ["Capology: Erling Haaland salary", "https://capology.com/player/erling-haaland-36728/"]
+   [
+    "CBS Sports: Haaland contract details",
+    "https://www.cbssports.com/soccer/news/erling-haaland-signs-stunning-9-5-year-610000-per-week-manchester-city-contract-extension"
+   ],
+   [
+    "NBC News: Haaland signs new contract to 2034",
+    "https://www.nbcnews.com/sports/soccer/erling-haaland-signs-lucrative-new-contract-man-city-2034-rcna188136"
+   ],
+   [
+    "Capology: Erling Haaland salary",
+    "https://capology.com/player/erling-haaland-36728/"
+   ]
   ]
  },
  "bukayo-saka": {
@@ -21,22 +30,40 @@
    "Arsenal don't publish wages. The new deal is widely reported at about £300,000 a week before tax, up from around £195,000 on his previous contract, with performance bonuses on top. That puts him among the best-paid players at Arsenal and in the league."
   ],
   "sources": [
-   ["Sky Sports: Saka signs new Arsenal contract", "https://www.skysports.com/football/news/11670/13508596/bukayo-saka-contract-arsenal-winger-signs-new-five-year-deal-to-keep-him-at-club-until-2030"],
-   ["Sports Illustrated: how Saka's new salary compares", "https://www.si.com/soccer/how-bukayo-saka-salary-compares-arsenal-premier-league-stars"],
-   ["Yahoo Sports: Saka contract, salary and earnings", "https://sports.yahoo.com/articles/bukayo-saka-contract-salary-earnings-143001129.html"]
+   [
+    "Sky Sports: Saka signs new Arsenal contract",
+    "https://www.skysports.com/football/news/11670/13508596/bukayo-saka-contract-arsenal-winger-signs-new-five-year-deal-to-keep-him-at-club-until-2030"
+   ],
+   [
+    "Sports Illustrated: how Saka's new salary compares",
+    "https://www.si.com/soccer/how-bukayo-saka-salary-compares-arsenal-premier-league-stars"
+   ],
+   [
+    "Yahoo Sports: Saka contract, salary and earnings",
+    "https://sports.yahoo.com/articles/bukayo-saka-contract-salary-earnings-143001129.html"
+   ]
   ]
  },
  "declan-rice": {
   "checked": "2026-11-30",
-  "contract_until": "June 2028 (option for a further year)",
+  "contract_until": "2031, under a new deal agreed in November 2026",
   "paragraphs": [
-   "Rice joined Arsenal from West Ham in the summer of 2023 for a reported £105m. His contract runs until June 2028, with an option to extend it by another year.",
-   "We use Capology's estimate of £240,000 a week before tax, excluding bonuses. Arsenal opened talks on a new contract in 2026, and reports have suggested a rise to somewhere between £280,000 and £350,000 a week, but no new deal had been announced when this was checked."
+   "Rice joined Arsenal from West Ham in the summer of 2023 for a reported £105m. His original contract ran until June 2028.",
+   "In November 2026 he agreed a new five-year contract running to 2031. Arsenal don't publish wages, but the new deal is reported at about £300,000 a week, which puts him level with Bukayo Saka as the club's joint top earner. Before it, Capology estimated his pay at £240,000 a week."
   ],
   "sources": [
-   ["Capology: Declan Rice salary", "https://www.capology.com/player/declan-rice-36174/"],
-   ["Flashscore: Arsenal open contract talks with Rice", "https://www.flashscore.co.uk/news/football-premier-league-arsenal-open-new-contract-talks-with-england-midfielder-declan-rice/2PA0YLkS/"],
-   ["Daily Cannon: Rice contract talks", "https://dailycannon.com/2026/03/rice-arsenal-contract-talks"]
+   [
+    "TEAMtalk: Rice agrees £300k-a-week contract",
+    "https://www.teamtalk.com/arsenal/declan-rice-agrees-300k-a-week-contract-odegaard-timber-next-berta-hailed"
+   ],
+   [
+    "Flashscore: Arsenal open contract talks with Rice",
+    "https://www.flashscore.co.uk/news/football-premier-league-arsenal-open-new-contract-talks-with-england-midfielder-declan-rice/2PA0YLkS/"
+   ],
+   [
+    "Capology: Declan Rice salary",
+    "https://www.capology.com/player/declan-rice-36174/"
+   ]
   ]
  },
  "cole-palmer": {
@@ -44,12 +71,21 @@
   "contract_until": "summer 2033",
   "paragraphs": [
    "Palmer joined Chelsea from Manchester City in September 2023. After his first season he signed a two-year extension in August 2024 that keeps him at Stamford Bridge until the summer of 2033. A later report said a further year had been added; we haven't been able to confirm it.",
-   "Chelsea don't publish wages. Reports after the 2024 extension put his pay at about £120,000 a week, similar to Enzo Fernández and Moisés Caicedo. We use a reported base of £125,000 a week (Capology estimates about £130,000 for 2026/27), and bonuses are paid on top."
+   "Chelsea don't publish wages. Reports after the 2024 extension put his pay at about £120,000 a week, similar to Enzo Fernández and Moisés Caicedo. We use Capology's 2026/27 estimate of £130,000 a week before tax, and bonuses are paid on top."
   ],
   "sources": [
-   ["Sky Sports: Palmer signs extension until 2033", "https://www.skysports.com/football/news/11668/13196429/cole-palmer-chelsea-forward-signs-two-year-contract-extension-at-stamford-bridge-until-summer-2033"],
-   ["Premier League: Palmer signs new deal", "https://www.premierleague.com/en/news/4081823"],
-   ["Capology: Cole Palmer salary", "https://www.capology.com/player/cole-palmer-37382/"]
+   [
+    "Sky Sports: Palmer signs extension until 2033",
+    "https://www.skysports.com/football/news/11668/13196429/cole-palmer-chelsea-forward-signs-two-year-contract-extension-at-stamford-bridge-until-summer-2033"
+   ],
+   [
+    "Premier League: Palmer signs new deal",
+    "https://www.premierleague.com/en/news/4081823"
+   ],
+   [
+    "Capology: Cole Palmer salary",
+    "https://www.capology.com/player/cole-palmer-37382/"
+   ]
   ]
  }
 }

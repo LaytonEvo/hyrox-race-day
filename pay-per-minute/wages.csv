@@ -1,9 +1,9 @@
 team,player,weekly_gbp,source,source_url
 ARS,Havertz,280000,"Capology estimate, 2026/27",https://www.capology.com/player/kai-havertz-36322/
 ARS,Ødegaard,240000,"Capology estimate, 2026/27",https://capology.com/player/martin-odegaard-36146/
-ARS,Rice,240000,Capology estimate (contract to 2028),
+ARS,Rice,300000,Reported by the Guardian and TEAMtalk; new five-year deal agreed November 2026,https://www.teamtalk.com/arsenal/declan-rice-agrees-300k-a-week-contract-odegaard-timber-next-berta-hailed
 ARS,Gyökeres,200000,"Capology estimate, 2026/27",https://www.capology.com/player/viktor-gyokeres-35950/
-ARS,Saka,300000,Reported new contract signed February 2026 (Sky Sports; Sports Illustrated),
+ARS,Saka,300000,"BBC Sport estimate, 2026/27",https://www.si.com/soccer/how-bukayo-saka-salary-compares-arsenal-premier-league-stars
 ARS,Saliba,250000,"Capology estimate, 2026/27",https://www.capology.com/player/william-saliba-36974/
 ARS,Eze,180000,"Capology estimate, 2026/27",https://www.capology.com/player/eberechi-eze-35975/
 ARS,Gabriel,150000,"TeamTalk estimate, 2026/27",https://www.teamtalk.com/arsenal/the-key-contract-details-of-every-arsenal-first-team-player-expiry-dates-weekly-wages-agents
@@ -21,13 +21,13 @@ AVL,Mings,70000,"Reported estimate (unconfirmed; Salarysport lists £105,000)",h
 AVL,Barkley,60000,"Reported estimate (unconfirmed; Aston Villa News lists £60,000)",https://www.astonvillanews.co.uk/2026/03/21/ross-barkleys-aston-villa-contract-situation-examined-amid-villa-park-myth
 CHE,James,200000,"Capology (via FBref) estimate, 2026/27",https://fbref.com/en/squads/cff3d9bb/2026-2027/wages/Chelsea-Wage-Details
 CHE,Caicedo,180000,"Capology estimate, 2026/27",https://www.capology.com/player/moises-caicedo-37197/
-CHE,Palmer,125000,Reported estimate (base; bonuses extra; Sky Sports and Capology),
+CHE,Palmer,130000,"Capology estimate, 2026/27",https://www.capology.com/player/cole-palmer-37382/
 CHE,Neto,160000,"Capology estimate, 2026/27",https://www.capology.com/player/pedro-neto-36594/
 CHE,João Pedro,80000,"Reported estimate; new contract signed August 2026, new wage not yet reported",https://chelseafc.com/en/news/article/joao-pedro-signs-new-chelsea-contract
 CHE,Fofana,200000,"Capology estimate, 2026/27",https://www.capology.com/player/wesley-fofana-36877/
 CHE,Lavia,45000,"The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/02/chelsea-player-salaries-202627-how-much-does-british-record-signing-morgan-rogers-earn/
-EVE,Grealish,270000,SalarySport 2026/27,
-EVE,Pickford,150000,SalaryLeaks 2026/27 (£7.8m/yr base),
+EVE,Grealish,270000,Reported estimate; on a second loan from Manchester City for 2026/27; Everton reportedly pay most of his wage,https://readeverton.com/2026/07/03/grealish-finch-farm-everton-pay-cut-permanent-deal/
+EVE,Pickford,150000,"Capology estimate, 2026/27",https://www.capology.com/player/jordan-pickford-34400/
 EVE,Tarkowski,120000,"Capology estimate, 2026/27",https://www.capology.com/player/james-tarkowski-33927/
 LIV,Virgil,350000,"The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/25/liverpool-salary-202627/
 LIV,Wirtz,200000,"The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/25/liverpool-salary-202627/
@@ -42,7 +42,7 @@ LIV,Frimpong,100000,"Capology estimate, 2026/27",https://www.capology.com/player
 LIV,Ekitiké,200000,"Capology estimate, 2026/27",https://www.capology.com/player/hugo-ekitike-37427/
 LIV,Gomez,85000,"The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/03/liverpool-salary-202627/
 LIV,Gravenberch,280000,"Sports Mole estimate, 2026/27",https://www.sportsmole.co.uk/football/liverpool/news/revealed-the-staggering-amount-gravenberch-will-earn-with-new-liverpool-deal_593400.html
-MCI,Haaland,525000,Capology estimate (contract to 2034),
+MCI,Haaland,525000,"Capology estimate, 2026/27",https://www.capology.com/player/erling-haaland-36728
 MCI,Foden,225000,"Reported estimate; new contract signed July 2026, terms undisclosed",https://www.thenationalnews.com/sport/football/2026/08/25/manchester-city-player-salaries-erling-haaland-leads-the-way-by-a-distance-in-202627/
 MCI,Donnarumma,250000,"FourFourTwo estimate, 2026/27",https://www.fourfourtwo.com/news/manchester-city-sign-gianluigi-donnarumma-from-psg-as-huge-salary-revealed-report
 MCI,Rúben,250000,"Capology / The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/25/manchester-city-player-salaries-erling-haaland-leads-the-way-by-a-distance-in-202627/
@@ -85,79 +85,79 @@ TOT,Mudryk,97000,Reported estimate; Chelsea wage; on loan at Spurs for 2026/27,h
 TOT,Richarlison,90000,"Capology estimate, 2026/27",https://www.capology.com/player/richarlison-35560/
 TOT,Pedro Porro,85000,"Capology estimate, 2026/27",https://www.capology.com/player/pedro-porro-36416/
 TOT,Bentancur,75000,"Capology estimate, 2026/27",https://www.capology.com/player/rodrigo-bentancur-35606/
-BOU,Evanilson,125000,Spotrac 2026-27,
-BOU,Kluivert,110000,Spotrac 2026-27,
-BOU,Tavernier,90000,Spotrac 2026-27,
-BOU,Christie,85000,Spotrac 2026-27,
-BOU,Adams,80000,Spotrac 2026-27,
-BOU,Petrović,70000,SillySeason 2026-27,
-BRE,Thiago,110000,FBref/Capology 2026-27 (unverified),
-BRE,Damsgaard,90000,FBref/Capology 2026-27 (unverified),
-BRE,Kelleher,80000,FBref/Capology 2026-27 (unverified),
-BRE,Janelt,50000,SalaryLeaks (2030 contract),
-BHA,Mitoma,100000,SillySeason (€117.9k converted),
-BHA,Groß,90000,Football Whispers/Capology 2026-27,
-BHA,F.Kadıoğlu,88000,SalaryLeaks 2026/27 (£4.6m/yr base),
-BHA,Gomez,25000,FBref/Capology (unverified),
-BHA,Ayari,20000,Spotrac 2026-27,
-COV,Awoniyi,50000,Spotrac 2026-27,
-COV,Rushworth,40000,Spotrac 2026-27,
-COV,Onyeka,40000,SalarySport 2026/27,
-COV,Grimes,35000,Spotrac 2026-27,
-COV,Simms,35000,FBref/Capology 2026-27 (unverified),
-COV,Thomas-Asante,25000,Spotrac 2026-27,
-COV,Wright,21000,SalarySport 2026/27,
-CRY,Strand Larsen,125000,Spotrac 2026-27,
-CRY,Kamada,105000,Spotrac 2026-27,
-CRY,Henderson,100000,Spotrac 2026-27,
-CRY,Nketiah,90000,Spotrac 2026-27,
-CRY,Sarr,75000,Spotrac 2026-27,
-CRY,Richards,50000,GiveMeSport ('north of £50k'),
-EVE,Branthwaite,120000,Football Fancast 2026/27,
-EVE,Dewsbury-Hall,100000,FBref/Capology 2026-27 (unverified),
-EVE,Garner,90000,FBref/Capology 2026-27 (unverified),
-EVE,Mykolenko,90000,FBref/Capology 2026-27 (unverified),
-EVE,Keane,80000,FBref/Capology 2026-27 (unverified),
-EVE,Barry,45000,GiveMeSport / Football Fancast 2026/27,
-EVE,George,25000,GiveMeSport 2026/27,
-FUL,Leno,130000,Spotrac 2026-27,
-FUL,Berge,120000,Spotrac 2026-27,
-FUL,Andersen,110000,Spotrac 2026-27,
-FUL,Iwobi,110000,Spotrac 2026-27,
-FUL,Smith Rowe,90000,Spotrac 2026-27,
-FUL,Robinson,85000,Spotrac 2026-27,
-FUL,Castagne,70000,Spotrac 2026-27,
-FUL,Bassey,60000,Spotrac 2026-27,
-HUL,Targett,75000,SalaryLeaks 2026/27 (£3.9m/yr base),
-HUL,Giles,35000,bet365 News July 2026,
-HUL,Ömür,35000,bet365 News July 2026,
-HUL,McBurnie,30000,Capology,
-HUL,Butland,30000,SalaryLeaks 2026/27,
-HUL,Slater,12500,SalaryLeaks 2025/26,
-IPS,Palacios,100000,FBref/Capology 2026-27 (unverified),
-IPS,Enciso,60000,FBref/Capology 2026-27 (unverified),
-IPS,Fatawu,40000,FBref/Capology 2026-27 (unverified),
-IPS,Walton,35000,FBref/Capology 2026-27 (unverified),
-IPS,Davis,35000,Football Whispers 2026-27,
-IPS,O'Shea,35000,Football Whispers 2026-27,
-IPS,Núñez,30000,FBref/Capology 2026-27 (unverified),
-LEE,Calvert-Lewin,120000,FBref/Capology 2026-27 (unverified),
-LEE,Trafford,100000,FBref/Capology 2026-27 (unverified),
-LEE,Okafor,80000,FBref/Capology 2026-27 (unverified),
-LEE,Ampadu,80000,FBref/Capology 2026-27 (unverified),
-LEE,Stach,50000,FBref/Capology 2026-27 (unverified),
-LEE,Gudmundsson,45000,Spotrac 2026-27,
-LEE,Justin,40000,Spotrac 2026-27,
-LEE,Tanaka,30000,Spotrac 2026-27,
-NFO,Milenković,105000,Football Fancast 2025/26,
-NFO,Ndoye,85000,Football Fancast 2025/26,
-NFO,Murillo,75000,Football Fancast 2025/26,
-NFO,N.Williams,65000,Football Fancast 2025/26,
-NFO,Kalimuendo,60000,Football Fancast 2025/26,
-SUN,Xhaka,110000,bet365 News July 2026 / SalaryLeaks,
-SUN,Mukiele,100000,bet365 News July 2026 / FBref,
-SUN,Brobbey,100000,FBref/Capology 2026-27 (unverified),
-SUN,E.Le Fée,75000,bet365 News July 2026,
-SUN,Diarra,50000,FBref/Capology 2026-27 (unverified),
-SUN,Sadiki,40000,FBref/Capology 2026-27 (unverified),
-SUN,Roefs,35000,Spotrac 2026-27,
+BOU,Evanilson,85000,"Capology estimate, 2026/27",https://www.capology.com/player/evanilson-36439/
+BOU,Kluivert,80000,"Capology estimate, 2026/27",https://www.capology.com/player/justin-kluivert-36285/
+BOU,Tavernier,65000,"Capology estimate, 2026/27",https://www.capology.com/player/marcus-tavernier-36241/
+BOU,Christie,75000,"Capology estimate, 2026/27",https://capology.com/player/ryan-christie-34752/
+BOU,Adams,60000,"Capology estimate, 2026/27",https://www.capology.com/player/tyler-adams-36205/
+BOU,Petrović,70000,SalarySport estimate (low confidence),https://salarysport.com/football/player/%C4%91or%C4%91e-petrovic/
+BRE,Thiago,110000,"Reported estimate; new contract to 2031 signed February 2026, terms undisclosed",https://iconpolls.com/blogs/igor-thiago-in-2026-net-worth-and-salary-transfer-nationality-parents-religion-wife-and-faqs
+BRE,Damsgaard,75000,"Capology estimate, 2026/27",https://www.capology.com/player/mikkel-damsgaard-36710/
+BRE,Kelleher,55000,"Capology estimate, 2026/27",https://www.capology.com/player/caoimhin-kelleher-36122/
+BRE,Janelt,50000,"Capology estimate, 2026/27",https://www.capology.com/player/vitaly-janelt-35925/
+BHA,Mitoma,80000,"Capology estimate, 2026/27",https://www.capology.com/player/kaoru-mitoma-35570/
+BHA,Groß,90000,"bet365 News estimate, 2026/27",https://news.bet365.com/en-gb/article/brighton-salaries-and-player-wages-premier-league/2026072015185995537
+BHA,F.Kadıoğlu,87500,"Capology estimate, 2026/27",https://www.capology.com/player/ferdi-kadioglu-36440/
+BHA,Gomez,25000,Capology estimate (low confidence),https://www.capology.com/player/diego-gomez-37707/
+BHA,Ayari,20000,"Reported estimate (unconfirmed; SalarySport lists £8,300)",https://salarysport.com/football/player/yasin-ayari/
+COV,Awoniyi,50000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+COV,Rushworth,40000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+COV,Onyeka,35000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+COV,Grimes,35000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+COV,Simms,35000,Spotrac estimate (low confidence),https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+COV,Thomas-Asante,25000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+COV,Wright,21000,"Reported estimate (unconfirmed; Spotrac lists £35,000)",https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026
+CRY,Strand Larsen,125000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/crystal-palace/payroll
+CRY,Kamada,105000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/crystal-palace/payroll
+CRY,Henderson,100000,"Reported estimate; new contract to 2030 signed September 2026, reportedly making him Palace's top earner; new wage not yet reported",https://www.sportsmole.co.uk/football/crystal-palace/transfer-talk/news/double-palace-boost-as-henderson-contract-details-injury-return-date-revealed_605245.html
+CRY,Nketiah,90000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/crystal-palace/payroll
+CRY,Sarr,75000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/crystal-palace/payroll
+CRY,Richards,50000,"Reported estimate (unconfirmed; Spotrac lists £60,000)",https://www.spotrac.com/epl/crystal-palace/payroll
+EVE,Branthwaite,130000,"Capology estimate, 2026/27",https://www.capology.com/player/jarrad-branthwaite-37434/
+EVE,Dewsbury-Hall,100000,"Capology estimate, 2026/27",https://www.capology.com/club/everton/salaries/
+EVE,Garner,90000,"Capology estimate, 2026/27",https://www.capology.com/club/everton/salaries/
+EVE,Mykolenko,90000,"Capology estimate, 2026/27",https://www.capology.com/club/everton/salaries/
+EVE,Keane,80000,"Capology estimate, 2026/27",https://www.capology.com/club/everton/salaries/
+EVE,Barry,55000,"Capology estimate, 2026/27",https://www.capology.com/player/thierno-barry-37550/
+EVE,George,60000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/everton-fc/payroll/_/year/2026
+FUL,Leno,130000,"Capology estimate, 2026/27",https://www.capology.com/player/bernd-leno-33667/
+FUL,Berge,55000,"Capology estimate, 2026/27",https://www.capology.com/player/sander-berge-35840/
+FUL,Andersen,90000,"Capology estimate, 2026/27",https://www.capology.com/player/joachim-andersen-35216/
+FUL,Iwobi,80000,"Capology estimate, 2026/27",https://www.afrik-foot.com/en-ng/super-eagle-iwobi-bassey-rank-fulhm-salary
+FUL,Smith Rowe,70000,"Capology estimate, 2026/27",https://www.capology.com/player/emile-smith-rowe-36735/
+FUL,Robinson,60000,"Capology estimate, 2026/27",https://www.capology.com/player/antonee-robinson-35650/
+FUL,Castagne,65000,"Capology estimate, 2026/27",https://www.capology.com/player/timothy-castagne-35038/
+FUL,Bassey,45000,"Capology estimate, 2026/27",https://www.capology.com/player/calvin-bassey-36525/
+HUL,Targett,75000,"Reported estimate (unconfirmed; SalarySport lists £79,000)",https://salarysport.com/football/premier-league/hull-city/
+HUL,Giles,35000,"Capology estimate, 2026/27",https://www.capology.com/player/ryan-giles-36551/
+HUL,Ömür,35000,bet365 News July estimate (low confidence),https://news.bet365.com/en-gb/article/hull-city-salaries-and-player-wages-premier-league/2026072311471311988
+HUL,McBurnie,30000,"Reported estimate; new contract signed September 2026, new wage not yet reported",https://www.capology.com/player/oliver-mcburnie-35220/
+HUL,Butland,30000,"Reported estimate (unconfirmed; SalarySport lists £25,000)",https://salarysport.com/football/premier-league/hull-city/
+HUL,Slater,12500,"Reported estimate; new contract signed September 2026, new wage not yet reported",https://www.capology.com/player/regan-slater-36414/
+IPS,Palacios,100000,"Reported estimate (unconfirmed; SalarySport lists £124,000)",https://salarysport.com/football/compare/chuba-akpom-vs-exequiel-palacios/
+IPS,Enciso,60000,"Reported estimate; signed permanently August 2026, wage not yet reported",https://www.capology.com/player/julio-enciso-38009/
+IPS,Fatawu,40000,"Reported estimate (unconfirmed; SalarySport lists £43,000)",https://salarysport.com/football/player/abdul-fatawu/
+IPS,Walton,27500,"Capology estimate, 2026/27",https://www.capology.com/player/christian-walton-35012/
+IPS,Davis,35000,"bet365 News July estimate, 2026/27",https://news.bet365.com/en-gb/article/ipswich-town-salaries-and-player-wages-premier-league/2026072311024223856
+IPS,O'Shea,35000,"Capology estimate, 2026/27",https://www.capology.com/player/dara-oshea-36223/
+IPS,Núñez,30000,"Reported estimate (unconfirmed; SalarySport lists £27,000)",https://salarysport.com/football/player/marcelino-nunez/
+LEE,Calvert-Lewin,100000,"Capology estimate, 2026/27",https://www.capology.com/player/dominic-calvert-lewin-35505/
+LEE,Trafford,100000,"Spotrac estimate, 2026/27 (other reports range up to £170k)",https://www.spotrac.com/epl/leeds-united-fc/payroll/_/year/2026
+LEE,Okafor,80000,"bet365 News estimate, 2026/27",https://news.bet365.com/en-gb/article/leeds-united-salaries-and-player-wages-premier-league/2026072310114762496
+LEE,Ampadu,80000,"bet365 News estimate, 2026/27",https://news.bet365.com/en-gb/article/leeds-united-salaries-and-player-wages-premier-league/2026072310114762496
+LEE,Stach,50000,"bet365 News estimate, 2026/27",https://news.bet365.com/en-gb/article/leeds-united-salaries-and-player-wages-premier-league/2026072310114762496
+LEE,Gudmundsson,45000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/leeds-united-fc/payroll/_/year/2026
+LEE,Justin,40000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/leeds-united-fc/payroll/_/year/2026
+LEE,Tanaka,30000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/leeds-united-fc/payroll/_/year/2026
+NFO,Milenković,105000,"Spotrac estimate, 2026/27",https://www.spotrac.com/epl/nottingham-forest-fc/payroll
+NFO,Ndoye,85000,"Spotrac estimate, 2026/27",https://www.capology.com/player/dan-ndoye-36824/
+NFO,Murillo,90000,"Capology estimate, 2026/27",https://www.capology.com/player/murillo-37441/
+NFO,N.Williams,65000,"Spotrac estimate, 2026/27",https://www.capology.com/player/neco-williams-36994/
+NFO,Kalimuendo,60000,Spotrac Forest estimate (low confidence),https://www.spotrac.com/epl/nottingham-forest-fc
+SUN,Xhaka,110000,"Capology estimate, 2026/27",https://www.capology.com/player/granit-xhaka-33874/
+SUN,Mukiele,100000,"Capology estimate, 2026/27",https://www.spotrac.com/epl/sunderland-afc/payroll/_/year/2026
+SUN,Brobbey,60000,"Capology estimate, 2026/27",https://www.capology.com/player/brian-brobbey-37288/
+SUN,E.Le Fée,75000,"Reported estimate; new contract signed September 2026, new wage not yet reported",https://news.bet365.com/en-gb/article/sunderland-salaries-and-player-wages-premier-league/2026072214475361623
+SUN,Diarra,50000,"Capology estimate, 2026/27",https://www.capology.com/player/habib-diarra-37989/
+SUN,Sadiki,40000,"Capology estimate, 2026/27",https://www.capology.com/player/noah-sadiki-38338/
+SUN,Roefs,35000,"Reported estimate; new contract to 2031 signed in 2026, new wage not yet reported",https://www.spotrac.com/epl/sunderland-afc/payroll/_/year/2026
