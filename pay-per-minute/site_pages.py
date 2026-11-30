@@ -195,7 +195,7 @@ NAV = [("/", "house", "Home"), ("/#players", "list", "Players"), ("/#value", "sc
        ("/north-south-divide/", "compass", "North v South"),
        ("/team-of-the-week/", "trophy", "Team of the week"),
        ("/#team", "users", "Team breakdown"),
-       ("/#bench", "bench", "Paid to watch"), ("/game/", "shuffle", "Higher or lower"), ("/what-costs-more/", "house", "What costs more?"), ("/daily/", "calendar", "Daily challenge"), ("/guess-the-wage/", "note", "Guess the wage"), ("/draft/", "trophy", "Wage-cap draft"), ("/#you", "user", "You vs them")]
+       ("/#bench", "bench", "Paid to watch"), ("/game/", "shuffle", "Higher or lower"), ("/what-costs-more/", "house", "What costs more?"), ("/daily/", "calendar", "Daily challenge"), ("/guess-the-wage/", "note", "Guess the wage"), ("/draft/", "trophy", "Wage-cap draft"), ("/imposter/", "users", "Who's the imposter?"), ("/#you", "user", "You vs them")]
 
 
 def ic(name, cls=""):
@@ -785,6 +785,8 @@ def render(data=None):
     shutil.copyfile(HERE / "data.json", OUT / "data.json.tmp"); (OUT / "data.json.tmp").replace(OUT / "data.json")
     if (HERE / "game.html").exists():
         write(OUT / "game" / "index.html", (HERE / "game.html").read_text(encoding="utf-8"))
+    if (HERE / "imposter.html").exists():
+        write(OUT / "imposter" / "index.html", (HERE / "imposter.html").read_text(encoding="utf-8"))
     if (HERE / "draft.html").exists():
         write(OUT / "draft" / "index.html", (HERE / "draft.html").read_text(encoding="utf-8"))
     if (HERE / "guess.html").exists():
@@ -817,6 +819,8 @@ def render(data=None):
         urls.append("/guess-the-wage/")
     if (OUT / "draft" / "index.html").exists():
         urls.append("/draft/")
+    if (OUT / "imposter" / "index.html").exists():
+        urls.append("/imposter/")
     if data.get("managers"):
         write(OUT / "premier-league-manager-salaries" / "index.html", render_managers(assets, data))
         urls.append("/premier-league-manager-salaries/")
