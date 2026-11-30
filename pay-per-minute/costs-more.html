@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What costs more? · Pay Per Minute</title>
+<title>What costs more? · Price of Sport</title>
 <meta name="description" content="A Haaland goal or a house in Chelsea? Guess which costs more: Premier League goals, saves and minutes against things you could actually buy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Same tokens and type as the main Pay Per Minute page. */
+/* Same tokens and type as the main Price of Sport pages. */
 :root {
   --paper: #F4F6F9;
   --sheet: #FFFFFF;
@@ -211,7 +211,7 @@ footer a { color: inherit; }
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
     <a class="brand" href="/">Pay per <span>minute</span></a>
-    <a class="navback" href="/game/">Higher or lower →</a>
+    <a class="navback" href="/premier-league/higher-or-lower/">Higher or lower →</a>
   </div>
 </nav>
 
@@ -255,7 +255,7 @@ footer a { color: inherit; }
 
   <footer>
     <p><strong>How it works.</strong> Football costs use reported wages: pay so far this season divided by league goals, assists, saves, clean sheets, minutes or points. Real-world prices are rounded 2026 UK estimates for fun, not quotes.</p>
-    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/game/">Play Higher or lower</a>.</p>
+    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/premier-league/higher-or-lower/">Play Higher or lower</a>.</p>
   </footer>
 </main>
 
@@ -408,7 +408,7 @@ $("pickB").addEventListener("click", () => choose("B"));
 $("next").addEventListener("click", show);
 $("again").addEventListener("click", () => { start(); window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }); });
 $("copy").addEventListener("click", () => {
-  const text = `I got ${score} right on Pay Per Minute's What costs more? ${location.origin}/what-costs-more/`;
+  const text = `I got ${score} right on Price of Sport's What costs more? ${location.origin}/premier-league/what-costs-more/`;
   const fallback = () => { const box = $("copybox"); box.value = text; box.hidden = false; box.focus(); box.select(); $("copy-status").textContent = "Copy the selected text with Ctrl+C, Cmd+C or a long press."; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { $("copy-status").textContent = "Copied. Paste it anywhere."; }, fallback);
   else fallback();
@@ -421,7 +421,7 @@ document.addEventListener("keydown", e => {
 });
 $("best").textContent = +store.get(BEST) || 0;
 
-fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   costs = buildCosts(data);
   if (data.season) $("season-label").textContent = `Premier League ${data.season} · mini game`;
   $("loading").hidden = true;

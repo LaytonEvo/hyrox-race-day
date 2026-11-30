@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Higher or Lower · Pay Per Minute</title>
+<title>Higher or Lower · Price of Sport</title>
 <meta name="description" content="Is this Premier League footballer paid more or less per minute played than the last one? Keep guessing until you get one wrong.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Same tokens and type as the main Pay Per Minute page. */
+/* Same tokens and type as the main Price of Sport pages. */
 :root {
   --paper: #F4F6F9;
   --sheet: #FFFFFF;
@@ -222,7 +222,7 @@ footer a { color: inherit; }
 
   <footer>
     <p><strong>Wages are reported estimates.</strong> Clubs don't publish salaries; figures are gross basic weekly wages as publicly reported, rounded, excluding bonuses and image rights.</p>
-    <p>Pay so far = weekly wage ÷ 7 × days since the season started. £ per minute = pay so far ÷ league minutes played. Only players with 270+ league minutes appear. <a href="/">See every player</a> · <a href="/what-costs-more/">Play What costs more?</a></p>
+    <p>Pay so far = weekly wage ÷ 7 × days since the season started. £ per minute = pay so far ÷ league minutes played. Only players with 270+ league minutes appear. <a href="/">See every player</a> · <a href="/premier-league/what-costs-more/">Play What costs more?</a></p>
   </footer>
 </main>
 
@@ -368,9 +368,9 @@ function advance() {
 }
 
 function resultText() {
-  const url = location.origin + "/game/";
+  const url = location.origin + "/premier-league/higher-or-lower/";
   const extra = mode === "weekly" ? " (weekly wage mode)" : "";
-  return `I scored ${score} on Pay Per Minute Higher or Lower${extra} 🔥 ${url}`;
+  return `I scored ${score} on Price of Sport Higher or Lower${extra} 🔥 ${url}`;
 }
 
 function endRun(clean) {
@@ -447,7 +447,7 @@ if (saved && MODES[saved] && saved !== mode) {
 }
 $("best").textContent = getBest();
 
-fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   prepare(data);
   if (pool.length < 2) throw new Error("not enough players");
   $("loading").hidden = true;

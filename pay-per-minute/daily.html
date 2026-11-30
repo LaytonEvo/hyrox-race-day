@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daily challenge · Pay Per Minute</title>
+<title>Daily challenge · Price of Sport</title>
 <meta name="description" content="One football money puzzle a day. Five rounds: who costs more per minute, who earns more, and is a Haaland goal dearer than a house? Share your score.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Same tokens and type as the main Pay Per Minute page. */
+/* Same tokens and type as the main Price of Sport pages. */
 :root {
   --paper: #F4F6F9;
   --sheet: #FFFFFF;
@@ -227,7 +227,7 @@ footer a { color: inherit; }
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
     <a class="brand" href="/">Pay per <span>minute</span></a>
-    <a class="navback" href="/what-costs-more/">More games →</a>
+    <a class="navback" href="/premier-league/what-costs-more/">More games →</a>
   </div>
 </nav>
 
@@ -260,7 +260,7 @@ footer a { color: inherit; }
     <div class="stats" id="stats"></div>
     <div class="actions">
       <button class="btn" type="button" id="share"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg>Copy result</button>
-      <a class="btn ghost" href="/what-costs-more/" style="text-decoration:none"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Play What costs more?</a>
+      <a class="btn ghost" href="/premier-league/what-costs-more/" style="text-decoration:none"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>Play What costs more?</a>
     </div>
     <textarea class="copybox" id="copybox" rows="3" readonly aria-label="Your result, ready to copy" hidden></textarea>
     <p class="status" id="copy-status" role="status"></p>
@@ -270,7 +270,7 @@ footer a { color: inherit; }
 
   <footer>
     <p><strong>How it works.</strong> Everyone gets the same five rounds each day. Football figures use reported wages and league stats; real-world prices are rough 2026 UK figures for fun.</p>
-    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/game/">Higher or lower</a> · <a href="/what-costs-more/">What costs more?</a></p>
+    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/premier-league/higher-or-lower/">Higher or lower</a> · <a href="/premier-league/what-costs-more/">What costs more?</a></p>
   </footer>
 </main>
 
@@ -447,7 +447,7 @@ function recordStats(score) {
 }
 
 function shareText(score) {
-  return `Pay Per Minute Daily #${puzzleNo} ${score}/${puzzle.length}\n${answers.map(a => a ? "🟩" : "🟥").join("")}\n${location.origin}/daily/`;
+  return `Price of Sport Daily #${puzzleNo} ${score}/${puzzle.length}\n${answers.map(a => a ? "🟩" : "🟥").join("")}\n${location.origin}/premier-league/daily/`;
 }
 
 function finish() {
@@ -489,7 +489,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" || e.key === "2") { e.preventDefault(); choose(1); }
 });
 
-fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   puzzle = makePuzzle(buildPools(data));
   if (puzzle.length < ROUNDS) throw new Error("not enough data for a puzzle");
   $("puzzle-label").textContent = `Daily challenge #${puzzleNo} · ${new Date(today + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}`;

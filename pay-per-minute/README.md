@@ -1,4 +1,6 @@
-# Pay Per Minute
+# Price of Sport (priceofsport.com)
+
+Formerly Pay Per Minute. Football (Premier League) first; golf planned next.
 
 How much every Premier League footballer is paid per minute they actually play.
 
@@ -29,3 +31,13 @@ How much every Premier League footballer is paid per minute they actually play.
 ## Ideas for next
 
 Full squads for all 20 clubs; cup and European minutes; £ per goal leaderboard; season-by-season history; other leagues.
+
+## Site structure (rendered into site/ by site_pages.py)
+
+- `/` brand home, `/about/` methodology, `/favicon.svg`, `/og/...png` share cards (og.py, Pillow + fonts/ under the SIL OFL)
+- `/premier-league/` the app (index.html) with hash views; `/premier-league/data.json`
+- `/premier-league/players/<slug>/`, `/clubs/<slug>/`, `/wages/`, `/manager-salaries/`, `/team-of-the-week/` (+ `/gameweek-N/`), `/north-south-divide/`
+- Games: `/premier-league/daily/`, `/draft/`, `/guess-the-wage/`, `/imposter/`, `/higher-or-lower/`, `/what-costs-more/`
+- Old flat URLs (/players/..., /game/, /premier-league-wages/ ...) 301 to the new ones (server.py). The non-canonical host form redirects to CANONICAL_HOST.
+- Railway variables: SITE_URL=https://www.priceofsport.com, CANONICAL_HOST=www.priceofsport.com
+- docs/seo-plan.md and docs/ai-search-plan.md hold the SEO and AI-search plans; docs/llms.txt.draft is a draft llms.txt.

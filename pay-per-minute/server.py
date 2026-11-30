@@ -33,6 +33,33 @@ def refresh_forever():
 
 CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "").strip().lower()
 
+# Old flat URLs (before the move under /premier-league/) -> new homes, kept so shared links and bookmarks still work.
+OLD_PREFIXES = [
+    ("/premier-league-wages/", "/premier-league/wages/"),
+    ("/premier-league-manager-salaries/", "/premier-league/manager-salaries/"),
+    ("/team-of-the-week/", "/premier-league/team-of-the-week/"),
+    ("/north-south-divide/", "/premier-league/north-south-divide/"),
+    ("/players/", "/premier-league/players/"),
+    ("/clubs/", "/premier-league/clubs/"),
+    ("/game/", "/premier-league/higher-or-lower/"),
+    ("/what-costs-more/", "/premier-league/what-costs-more/"),
+    ("/daily/", "/premier-league/daily/"),
+    ("/guess-the-wage/", "/premier-league/guess-the-wage/"),
+    ("/draft/", "/premier-league/draft/"),
+    ("/imposter/", "/premier-league/imposter/"),
+    ("/data.json", "/premier-league/data.json"),
+]
+
+
+def moved(path):
+    """New location for an old URL, keeping the rest of the path and any query string, or None."""
+    bare, q = (path.split("?", 1) + [""])[:2]
+    for old, new in OLD_PREFIXES:
+        if bare == old.rstrip("/") or bare.startswith(old):
+            target = new + bare[len(old):] if bare.startswith(old) else new
+            return target + ("?" + q if q else "")
+    return None
+
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def redirect_host(self):
@@ -49,6 +76,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.redirect_host():
             return
+        target = moved(self.path)
+        if target:
+            self.send_response(301); self.send_header("Location", target); self.end_headers(); return
         if self.path.split("?", 1)[0] == "/health":
             self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers()
             self.wfile.write(b"ok"); return

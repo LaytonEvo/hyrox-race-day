@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Who's the imposter? · Pay Per Minute</title>
+<title>Who's the imposter? · Price of Sport</title>
 <meta name="description" content="Three of these Premier League players earn about the same. One is miles off. Spot the imposter and keep your streak going.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Same tokens and type as the main Pay Per Minute page. */
+/* Same tokens and type as the main Price of Sport pages. */
 :root {
   --paper: #F4F6F9;
   --sheet: #FFFFFF;
@@ -238,7 +238,7 @@ footer a { color: inherit; }
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
     <a class="brand" href="/">Pay per <span>minute</span></a>
-    <a class="navback" href="/draft/">More games →</a>
+    <a class="navback" href="/premier-league/draft/">More games →</a>
   </div>
 </nav>
 
@@ -282,7 +282,7 @@ footer a { color: inherit; }
 
   <footer>
     <p><strong>The rules.</strong> The three regulars are all within about 25% of each other. The imposter is at least 2.2 times higher or lower than the middle of the group. In £-per-minute mode only players with 270+ league minutes appear.</p>
-    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/draft/">Wage-cap draft</a> · <a href="/guess-the-wage/">Guess the wage</a> · <a href="/daily/">Daily challenge</a></p>
+    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/premier-league/draft/">Wage-cap draft</a> · <a href="/premier-league/guess-the-wage/">Guess the wage</a> · <a href="/premier-league/daily/">Daily challenge</a></p>
   </footer>
 </main>
 
@@ -388,7 +388,7 @@ document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click"
   mode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); recent = []; if (ALL.length) start();
 }));
 $("copy").addEventListener("click", () => {
-  const text = `I spotted ${streak} imposter${streak === 1 ? "" : "s"} in a row on Pay Per Minute${mode === "ppm" ? " (£ per minute mode)" : ""} 🕵️ ${location.origin}/imposter/`;
+  const text = `I spotted ${streak} imposter${streak === 1 ? "" : "s"} in a row on Price of Sport${mode === "ppm" ? " (£ per minute mode)" : ""} 🕵️ ${location.origin}/premier-league/imposter/`;
   const fallback = () => { const box = $("copybox"); box.value = text; box.hidden = false; box.focus(); box.select(); $("copy-status").textContent = "Copy the selected text with Ctrl+C, Cmd+C or a long press."; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { $("copy-status").textContent = "Copied. Paste it anywhere."; }, fallback); else fallback();
 });
@@ -397,7 +397,7 @@ document.addEventListener("keydown", e => {
   if (["1", "2", "3", "4"].includes(e.key)) { e.preventDefault(); choose(+e.key - 1); }
 });
 
-fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   const names = Object.fromEntries((data.clubs || []).map(c => [c.short, c.name]));
   const days = Math.max(0, (new Date(data.built_at) - new Date(data.season_start)) / 864e5);
   ALL = data.players.map(p => ({ ...p, nm: p.display || p.name, club: names[p.team] || p.team, ppm: p.minutes ? p.weekly / 7 * days / p.minutes : null }));

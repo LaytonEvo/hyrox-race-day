@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wage-cap draft · Pay Per Minute</title>
+<title>Wage-cap draft · Price of Sport</title>
 <meta name="description" content="Build a Premier League XI under a weekly wage cap. Pick real players at their reported wages, then see how close you get to the best possible team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Same tokens and type as the main Pay Per Minute page. */
+/* Same tokens and type as the main Price of Sport pages. */
 :root {
   --paper: #F4F6F9;
   --sheet: #FFFFFF;
@@ -279,7 +279,7 @@ footer a { color: inherit; }
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
     <a class="brand" href="/">Pay per <span>minute</span></a>
-    <a class="navback" href="/guess-the-wage/">More games →</a>
+    <a class="navback" href="/premier-league/guess-the-wage/">More games →</a>
   </div>
 </nav>
 
@@ -340,7 +340,7 @@ footer a { color: inherit; }
 
   <footer>
     <p><strong>How it's scored.</strong> Each player's rating is their season match rating (FPL bonus points per 90 minutes, compared with others in the same position, on a 4–10 scale). Only players with 270+ league minutes can be picked. Team rating is the average of your eleven. The best XI is worked out exactly for your cap and formation.</p>
-    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/guess-the-wage/">Guess the wage</a> · <a href="/daily/">Daily challenge</a></p>
+    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/premier-league/guess-the-wage/">Guess the wage</a> · <a href="/premier-league/daily/">Daily challenge</a></p>
   </footer>
 </main>
 
@@ -523,7 +523,7 @@ function renderScore() {
 
 function link() {
   const order = slots().map((_, i) => team[i]);
-  return `${location.origin}/draft/?xi=${cap / 1000}.${form.replace(/-/g, "")}.${order.join("-")}`;
+  return `${location.origin}/premier-league/draft/?xi=${cap / 1000}.${form.replace(/-/g, "")}.${order.join("-")}`;
 }
 
 function idlePicker() {
@@ -558,7 +558,7 @@ function bind() {
   });
 }
 
-fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   const names = Object.fromEntries((data.clubs || []).map(c => [c.short, c.name]));
   const days = Math.max(0, (new Date(data.built_at) - new Date(data.season_start)) / 864e5);
   ALL = data.players.filter(p => p.rating != null && p.minutes >= (data.rating_min_minutes || 270)).map(p => ({ ...p, nm: p.display || p.name, club: names[p.team] || p.team, ppm: p.weekly / 7 * days / p.minutes }));

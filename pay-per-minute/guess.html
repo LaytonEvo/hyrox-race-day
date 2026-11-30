@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guess the wage · Pay Per Minute</title>
+<title>Guess the wage · Price of Sport</title>
 <meta name="description" content="How much does he earn a week? Guess five Premier League players' wages from their stats and see how close you get.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Same tokens and type as the main Pay Per Minute page. */
+/* Same tokens and type as the main Price of Sport pages. */
 :root {
   --paper: #F4F6F9;
   --sheet: #FFFFFF;
@@ -250,7 +250,7 @@ footer a { color: inherit; }
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
     <a class="brand" href="/">Pay per <span>minute</span></a>
-    <a class="navback" href="/daily/">Daily challenge →</a>
+    <a class="navback" href="/premier-league/daily/">Daily challenge →</a>
   </div>
 </nav>
 
@@ -301,7 +301,7 @@ footer a { color: inherit; }
 
   <footer>
     <p><strong>Scoring.</strong> 100 points for an exact guess, about 90 if you're within 10%, and nothing once you're three times out either way.</p>
-    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/daily/">Daily challenge</a> · <a href="/game/">Higher or lower</a> · <a href="/what-costs-more/">What costs more?</a></p>
+    <p>Wages are reported estimates; clubs don't publish salaries. <a href="/">See every player</a> · <a href="/premier-league/daily/">Daily challenge</a> · <a href="/premier-league/higher-or-lower/">Higher or lower</a> · <a href="/premier-league/what-costs-more/">What costs more?</a></p>
   </footer>
 </main>
 
@@ -394,13 +394,13 @@ $("next").addEventListener("click", () => { idx++; if (idx >= ROUNDS) finish(); 
 $("again").addEventListener("click", () => { start(); window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }); });
 $("copy").addEventListener("click", () => {
   const total = results.reduce((t, r) => t + r.pts, 0);
-  const text = `Guess the wage: ${total}/${ROUNDS * 100}\n${results.map(r => square(r.pts)).join("")}\n${location.origin}/guess-the-wage/`;
+  const text = `Guess the wage: ${total}/${ROUNDS * 100}\n${results.map(r => square(r.pts)).join("")}\n${location.origin}/premier-league/guess-the-wage/`;
   const fallback = () => { const box = $("copybox"); box.value = text; box.hidden = false; box.focus(); box.select(); $("copy-status").textContent = "Copy the selected text with Ctrl+C, Cmd+C or a long press."; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { $("copy-status").textContent = "Copied. Paste it anywhere."; }, fallback);
   else fallback();
 });
 
-fetch("/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   const names = Object.fromEntries((data.clubs || []).map(c => [c.short, c.name]));
   pool = data.players.filter(p => p.minutes >= 90 && p.weekly >= LO && p.weekly <= HI).map(p => ({ ...p, club: names[p.team] || p.team }));
   if (data.season) $("season-label").textContent = `Premier League ${data.season} · mini game`;

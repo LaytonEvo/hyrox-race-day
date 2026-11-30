@@ -1,1 +1,1 @@
-# No third-party dependencies; standard library only.
+Pillow>=10.4

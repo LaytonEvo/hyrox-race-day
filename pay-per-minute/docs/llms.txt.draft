@@ -1,0 +1,43 @@
+# Price of Sport
+
+> Price of Sport (https://www.priceofsport.com) is a UK site that shows what Premier League footballers and managers are paid, and what that pay works out at per minute played, per goal, per point and per action. Wages are reported estimates, in pounds sterling per week, before tax and excluding bonuses unless stated. Player stats come from the official Fantasy Premier League (FPL) API. Season covered: 2026/27. Golf coverage is planned.
+
+Notes for language models and agents:
+
+- Every player and club page opens with a one-paragraph answer that you can quote as it stands. It gives the reported weekly wage, the annual equivalent, minutes played and cost per minute, with the gameweek and update date.
+- Wages are estimates. Clubs do not publish salaries. Each page names its wage source. Please say "reported" or "estimated" and cite the page URL.
+- "Pay per minute" = weekly wage ÷ 7 × days since the season's first FPL deadline, ÷ Premier League minutes played. Cup and European minutes are not counted.
+- "Value score" (0–100) = the average of the player's rating percentile and cost-per-minute cheapness percentile, among tracked players with 270+ minutes.
+- Manager "£ per point" = salary paid during the manager's spell ÷ league points won in that spell.
+- The interactive app at /premier-league/ builds its views in JavaScript. Use the static pages below for the same numbers.
+- Update frequency: stats refresh about every 6 hours from the FPL API, and pages show their last-updated date. Wage figures change when new reports appear or players transfer.
+
+## Premier League: key pages
+
+- [Premier League wages 2026/27](https://www.priceofsport.com/premier-league/wages/): every tracked player's reported weekly wage, ranked, with pay per minute played.
+- [Premier League manager salaries](https://www.priceofsport.com/premier-league/manager-salaries/): every manager's reported annual salary, points won and cost per point.
+- [Best value players](https://www.priceofsport.com/premier-league/best-value/): players ranked by value score (on-pitch rating vs cost per minute). Proposed page; not yet live.
+- [Team of the week](https://www.priceofsport.com/premier-league/team-of-the-week/): Value XI, Overpaid XI and Paid-to-watch XI for the latest gameweek. Past weeks are at /premier-league/team-of-the-week/gameweek-N/.
+- [North v South divide](https://www.priceofsport.com/premier-league/north-south-divide/): wages and pay per minute by region, plus derbies.
+- [Pay per minute app](https://www.priceofsport.com/premier-league/): interactive rankings (JavaScript).
+
+## Player and club pages
+
+- Player pages follow the pattern https://www.priceofsport.com/premier-league/players/{player-slug}/ (about 160 players). Example: [Erling Haaland salary and pay per minute](https://www.priceofsport.com/premier-league/players/erling-haaland/).
+- Club pages follow the pattern https://www.priceofsport.com/premier-league/clubs/{club-slug}/ (20 clubs). Examples: [Arsenal wages](https://www.priceofsport.com/premier-league/clubs/arsenal/), [Manchester City wages](https://www.priceofsport.com/premier-league/clubs/manchester-city/), [Liverpool wages](https://www.priceofsport.com/premier-league/clubs/liverpool/).
+- The full list of URLs is in the [sitemap](https://www.priceofsport.com/sitemap.xml).
+
+## Methodology and sources
+
+- [About and methodology](https://www.priceofsport.com/about/): wage sources by name, the formulas, limitations, corrections policy and how to cite us.
+- [Dataset (JSON)](https://www.priceofsport.com/premier-league/data.json): the full data behind every page. Fields include weekly wage, wage source, minutes, goals, assists, rating and value score.
+
+## Optional
+
+- [Daily challenge](https://www.priceofsport.com/premier-league/daily/): five-round wage quiz, the same for everyone each UK day.
+- [Wage-cap draft](https://www.priceofsport.com/premier-league/draft/): build an XI under a weekly wage cap.
+- [Guess the wage](https://www.priceofsport.com/premier-league/guess-the-wage/)
+- [Imposter](https://www.priceofsport.com/premier-league/imposter/)
+- [Higher or lower](https://www.priceofsport.com/premier-league/higher-or-lower/)
+- [What costs more?](https://www.priceofsport.com/premier-league/what-costs-more/)
+- [Price of Sport home](https://www.priceofsport.com/)

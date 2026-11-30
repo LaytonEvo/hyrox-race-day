@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
-<title>Pay Per Minute</title>
+<title>Premier League pay per minute · Price of Sport</title>
+<meta name="description" content="What every Premier League player is paid per minute played in 2026/27: wages divided by league minutes, plus best value, price per goal, clubs, managers and team of the week.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta charset="utf-8">
@@ -279,13 +280,13 @@ footer code { font-family: var(--mono); font-size: 12px; }
       <a href="#xi"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>Team of the week</a>
       <a href="#team"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Team breakdown</a>
       <a href="#bench"><svg class="ic" aria-hidden="true"><use href="#i-bench"/></svg>Paid to watch</a>
-      <a href="/premier-league-wages/"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Wages table</a>
-      <a href="/game/"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg>Higher or lower</a>
-      <a href="/daily/"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Daily challenge</a>
-      <a href="/guess-the-wage/"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Guess the wage</a>
-      <a href="/draft/"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>Wage-cap draft</a>
-      <a href="/imposter/"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Who's the imposter?</a>
-      <a href="/what-costs-more/"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>What costs more?</a>
+      <a href="/premier-league/wages/"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Wages table</a>
+      <a href="/premier-league/higher-or-lower/"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg>Higher or lower</a>
+      <a href="/premier-league/daily/"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Daily challenge</a>
+      <a href="/premier-league/guess-the-wage/"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Guess the wage</a>
+      <a href="/premier-league/draft/"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>Wage-cap draft</a>
+      <a href="/premier-league/imposter/"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Who's the imposter?</a>
+      <a href="/premier-league/what-costs-more/"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>What costs more?</a>
       <a href="#you"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>You vs them</a>
     </div>
   </div>
@@ -602,7 +603,7 @@ function bindChart() {
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderChart, 150); });
 }
 
-const plink = p => p.slug ? `<a class="plink" href="/players/${p.slug}/"><strong>${esc(p.name)}</strong></a>` : `<strong>${esc(p.name)}</strong>`;
+const plink = p => p.slug ? `<a class="plink" href="/premier-league/players/${p.slug}/"><strong>${esc(p.name)}</strong></a>` : `<strong>${esc(p.name)}</strong>`;
 const ic = (n, c = "") => `<svg class="ic${c ? " " + c : ""}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const UNITS = {
   gbp: { name: "Pounds (£)", price: 1, icon: "gbp" },
@@ -726,7 +727,7 @@ function renderManagers() {
   }
   const rec = m => `${m.w}-${m.d}-${m.l}`;
   const vsTop = m => { const t = topPlayer(m.team); if (!t || !m.annual) return "–"; const r = m.annual / (t.weekly * 52);
-    return `${r >= 1 ? r.toFixed(1) + "×" : Math.round(r * 100) + "% of"} ${t.slug ? `<a href="/players/${t.slug}/">${esc(t.name)}</a>` : esc(t.name)}`; };
+    return `${r >= 1 ? r.toFixed(1) + "×" : Math.round(r * 100) + "% of"} ${t.slug ? `<a href="/premier-league/players/${t.slug}/">${esc(t.name)}</a>` : esc(t.name)}`; };
   $("managers-table").innerHTML = `<thead><tr><th>Manager</th><th class="n">Salary</th><th class="n opt">Paid so far</th><th class="n opt">W-D-L</th><th class="n">Pts</th><th class="n">${costHead("per point")}</th><th class="n opt">vs top player</th></tr></thead><tbody>`
     + ranked.map(m => `<tr><td><span class="who">${chip(m.team)}<span style="min-width:0"><strong>${esc(m.name)}</strong><small>${esc(names[m.team] || m.team)}${m.start ? ` · since ${new Date(m.start).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</small></span></span></td>
       <td class="n">${m.annual ? compact(m.annual) + "/yr" : "Not reported"}</td><td class="n opt">${m.earned != null ? compact(m.earned) : "–"}</td>
@@ -772,7 +773,7 @@ const CMP_ROWS = [
   ["Highest paid", s => s.top ? `${plinkPlain(s.top)}, ${compact(s.top.weekly)}/wk` : "–", null],
 ];
 const poss = n => n.endsWith("s") ? `${n}'` : `${n}'s`;
-const plinkPlain = p => p.slug ? `<a href="/players/${p.slug}/">${esc(p.name)}</a>` : esc(p.name);
+const plinkPlain = p => p.slug ? `<a href="/premier-league/players/${p.slug}/">${esc(p.name)}</a>` : esc(p.name);
 function cmpTable(heads, stats, rows = CMP_ROWS) {
   const tick = ic("tick");
   const body = rows.map(([label, f, better, key]) => {
@@ -834,7 +835,7 @@ function renderXI() {
   const statLine = ({ p, s }) => xiKind === "bench" ? `${compact(p.weekly)}/wk` : `${s.r.toFixed(1)} · ${money(p.weekly / s.m)}/min`;
   const rows = ["FWD", "MID", "DEF", "GK"].map(pos => team.filter(x => x.p.pos === pos));
   $("xi-pitch").innerHTML = '<span class="half" aria-hidden="true"></span>' + rows.map(r => `<div class="prow">${r.map(x => `
-    <a class="tok" href="${x.p.slug ? `/players/${x.p.slug}/` : "#players"}"><span class="disc" style="background:${CLUB_COLOURS[x.p.team] || "#555"}">${esc(x.p.team)}</span>
+    <a class="tok" href="${x.p.slug ? `/premier-league/players/${x.p.slug}/` : "#players"}"><span class="disc" style="background:${CLUB_COLOURS[x.p.team] || "#555"}">${esc(x.p.team)}</span>
       <span class="tname">${esc(x.p.name)}</span><span class="tstat">${esc(statLine(x))}</span></a>`).join("")}</div>`).join("");
   $("xi-pitch").setAttribute("aria-label", `Gameweek ${g.gw} ${xiKind === "value" ? "Value" : xiKind === "overpaid" ? "Overpaid" : "Paid to watch"} XI`);
   const wages = team.reduce((t, x) => t + x.p.weekly, 0);
@@ -1054,9 +1055,9 @@ function currentPage() { const h = location.hash.slice(1); return PAGES.includes
 function route(scroll = true) {
   const page = currentPage();
   document.querySelectorAll("[data-page]").forEach(el => { el.hidden = el.dataset.page !== page; });
-  document.querySelectorAll(".navlinks a").forEach(a => { if (a.getAttribute("href") === "#" + page) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } else a.removeAttribute("aria-current"); });
+  document.querySelectorAll(".topnav .menu-panel a").forEach(a => { const h = a.getAttribute("href") || ""; if (h.endsWith("#" + page) || (page === "home" && h === "/premier-league/")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const titles = { home: "", players: "Players", value: "Best value", actions: "Price per action", clubs: "Clubs", managers: "Managers", divide: "North v South", xi: "Team of the week", team: "Team breakdown", bench: "Paid to watch", you: "You vs them" };
-  document.title = titles[page] ? `${titles[page]} · Pay Per Minute` : "Pay Per Minute";
+  document.title = titles[page] ? `${titles[page]} · Premier League · Price of Sport` : "Premier League pay per minute · Price of Sport";
   if (page === "value" && V.length) renderChart();
   if (scroll) scrollTo(0, 0);
 }
@@ -1082,13 +1083,13 @@ function renderHome() {
     ["xi", "trophy", "Team of the week", "Value XI, Overpaid XI and Paid to watch XI for every gameweek.", (D.gameweeks || []).length ? `Gameweek ${D.gameweeks[D.gameweeks.length - 1].gw} teams are in` : ""],
     ["team", "users", "Team breakdown", "Pick a club: cost per goal, assist and minute.", "Every club, player by player"],
     ["bench", "bench", "Paid to watch", "The best-paid players who've barely played.", idle && `${idle.name}: ${compact(idle.earned)} for ${idle.minutes} minutes`],
-    ["/premier-league-wages/", "note", "Wages table", "Every player's salary, ranked, with a page for each player and club.", top && `Top earner: ${top.display || top.name}, ${compact(top.weekly)} a week`],
-    ["/daily/", "calendar", "Daily challenge", "Five rounds, same for everyone, new every day. Share your score.", "Today's puzzle is live"],
-    ["/imposter/", "users", "Who's the imposter?", "Three players earn about the same. One is miles off. Spot them.", "Play now"],
-    ["/draft/", "trophy", "Wage-cap draft", "Build an XI under a £1m-a-week cap. Can you match the best team money can buy?", "Pick your team"],
-    ["/guess-the-wage/", "note", "Guess the wage", "Read the stats, slide to a weekly wage, score up to 100 a player.", "Play now"],
-    ["/game/", "shuffle", "Higher or lower", "Who earns more per minute? Keep the streak going.", "Play now"],
-    ["/what-costs-more/", "house", "What costs more?", "A Haaland goal or a house in Chelsea? Pick the dearer one.", "Play now"],
+    ["/premier-league/wages/", "note", "Wages table", "Every player's salary, ranked, with a page for each player and club.", top && `Top earner: ${top.display || top.name}, ${compact(top.weekly)} a week`],
+    ["/premier-league/daily/", "calendar", "Daily challenge", "Five rounds, same for everyone, new every day. Share your score.", "Today's puzzle is live"],
+    ["/premier-league/imposter/", "users", "Who's the imposter?", "Three players earn about the same. One is miles off. Spot them.", "Play now"],
+    ["/premier-league/draft/", "trophy", "Wage-cap draft", "Build an XI under a £1m-a-week cap. Can you match the best team money can buy?", "Pick your team"],
+    ["/premier-league/guess-the-wage/", "note", "Guess the wage", "Read the stats, slide to a weekly wage, score up to 100 a player.", "Play now"],
+    ["/premier-league/higher-or-lower/", "shuffle", "Higher or lower", "Who earns more per minute? Keep the streak going.", "Play now"],
+    ["/premier-league/what-costs-more/", "house", "What costs more?", "A Haaland goal or a house in Chelsea? Pick the dearer one.", "Play now"],
     ["you", "user", "You vs them", "Put your salary next to theirs.", top && `${top.name} earns ${compact(top.weekly)} a week`],
   ];
   $("home-cards").innerHTML = cards.map(([h, i, t, d, teaser]) => `<a class="card" href="${h.startsWith("/") ? h : "#" + h}"><span class="badge">${ic(i)}</span><h3>${t}</h3><p>${d}</p>${teaser ? `<span class="teaser">${esc(teaser)}</span>` : ""}<span class="go">Open →</span></a>`).join("");

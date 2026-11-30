@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the crawlable pages of Pay Per Minute from data.json.
+"""Render the crawlable pages of Price of Sport (priceofsport.com) from data.json.
 
 Writes into site/ beside this file:
   index.html, data.json, game/            the interactive app (copied)
@@ -12,6 +12,8 @@ Usage: python3 site_pages.py   (renders from the existing data.json)
 SITE_URL sets the absolute address used in canonical links and the sitemap.
 """
 import datetime, html, json, os, pathlib, re, shutil
+
+import og
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "site"
@@ -30,6 +32,14 @@ CLUB_COLOURS = {
     "LEE": "#1D428A", "LIV": "#C8102E", "MCI": "#5B9FD6", "MUN": "#DA291C", "NEW": "#241F20", "NFO": "#DD0000",
     "TOT": "#132257", "SUN": "#EB172B",
 }
+GAMES = [("daily.html", "daily"), ("draft.html", "draft"), ("guess.html", "guess-the-wage"), ("imposter.html", "imposter"),
+         ("game.html", "higher-or-lower"), ("costs-more.html", "what-costs-more")]
+LEGACY_DIRS = ["players", "clubs", "premier-league-wages", "premier-league-manager-salaries", "team-of-the-week",
+               "north-south-divide", "game", "daily", "draft", "guess-the-wage", "imposter", "what-costs-more"]
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14213D"/>'
+           '<path d="M14 30 31 13h18v18L32 48a4 4 0 0 1-5.7 0L14 35.7a4 4 0 0 1 0-5.7z" fill="#D62F28"/>'
+           '<circle cx="41" cy="21" r="4" fill="#14213D"/>'
+           '<text x="30" y="38" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">£</text></svg>')
 POS_WORD = {"GK": "goalkeeper", "DEF": "defender", "MID": "midfielder", "FWD": "forward"}
 UNITS = [  # (one, many, price)
     ("Freddo", "Freddos", 0.30), ("meal deal", "meal deals", 4.0), ("pint", "pints", 5.0),
@@ -189,14 +199,88 @@ PAGE_CSS = """
 }
 """
 
-NAV = [("/", "house", "Home"), ("/#players", "list", "Players"), ("/#value", "scale", "Best value"),
-       ("/#actions", "receipt", "Price per action"), ("/#clubs", "shield", "Clubs"),
-       ("/premier-league-wages/", "note", "Wages table"), ("/premier-league-manager-salaries/", "whistle", "Managers"),
-       ("/north-south-divide/", "compass", "North v South"),
-       ("/team-of-the-week/", "trophy", "Team of the week"),
-       ("/#team", "users", "Team breakdown"),
-       ("/#bench", "bench", "Paid to watch"), ("/game/", "shuffle", "Higher or lower"), ("/what-costs-more/", "house", "What costs more?"), ("/daily/", "calendar", "Daily challenge"), ("/guess-the-wage/", "note", "Guess the wage"), ("/draft/", "trophy", "Wage-cap draft"), ("/imposter/", "users", "Who's the imposter?"), ("/#you", "user", "You vs them")]
+PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players", "list", "Players"),
+           ("/premier-league/wages/", "note", "Wages table"), ("/premier-league/#value", "scale", "Best value"),
+           ("/premier-league/#actions", "receipt", "Price per action"), ("/premier-league/#clubs", "shield", "Clubs"),
+           ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"),
+           ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
+           ("/premier-league/#bench", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
+GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/draft/", "trophy", "Wage-cap draft"),
+              ("/premier-league/guess-the-wage/", "note", "Guess the wage"), ("/premier-league/imposter/", "users", "Who's the imposter?"),
+              ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
+TAG_MARK = ('<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 29 11h20v20L30 50a4 4 0 0 1-5.7 0L10 35.7a4 4 0 0 1 0-5.7z" fill="currentColor"/>'
+            '<circle cx="41" cy="19" r="4.5" fill="var(--ink)"/></svg>')
+NAV_CSS = """
+.topnav .brand { display: inline-flex; align-items: center; gap: 8px; }
+.topnav .brand .mark { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.topnav-in { position: relative; }
+.menus { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.menu { position: static; }
+.menu > summary { list-style: none; cursor: pointer; color: var(--paper); opacity: .8; font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.menu[open] > summary, .menu > summary:hover, .menu.here > summary { opacity: 1; background: color-mix(in srgb, var(--paper) 14%, transparent); }
+.menu > summary:focus-visible, .navlink:focus-visible, .menu-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; width: min(560px, calc(100vw - 24px)); background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.18); padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+.menu-panel a { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; padding: 9px 10px; border-radius: 6px; font-size: 14px; }
+.menu-panel a .ic { color: var(--accent); }
+.menu-panel a:hover, .menu-panel a[aria-current="page"] { background: var(--paper); }
+.menu-panel .panel-h { grid-column: 1 / -1; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; padding: 4px 10px 6px; }
+.navlink { color: var(--paper); opacity: .8; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
+.navlink:hover, .navlink[aria-current="page"] { opacity: 1; background: color-mix(in srgb, var(--paper) 14%, transparent); }
+.soon { color: var(--paper); opacity: .45; font-size: 14px; padding: 6px 10px; white-space: nowrap; cursor: default; }
+.soon small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; margin-left: 3px; }
+@media (max-width: 720px) {
+  .topnav-in { flex-wrap: wrap; padding-block: 8px 4px; }
+  .menus { margin-left: 0; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .menu-panel { left: 0; right: 0; width: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-height: 70vh; overflow-y: auto; }
+  .menu > summary, .navlink, .soon { padding: 6px 8px; font-size: 13px; }
+}
+"""
+NAV_JS = """<script>
+(() => {
+  const menus = [...document.querySelectorAll('.topnav .menu')];
+  menus.forEach(m => m.addEventListener('toggle', () => { if (m.open) menus.forEach(o => { if (o !== m) o.open = false; }); }));
+  document.addEventListener('click', e => { if (!e.target.closest('.topnav .menu')) menus.forEach(m => m.open = false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(m => m.open = false); });
+  addEventListener('hashchange', () => menus.forEach(m => m.open = false));
+  document.querySelectorAll('.menu-panel a').forEach(a => a.addEventListener('click', () => menus.forEach(m => m.open = false)));
+})();
+</script>"""
 
+
+def nav_html(current=""):
+    def links(items):
+        return "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{ic(i)}{e(l)}</a>' for h, i, l in items)
+    here_pl = current.startswith("/premier-league/") and current not in [h for h, _, _ in GAMES_MENU]
+    here_g = current in [h for h, _, _ in GAMES_MENU]
+    return (f'<nav class="topnav" aria-label="Main">\n  <div class="topnav-in">\n'
+            f'    <a class="brand" href="/">{TAG_MARK}Price of <span>Sport</span></a>\n    <div class="menus">\n'
+            f'      <details class="menu{" here" if here_pl else ""}"><summary>Premier League</summary><div class="menu-panel"><span class="panel-h">Premier League 2026/27</span>{links(PL_MENU)}</div></details>\n'
+            f'      <details class="menu{" here" if here_g else ""}"><summary>Games</summary><div class="menu-panel"><span class="panel-h">Premier League games</span>{links(GAMES_MENU)}</div></details>\n'
+            f'      <span class="soon" title="Coming soon">Golf<small>soon</small></span>\n'
+            f'      <a class="navlink" href="/about/"{" aria-current=\"page\"" if current == "/about/" else ""}>About</a>\n'
+            f'    </div>\n  </div>\n</nav>')
+
+
+def html_unescape(t):
+    return html.unescape(t) if False else t.replace("&amp;", "&").replace("&#39;", "'")
+
+
+def brand_static(html, current):
+    """Give a hand-written page (the app and the games) the shared nav, favicon and brand."""
+    html = re.sub(r'<nav class="topnav".*?</nav>', lambda m: nav_html(current), html, count=1, flags=re.S)
+    html = html.replace("</style>", NAV_CSS + "</style>", 1)
+    title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    extra = (f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="canonical" href="{e(SITE_URL + current)}">\n'
+             f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Price of Sport">\n'
+             f'<meta property="og:title" content="{title}">\n<meta property="og:url" content="{e(SITE_URL + current)}">\n'
+             + (f'<meta property="og:description" content="{desc.group(1)}">\n' if desc else "") + og_meta(current, html_unescape(title)) + "\n")
+    html = html.replace("</head>", extra + "</head>", 1) if "</head>" in html else html.replace("<style>", extra + "<style>", 1)
+    html = html.replace("</body>", NAV_JS + "\n</body>", 1) if "</body>" in html else html + "\n" + NAV_JS + "\n"
+    return html
 
 def ic(name, cls=""):
     return f'<svg class="ic{(" " + cls) if cls else ""}" aria-hidden="true"><use href="#i-{name}"/></svg>'
@@ -206,11 +290,21 @@ def chip(team):
     return f'<span class="chip" style="background:{CLUB_COLOURS.get(team, "#555")}">{e(team)}</span>'
 
 
+def og_path(path):
+    """Where a page's share card lives: /og/<page path>.png (the home page is /og/home.png)."""
+    return "/og/" + (path.strip("/") or "home") + ".png"
+
+
+def og_meta(path, title):
+    img = SITE_URL + og_path(path)
+    return (f'<meta property="og:image" content="{e(img)}">\n<meta property="og:image:width" content="1200">\n'
+            f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{e(title)}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{e(img)}">')
+
+
 def page(assets, *, path, title, description, body, current="", jsonld=None):
     css, sprite, fonts = assets
     url = SITE_URL + path
-    links = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == current else ""}>{ic(i)}{e(label)}</a>' for href, i, label in NAV)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
     return f"""<!doctype html>
 <html lang="en-GB">
@@ -221,31 +315,28 @@ def page(assets, *, path, title, description, body, current="", jsonld=None):
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pay Per Minute">
+<meta property="og:site_name" content="Price of Sport">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(url)}">
-<meta name="twitter:card" content="summary">
+{og_meta(path, title)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 {fonts}
-<style>{css}{PAGE_CSS}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>{css}{PAGE_CSS}{NAV_CSS}</style>
 {ld}
 </head>
 <body>
 {sprite}
-<nav class="topnav" aria-label="Pages">
-  <div class="topnav-in">
-    <a class="brand" href="/">Pay per <span>minute</span></a>
-    <div class="navlinks">{links}</div>
-  </div>
-</nav>
+{nav_html(current or path)}
 <main class="page">
 {body}
 </main>
 <footer class="page-footer">
   <p>Wages are reported estimates: clubs don't publish salaries. Minutes, goals and other stats come from the Fantasy Premier League API (Opta data) and refresh several times a day.</p>
-  <p><a href="/premier-league-wages/">Premier League wages table</a> · <a href="/">Pay Per Minute home</a></p>
+  <p><a href="/premier-league/wages/">Premier League wages table</a> · <a href="/premier-league/">Pay per minute app</a> · <a href="/about/">How it works</a> · <a href="/">Price of Sport</a></p>
 </footer>
+{NAV_JS}
 </body>
 </html>
 """
@@ -277,7 +368,7 @@ def source_text(p):
 
 
 def player_link(p):
-    return f'<a href="/players/{p["slug"]}/">{e(p["display"])}</a>'
+    return f'<a href="/premier-league/players/{p["slug"]}/">{e(p["display"])}</a>'
 
 
 def player_table(rows, highlight=None, show_club=True):
@@ -287,7 +378,7 @@ def player_table(rows, highlight=None, show_club=True):
     body = "".join(
         f"<tr{' class=hl' if p is highlight else ''}><td class='n opt'>{i + 1}</td>"
         f"<td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td>"
-        + (f"<td class='opt'><a href='/clubs/{p['club_slug']}/'>{e(p['club'])}</a></td>" if show_club else "")
+        + (f"<td class='opt'><a href='/premier-league/clubs/{p['club_slug']}/'>{e(p['club'])}</a></td>" if show_club else "")
         + f"<td class='opt'>{p['pos']}</td><td class='n'>{gbp(p['weekly'])}</td><td class='n opt'>{compact(p['weekly'] * 52)}</td>"
           f"<td class='n opt'>{p['minutes']:,}</td><td class='n ppm'>{money(p['ppm']) if p['ppm'] else '–'}</td></tr>"
         for i, p in enumerate(rows))
@@ -355,11 +446,11 @@ def render_player(assets, data, p):
 
     club_html = (f'<section><h2>{ic("shield", "h-ic")}{e(club)} wages</h2>'
                  + player_table(mates[:12], highlight=p, show_club=False)
-                 + f'<a class="cta" href="/clubs/{p["club_slug"]}/">{ic("shield")}All {e(club)} wages</a></section>')
+                 + f'<a class="cta" href="/premier-league/clubs/{p["club_slug"]}/">{ic("shield")}All {e(club)} wages</a></section>')
 
     near = sorted([q for q in players if q is not p], key=lambda q: (abs(q["weekly"] - p["weekly"]), -q["weekly"]))[:8]
     near_html = (f'<section><h2>{ic("users", "h-ic")}Paid like {e(name)}</h2><div class="chips">'
-                 + "".join(f'<a href="/players/{q["slug"]}/">{chip(q["team"])}{e(q["display"])} · {compact(q["weekly"])}/wk</a>' for q in near)
+                 + "".join(f'<a href="/premier-league/players/{q["slug"]}/">{chip(q["team"])}{e(q["display"])} · {compact(q["weekly"])}/wk</a>' for q in near)
                  + "</div></section>")
 
     if top_mate is p:
@@ -378,17 +469,17 @@ def render_player(assets, data, p):
         (f"How long does it take {name} to earn the average UK salary?",
          f"About {duration(37000 / per_sec)}, based on a £37,000 average UK salary and a {gbp(p['weekly'])} weekly wage."),
     ]
-    crumbs = [("Home", "/"), ("Premier League wages", "/premier-league-wages/"), (club, f"/clubs/{p['club_slug']}/"), (name, f"/players/{p['slug']}/")]
+    crumbs = [("Home", "/"), ("Premier League wages", "/premier-league/wages/"), (club, f"/premier-league/clubs/{p['club_slug']}/"), (name, f"/premier-league/players/{p['slug']}/")]
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta">{chip(p["team"])}<span>{e(club)}</span><span>{POS_WORD[p["pos"]].capitalize()}</span><span>{e(season)}</span></div>'
             + f"<h1>{e(name)} salary</h1><p class='answer'>{answer}</p></header>"
             + tiles_html + fun_html + actions_html + club_html + near_html + faq_html(qas)
             + f"<p class='source'>{ic('note')} Wage source: {e(source_text(p))}. Reported estimate, before tax, excluding bonuses. "
               f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
-            + f'<a class="cta" href="/#players">{ic("list")}Compare every player</a>')
+            + f'<a class="cta" href="/premier-league/#players">{ic("list")}Compare every player</a>')
     weekly_k = f"£{p['weekly'] / 1000:,.0f}k" if p["weekly"] >= 1000 else gbp(p["weekly"])
-    title = f"{name} salary {season}: {weekly_k} a week" + (f", {ppm_txt} per minute played" if ppm_txt else "") + " | Pay Per Minute"
-    return page(assets, path=f"/players/{p['slug']}/", title=title, description=desc, body=body,
+    title = f"{name} salary {season}: {weekly_k} a week" + (f", {ppm_txt} per minute played" if ppm_txt else "") + " | Price of Sport"
+    return page(assets, path=f"/premier-league/players/{p['slug']}/", title=title, description=desc, body=body,
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
@@ -428,17 +519,17 @@ def render_club(assets, data, team, ranks):
             f"The {len(squad)} players we track earn a combined {compact(weekly)} a week. The full squad costs more, because we only list players with a reported wage."),
            (f"How much do {club} pay per minute played?",
             f"{money(ppm)} per Premier League minute in {season}, {ordinal(ranks[team])}-highest of the 20 clubs.")]
-    crumbs = [("Home", "/"), ("Premier League wages", "/premier-league-wages/"), (club, f"/clubs/{slug}/")]
-    others = "".join(f'<a href="/clubs/{slugify(CLUB_NAMES[t])}/">{chip(t)}{e(CLUB_NAMES[t])}</a>' for t in sorted(CLUB_NAMES, key=lambda t: CLUB_NAMES[t]) if t != team)
+    crumbs = [("Home", "/"), ("Premier League wages", "/premier-league/wages/"), (club, f"/premier-league/clubs/{slug}/")]
+    others = "".join(f'<a href="/premier-league/clubs/{slugify(CLUB_NAMES[t])}/">{chip(t)}{e(CLUB_NAMES[t])}</a>' for t in sorted(CLUB_NAMES, key=lambda t: CLUB_NAMES[t]) if t != team)
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta">{chip(team)}<span>Premier League</span><span>{e(season)}</span></div>'
             + f"<h1>{e(club)} wages</h1><p class='answer'>{answer}</p></header>" + tiles_html
             + f'<section><h2>{ic("list", "h-ic")}Every {e(club)} salary</h2>' + player_table(squad, show_club=False) + "</section>"
             + faq_html(qas)
             + f'<section><h2>{ic("shield", "h-ic")}Other clubs</h2><div class="chips">{others}</div></section>'
-            + f'<a class="cta" href="/#team">{ic("users")}Team breakdown: cost per goal, assist and save</a>')
-    title = f"{club} wages {season}: every player's salary and pay per minute | Pay Per Minute"
-    return page(assets, path=f"/clubs/{slug}/", title=title, description=desc, body=body, jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+            + f'<a class="cta" href="/premier-league/#team">{ic("users")}Team breakdown: cost per goal, assist and save</a>')
+    title = f"{club} wages {season}: every player's salary and pay per minute | Price of Sport"
+    return page(assets, path=f"/premier-league/clubs/{slug}/", title=title, description=desc, body=body, jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
 # ---------- league hub ----------
@@ -459,14 +550,14 @@ def render_hub(assets, data, ranks):
               f"{e(CLUB_NAMES[dearest_club])} pay the most per minute played.")
     best_html = ('<section><h2>' + ic("trophy", "h-ic") + 'Highest-paid player at every club</h2>'
                  "<div class='tscroll'><table class='wtable'><thead><tr><th>Club</th><th>Player</th><th class='n'>Weekly</th><th class='n opt'>£ per min</th></tr></thead><tbody>"
-                 + "".join(f"<tr><td><span class='who-cell'>{chip(p['team'])}<a href='/clubs/{p['club_slug']}/'>{e(p['club'])}</a></span></td>"
+                 + "".join(f"<tr><td><span class='who-cell'>{chip(p['team'])}<a href='/premier-league/clubs/{p['club_slug']}/'>{e(p['club'])}</a></span></td>"
                            f"<td>{player_link(p)}</td><td class='n'>{gbp(p['weekly'])}</td><td class='n opt ppm'>{money(p['ppm']) if p['ppm'] else '–'}</td></tr>" for p in per_club)
                  + "</tbody></table></div></section>")
     club_rows = sorted(ranks, key=ranks.get)
     clubs_html = ('<section><h2>' + ic("shield", "h-ic") + 'Club wage bills</h2>'
                   "<div class='tscroll'><table class='wtable'><thead><tr><th>#</th><th>Club</th><th class='n'>Weekly (tracked)</th><th class='n opt'>Players</th><th class='n'>£ per min</th></tr></thead><tbody>"
                   + "".join(
-                      (lambda sq, ea, mi: f"<tr><td class='n'>{ranks[t]}</td><td><span class='who-cell'>{chip(t)}<a href='/clubs/{slugify(CLUB_NAMES[t])}/'>{e(CLUB_NAMES[t])}</a></span></td>"
+                      (lambda sq, ea, mi: f"<tr><td class='n'>{ranks[t]}</td><td><span class='who-cell'>{chip(t)}<a href='/premier-league/clubs/{slugify(CLUB_NAMES[t])}/'>{e(CLUB_NAMES[t])}</a></span></td>"
                                           f"<td class='n'>{compact(sum(p['weekly'] for p in sq))}</td><td class='n opt'>{len(sq)}</td><td class='n ppm'>{money(ea / mi) if mi else '–'}</td></tr>")(*club_stats(players, t))
                       for t in club_rows)
                   + "</tbody></table></div></section>")
@@ -476,17 +567,17 @@ def render_hub(assets, data, ranks):
             f"About {gbp(avg)} a week across the {len(players)} players with a reported wage. Squad players on smaller deals are under-represented, so the true average is lower."),
            ("Which Premier League club pays the most per minute played?",
             f"{e(CLUB_NAMES[dearest_club])}, once wages are divided by the league minutes their tracked players have actually played.")]
-    crumbs = [("Home", "/"), ("Premier League wages", "/premier-league-wages/")]
+    crumbs = [("Home", "/"), ("Premier League wages", "/premier-league/wages/")]
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>After gameweek {data["gameweek"]}</span></div>'
             + f"<h1>Premier League wages {e(season)}</h1><p class='answer'>{answer}</p></header>"
             + best_html + clubs_html
             + f'<section><h2>{ic("list", "h-ic")}Every player, by weekly wage</h2>' + player_table(ranked) + "</section>"
             + faq_html(qas))
-    title = f"Premier League wages {season}: every player's salary, ranked | Pay Per Minute"
+    title = f"Premier League wages {season}: every player's salary, ranked | Price of Sport"
     desc = (f"Every Premier League player's reported salary for {season}, ranked. {top['display']} is the highest paid on "
             f"{gbp(top['weekly'])} a week. Plus the highest earner at every club and what each club pays per minute played.")
-    return page(assets, path="/premier-league-wages/", title=title, description=desc, body=body, current="/premier-league-wages/",
+    return page(assets, path="/premier-league/wages/", title=title, description=desc, body=body, current="/premier-league/wages/",
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
@@ -507,7 +598,7 @@ def pitch_html(team, kind, label):
             if p["pos"] != pos:
                 continue
             stat = f"{compact(p['weekly'])}/wk" if kind == "bench" else f"{st['r']:.1f} · {money(p['weekly'] / st['m'])}/min"
-            toks.append(f'<a class="tok" href="/players/{p["slug"]}/"><span class="disc" style="background:{CLUB_COLOURS.get(p["team"], "#555")}">{e(p["team"])}</span>'
+            toks.append(f'<a class="tok" href="/premier-league/players/{p["slug"]}/"><span class="disc" style="background:{CLUB_COLOURS.get(p["team"], "#555")}">{e(p["team"])}</span>'
                         f'<span class="tname">{e(p["name"])}</span><span class="tstat">{e(stat)}</span></a>')
         rows.append(f'<div class="prow">{"".join(toks)}</div>')
     return f'<div class="pitch" role="img" aria-label="{e(label)}"><span class="half" aria-hidden="true"></span>{"".join(rows)}</div>'
@@ -519,7 +610,7 @@ def xi_table(team, kind):
     body = ""
     for p, st in team:
         body += (f"<tr><td>{p['pos']}</td><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td>"
-                 f"<td class='opt'><a href='/clubs/{p['club_slug']}/'>{e(p['club'])}</a></td><td class='n opt'>{compact(p['weekly'])}</td>"
+                 f"<td class='opt'><a href='/premier-league/clubs/{p['club_slug']}/'>{e(p['club'])}</a></td><td class='n opt'>{compact(p['weekly'])}</td>"
                  + (f"<td class='n ppm'>{compact(p['earned'])}</td>" if kind == "bench"
                     else f"<td class='n opt'>{st['m']}</td><td class='n'>{st['r']:.1f}</td><td class='n ppm'>{st['v']}</td>") + "</tr>")
     return f"<div class='tscroll'><table class='wtable'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
@@ -544,10 +635,10 @@ def render_xi(assets, data, g, latest):
               f"<strong>{compact(summary['overpaid'][1])}</strong>."
               + (f" Best value: {player_link(best[0])} ({best[1]['r']:.1f} rating on {compact(best[0]['weekly'])} a week)." if best else "")
               + (f" Worst value: {player_link(worst[0])} ({worst[1]['r']:.1f} on {compact(worst[0]['weekly'])} a week)." if worst else ""))
-    path = "/team-of-the-week/" if latest else f"/team-of-the-week/gameweek-{gw}/"
+    path = "/premier-league/team-of-the-week/" if latest else f"/premier-league/team-of-the-week/gameweek-{gw}/"
     others = sorted((x["gw"] for x in data["gameweeks"]), reverse=True)
-    gw_links = "".join(f'<a href="/team-of-the-week/gameweek-{n}/">{ic("calendar")}Gameweek {n}</a>' for n in others if n != gw or latest)
-    crumbs = [("Home", "/"), ("Team of the week", "/team-of-the-week/")] + ([] if latest else [(f"Gameweek {gw}", path)])
+    gw_links = "".join(f'<a href="/premier-league/team-of-the-week/gameweek-{n}/">{ic("calendar")}Gameweek {n}</a>' for n in others if n != gw or latest)
+    crumbs = [("Home", "/"), ("Team of the week", "/premier-league/team-of-the-week/")] + ([] if latest else [(f"Gameweek {gw}", path)])
     qas = [(f"Who made the Premier League Value XI in gameweek {gw}?",
             ", ".join(e(p["display"]) for p, _ in summary["value"][0]) + "."),
            (f"Who was the most overpaid Premier League player in gameweek {gw}?",
@@ -560,11 +651,11 @@ def render_xi(assets, data, g, latest):
             + f"<h1>Team of the week{'' if latest else f': gameweek {gw}'}</h1><p class='answer'>{answer}</p></header>"
             + "".join(sections) + faq_html(qas)
             + f'<section><h2>{ic("calendar", "h-ic")}Other gameweeks</h2><div class="chips">{gw_links}</div></section>'
-            + f'<a class="cta" href="/#xi">{ic("trophy")}Open the interactive team of the week</a>')
-    title = f"Premier League team of the week: gameweek {gw} Value XI and Overpaid XI | Pay Per Minute"
+            + f'<a class="cta" href="/premier-league/#xi">{ic("trophy")}Open the interactive team of the week</a>')
+    title = f"Premier League team of the week: gameweek {gw} Value XI and Overpaid XI | Price of Sport"
     desc = (f"Premier League gameweek {gw} team of the week by value for money: the Value XI, the Overpaid XI and the best-paid players "
             f"who didn't play. Value XI wage bill {compact(summary['value'][1])}.")
-    return page(assets, path=path, title=title, description=desc, body=body, current="/team-of-the-week/",
+    return page(assets, path=path, title=title, description=desc, body=body, current="/premier-league/team-of-the-week/",
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
@@ -595,7 +686,7 @@ def render_managers(assets, data):
             vs = (f"{r:.1f}× " if r >= 1 else f"{round(r * 100)}% of ") + short_link(tp)
         since = f" · since {datetime.date.fromisoformat(m['start']).strftime('%-d %b')}" if m.get("start") else ""
         rows += (f"<tr><td class='n opt'>{i + 1}</td><td><span class='who-cell'>{chip(m['team'])}<span><strong>{e(m['name'])}</strong>"
-                 f"<br><small style='color:var(--muted)'><a href='/clubs/{slugify(CLUB_NAMES[m['team']])}/' style='font-weight:400;color:var(--muted)'>{e(CLUB_NAMES[m['team']])}</a>{since}</small></span></span></td>"
+                 f"<br><small style='color:var(--muted)'><a href='/premier-league/clubs/{slugify(CLUB_NAMES[m['team']])}/' style='font-weight:400;color:var(--muted)'>{e(CLUB_NAMES[m['team']])}</a>{since}</small></span></span></td>"
                  f"<td class='n'>{compact(m['annual']) + '/yr' if m['annual'] else 'Not reported'}</td><td class='n opt'>{compact(m['earned']) if m['earned'] else '–'}</td>"
                  f"<td class='n opt'>{m['w']}-{m['d']}-{m['l']}</td><td class='n'>{m['pts']}</td>"
                  f"<td class='n ppm'>{compact(per_pt(m)) if per_pt(m) else ('No points' if m['annual'] else '–')}</td><td class='c opt'>{vs}</td></tr>")
@@ -623,7 +714,7 @@ def render_managers(assets, data):
            ("Which Premier League manager costs the most per point?",
             f"{e(dear['name'])}: {compact(dear['earned'])} paid so far this season for {dear['pts']} points, or {compact(per_pt(dear))} a point.")]
     missing = [m["name"] for m in cur if not m["annual"]]
-    crumbs = [("Home", "/"), ("Premier League manager salaries", "/premier-league-manager-salaries/")]
+    crumbs = [("Home", "/"), ("Premier League manager salaries", "/premier-league/manager-salaries/")]
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>After gameweek {data["gameweek"]}</span></div>'
             + f"<h1>Premier League manager salaries</h1><p class='answer'>{answer}</p></header>"
@@ -632,12 +723,12 @@ def render_managers(assets, data):
             + gone_html + faq_html(qas)
             + "<p class='source'>Salaries are reported annual figures and may include bonuses where the source says so (main source: Football Whispers, 2026-27). "
               "Paid so far runs from the season's first deadline or the appointment date. Results come from the Fantasy Premier League fixtures feed.</p>"
-            + f'<a class="cta" href="/#managers">{ic("whistle")}Measure it in meal deals in the app</a>')
-    title = f"Premier League manager salaries {season}: every boss's wage and cost per point | Pay Per Minute"
+            + f'<a class="cta" href="/premier-league/#managers">{ic("whistle")}Measure it in meal deals in the app</a>')
+    title = f"Premier League manager salaries {season}: every boss's wage and cost per point | Price of Sport"
     desc = (f"Every Premier League manager's reported salary for {season}, ranked. {top['name']} is the highest paid on {compact(top['annual'])} a year. "
             f"Plus what each manager has cost per point won.")
-    return page(assets, path="/premier-league-manager-salaries/", title=title, description=desc, body=body,
-                current="/premier-league-manager-salaries/", jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+    return page(assets, path="/premier-league/manager-salaries/", title=title, description=desc, body=body,
+                current="/premier-league/manager-salaries/", jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
 # ---------- north v south ----------
@@ -673,7 +764,7 @@ def group(players, avail):
 
 
 def short_link(p):
-    return f'<a href="/players/{p["slug"]}/">{e(p["name"])}</a>'
+    return f'<a href="/premier-league/players/{p["slug"]}/">{e(p["name"])}</a>'
 
 
 def cmp_table(heads, stats, rows):
@@ -744,18 +835,185 @@ def render_divide(assets, data):
             f"Per minute actually played, the {dn} pays more: {money(dear['ppm'])} against {money(cheap['ppm'])} for the {cn}, {pct}% more."),
            ("Which half of the country gets better value from its footballers?",
             f"The {better_value}, with an average value score of {max(N['value'] or 0, S['value'] or 0):.0f} out of 100, which blends match rating with pay per minute.")] + derby_qas[:4]
-    crumbs = [("Home", "/"), ("North v South", "/north-south-divide/")]
+    crumbs = [("Home", "/"), ("North v South", "/premier-league/north-south-divide/")]
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>After gameweek {data["gameweek"]}</span></div>'
             + f"<h1>North v South</h1><p class='answer'>{answer}</p></header>"
             + "<section><h2>" + ic("compass", "h-ic") + "The divide in numbers</h2>" + cmp_table(["The North", "The South"], [N, S], CMP) + "</section>"
             + region_html + "<section><h2>" + ic("swords", "h-ic") + "Derby day</h2></section>" + derby_html + faq_html(qas)
-            + f'<a class="cta" href="/#divide">{ic("compass")}Filter by position in the app</a>')
-    title = f"North v South: which Premier League clubs pay more per minute? {season} | Pay Per Minute"
+            + f'<a class="cta" href="/premier-league/#divide">{ic("compass")}Filter by position in the app</a>')
+    title = f"North v South: which Premier League clubs pay more per minute? {season} | Price of Sport"
     desc = (f"The football north–south divide in wages. The {dn}'s Premier League players cost {pct}% more per minute played in {season}. "
             f"Plus Manchester, Merseyside, North London and Tyne–Wear derbies head to head.")
-    return page(assets, path="/north-south-divide/", title=title, description=desc, body=body, current="/north-south-divide/",
+    return page(assets, path="/premier-league/north-south-divide/", title=title, description=desc, body=body, current="/premier-league/north-south-divide/",
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+
+
+# ---------- brand home and about ----------
+
+HOME_CSS = """
+.home-hero { display: grid; gap: 14px; padding-top: 8px; }
+.home-hero h1 { font-size: clamp(56px, 11vw, 120px); }
+.home-hero h1 span { color: var(--accent); }
+.home-hero .tagline { font-size: clamp(18px, 2.4vw, 22px); max-width: 46ch; }
+.sport { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; }
+.sport-head { padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: end; border-bottom: 1px solid var(--line); }
+.sport-head h2 { font-size: clamp(30px, 4.6vw, 48px); }
+.sport-body { padding: 18px 20px; display: grid; gap: 18px; }
+.headline-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.hs { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; color: inherit; text-decoration: none; }
+a.hs:hover { border-color: var(--ink); }
+.hs .label { display: inline-flex; gap: 6px; align-items: center; }
+.hs .label .ic { color: var(--accent); }
+.hs b { font: 600 22px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+.hs small { color: var(--muted); font-size: 13px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn2 { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 10px 16px; border-radius: 4px; font-weight: 600; border: 1px solid var(--ink); }
+.btn2.solid { background: var(--ink); color: var(--paper); } .btn2.ghost { color: var(--ink); background: var(--sheet); border-color: var(--line); }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.game { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 6px; color: inherit; text-decoration: none; align-content: start; }
+.game:hover { border-color: var(--ink); }
+.game h3 { margin: 0; font: 900 22px/1 var(--display); text-transform: uppercase; display: flex; gap: 8px; align-items: center; }
+.game h3 .ic { color: var(--accent); }
+.game p { color: var(--muted); font-size: 14px; }
+.sport.soon-panel { border-style: dashed; }
+.sport.soon-panel .sport-body p { color: var(--muted); max-width: 70ch; }
+.method h2 { margin-top: 8px; }
+.method p, .method li { max-width: 72ch; }
+.method ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.formula { font-family: var(--mono); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; display: block; }
+"""
+
+GAME_BLURBS = {
+    "/premier-league/daily/": "Five rounds, the same for everyone, new every day. Share your score.",
+    "/premier-league/draft/": "Build an XI under a £1m-a-week cap and see how close you get to the best.",
+    "/premier-league/guess-the-wage/": "Read the stats, slide to a weekly wage, score up to 100 a player.",
+    "/premier-league/imposter/": "Three players earn about the same. One is miles off. Spot them.",
+    "/premier-league/higher-or-lower/": "Is the next player paid more or less per minute? Keep the streak going.",
+    "/premier-league/what-costs-more/": "A Haaland goal or a house in Chelsea? Pick the dearer one.",
+}
+
+
+def render_home(assets, data, ranks):
+    players, season = data["players"], data["season"]
+    top = max(players, key=lambda p: p["weekly"])
+    playing = [p for p in players if p["minutes"] >= 90 and p["ppm"]]
+    dear = max(playing, key=lambda p: p["ppm"])
+    best = max((p for p in players if p.get("value") is not None), key=lambda p: p["value"])
+    club = min(ranks, key=ranks.get)
+    gws = data.get("gameweeks") or []
+    mgr = [m for m in (data.get("managers") or []) if m["current"] and m["annual"] and m["pts"]]
+    mdear = max(mgr, key=lambda m: m["earned"] / m["pts"]) if mgr else None
+    stats = [
+        ("/premier-league/wages/", "note", "Highest paid", top["display"], f"{gbp(top['weekly'])} a week, {top['club']}"),
+        (f"/premier-league/players/{dear['slug']}/", "flame", "Dearest minute", dear["display"], f"{money(dear['ppm'])} per minute played"),
+        (f"/premier-league/players/{best['slug']}/", "scale", "Best value", best["display"], f"value score {best['value']}/100"),
+        (f"/premier-league/clubs/{slugify(CLUB_NAMES[club])}/", "shield", "Dearest club per minute", CLUB_NAMES[club], "wages ÷ minutes played"),
+    ]
+    if mdear:
+        stats.append(("/premier-league/manager-salaries/", "whistle", "Dearest manager per point", mdear["name"], f"{compact(mdear['earned'] / mdear['pts'])} a point"))
+    if gws:
+        stats.append(("/premier-league/team-of-the-week/", "trophy", "Team of the week", f"Gameweek {gws[-1]['gw']}", "Value XI and Overpaid XI"))
+    stat_html = "".join(f'<a class="hs" href="{h}"><span class="label">{ic(i)}{e(l)}</span><b>{e(v)}</b><small>{e(sub)}</small></a>' for h, i, l, v, sub in stats)
+    games = "".join(f'<a class="game" href="{h}"><h3>{ic(i)}{e(l)}</h3><p>{e(GAME_BLURBS.get(h, ""))}</p></a>' for h, i, l in GAMES_MENU)
+    body = (f'<header class="home-hero"><p class="label">Football first · golf next</p><h1>Price of <span>Sport</span></h1>'
+            f'<p class="tagline">What sport really costs: per minute played, per goal, per save and per point. Real wages, real stats, updated after every match.</p></header>'
+            f'<section class="sport" aria-labelledby="pl-h"><div class="sport-head"><div><span class="label">{e(season)} · after gameweek {data["gameweek"]}</span><h2 id="pl-h">Premier League</h2></div>'
+            f'<div class="btnrow"><a class="btn2 solid" href="/premier-league/">{ic("clock")}Pay per minute</a><a class="btn2 ghost" href="/premier-league/wages/">{ic("note")}Wages table</a></div></div>'
+            f'<div class="sport-body"><div class="headline-stats">{stat_html}</div>'
+            f'<div><h3 class="label" style="margin:0 0 8px">Play</h3><div class="games">{games}</div></div></div></section>'
+            f'<section class="sport soon-panel" aria-labelledby="golf-h"><div class="sport-head"><div><span class="label">Coming soon</span><h2 id="golf-h">Golf</h2></div></div>'
+            f'<div class="sport-body"><p>Prize money per stroke, per round and per birdie, from the official tour money lists. Plus what every LIV signing fee works out at per shot.</p></div></section>')
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Price of Sport", "url": SITE_URL + "/",
+           "description": "What sport really costs: Premier League wages per minute played, per goal and per point."},
+          {"@context": "https://schema.org", "@type": "Organization", "name": "Price of Sport", "url": SITE_URL + "/", "logo": SITE_URL + "/favicon.svg"}]
+    title = "Price of Sport: what footballers are paid per minute, per goal and per point"
+    desc = (f"What sport really costs. Every Premier League player's wage per minute played, per goal and per point in {season}, "
+            f"plus manager salaries, team of the week and games.")
+    return page(assets, path="/", title=title, description=desc, body=f"<style>{HOME_CSS}</style>" + body, current="/", jsonld=ld)
+
+
+def render_about(assets, data):
+    import csv as _csv, collections
+    srcs = collections.Counter()
+    with open(HERE / "wages.csv", newline="", encoding="utf-8") as f:
+        for row in _csv.DictReader(f):
+            name = row["source"].split(" 20")[0].split(" (")[0].strip()
+            srcs["Press reports (our own estimates)" if name.lower().startswith("reported estimate") else name] += 1
+    src_list = "".join(f"<li>{e(n)}: {c} player{'s' if c != 1 else ''}</li>" for n, c in srcs.most_common())
+    built = datetime.date.fromisoformat(data["built_at"][:10]).strftime("%-d %B %Y")
+    body = (crumbs_html([("Home", "/"), ("About", "/about/")])
+            + '<header class="ph"><h1>How Price of Sport works</h1>'
+              '<p class="answer">Price of Sport divides what Premier League players and managers are paid by what they actually do on the pitch: '
+              'minutes, goals, assists, saves, clean sheets and points. Here is where every number comes from and how it is worked out.</p></header>'
+            + '<section class="method"><h2>' + ic("note", "h-ic") + 'Where the wages come from</h2>'
+              '<p>Clubs do not publish salaries, so every wage on this site is a <strong>reported estimate</strong>: gross basic pay before tax, '
+              'excluding bonuses, image rights and loan splits unless the source says otherwise. Each player page names its source. '
+              f'We currently track {len(data["players"])} Premier League players:</p><ul>{src_list}</ul>'
+              '<p>Where sources disagree we use the most recent 2026/27 figure. Manager salaries come from published reporting, mainly Football Whispers\' 2026/27 table.</p></section>'
+            + '<section class="method"><h2>' + ic("clock", "h-ic") + 'Where the stats come from</h2>'
+              f'<p>Minutes, goals, assists, saves, clean sheets, tackles and bonus points come from the official Fantasy Premier League API (Opta data). '
+              f'The site rebuilds itself several times a day; this page was last generated on {built}, after gameweek {data["gameweek"]}. Only league matches count; cups and Europe do not.</p></section>'
+            + '<section class="method"><h2>' + ic("receipt", "h-ic") + 'How the numbers are worked out</h2><ul>'
+              '<li><strong>Paid so far</strong> <span class="formula">weekly wage ÷ 7 × days since the season\'s first deadline</span></li>'
+              '<li><strong>Pay per minute played</strong> <span class="formula">paid so far ÷ league minutes played</span></li>'
+              '<li><strong>Cost per goal, assist, save, clean sheet…</strong> <span class="formula">paid so far ÷ number of them</span></li>'
+              '<li><strong>Match rating (4–10)</strong>: a player\'s FPL bonus points per 90 minutes, compared with every Premier League player in the same position with 270+ minutes. 6.5 is average.</li>'
+              '<li><strong>Value score (0–100)</strong>: the average of how highly a player is rated and how cheap their minutes are, among tracked players.</li>'
+              '<li><strong>Manager cost per point</strong> <span class="formula">salary paid during the spell ÷ league points won in it</span></li>'
+              '<li><strong>Team of the week</strong>: 4-3-3 teams from each gameweek\'s match ratings; players need 60 minutes to be picked on merit.</li></ul></section>'
+            + '<section class="method"><h2>' + ic("sparkle", "h-ic") + 'Limitations and corrections</h2>'
+              '<p>Wages are estimates and can be wrong; a contract change or a loan deal can move a player\'s figure. Players with no reported wage are left out rather than guessed. '
+              'Real-world prices in the games (a pint, a house in Chelsea) are rounded 2026 UK figures for fun.</p>'
+              '<p>Spotted a wrong wage or a missing player? Corrections help everyone. A corrections form is coming soon.</p></section>')
+    qas = [("Are the wages on Price of Sport official?", "No. Clubs do not publish salaries, so every figure is a reported estimate from published sources, named on each player page."),
+           ("How is pay per minute calculated?", "Pay so far this season (weekly wage ÷ 7 × days since the season started) divided by the league minutes a player has played."),
+           ("How often is Price of Sport updated?", "Stats refresh from the Fantasy Premier League API several times a day, and wages are updated when new figures are reported.")]
+    return page(assets, path="/about/", title="How Price of Sport works: sources and methodology | Price of Sport",
+                description="Where Price of Sport's wage figures and stats come from, how pay per minute, cost per goal, ratings and value scores are calculated, and their limitations.",
+                body=body + faq_html(qas), current="/about/", jsonld=[faq_ld(qas), crumbs_ld([("Home", "/"), ("About", "/about/")])])
+
+
+# ---------- share cards ----------
+
+def make_cards(data, ranks):
+    if not og.AVAILABLE:
+        print("Pillow or fonts missing: share cards skipped", flush=True)
+        return
+    season, gw, players = data["season"], data["gameweek"], data["players"]
+    C = lambda path, **kw: og.card(OUT / og_path(path).lstrip("/"), **kw)
+    top = max(players, key=lambda p: p["weekly"])
+    C("/", kicker=f"Premier League {season} · golf next", title="What sport really costs",
+      big=f"£{top['weekly']:,}", big_label=f"a week: {top['display']}, the top earner", line="Pay per minute played, per goal and per point. Plus six games.")
+    C("/about/", kicker="Sources and methodology", title="How Price of Sport works", line="Reported wages ÷ official FPL stats, explained.")
+    C("/premier-league/", kicker=f"Premier League {season} · after gameweek {gw}", title="Pay per minute",
+      line="Every player's wage divided by the minutes they actually play.")
+    for p in players:
+        C(f"/premier-league/players/{p['slug']}/", kicker=f"{p['club']} · {POS_WORD[p['pos']]} · {season}", title=f"{p['display']} salary",
+          big=money(p["ppm"]) if p["ppm"] else compact(p["earned"]), big_label="per minute played" if p["ppm"] else "paid without a league minute",
+          line=f"£{p['weekly']:,} a week · {p['minutes']:,} league minutes", tint=CLUB_COLOURS.get(p["team"], "#D62F28"))
+    for team in ranks:
+        squad, earned, minutes = club_stats(players, team)
+        C(f"/premier-league/clubs/{slugify(CLUB_NAMES[team])}/", kicker=f"Premier League {season}", title=f"{CLUB_NAMES[team]} wages",
+          big=money(earned / minutes) if minutes else "", big_label="per minute played",
+          line=f"{compact(sum(p['weekly'] for p in squad))} a week across {len(squad)} tracked players", tint=CLUB_COLOURS.get(team, "#D62F28"))
+    C("/premier-league/wages/", kicker=f"Premier League {season}", title="Premier League wages", big=f"£{top['weekly']:,}",
+      big_label=f"a week: {top['display']}", line="Every player's salary, ranked, with pay per minute played.")
+    mgr = sorted([m for m in (data.get("managers") or []) if m["current"] and m["annual"]], key=lambda m: -m["annual"])
+    if mgr:
+        C("/premier-league/manager-salaries/", kicker=f"Premier League {season}", title="Manager salaries", big=compact(mgr[0]["annual"]),
+          big_label=f"a year: {mgr[0]['name']}", line="Every boss's salary and what they've cost per point won.")
+    C("/premier-league/north-south-divide/", kicker=f"Premier League {season}", title="North v South", line="Who pays more per minute, who gets better value, and every big derby.")
+    gws = data.get("gameweeks") or []
+    for i, g in enumerate(gws):
+        paths = [f"/premier-league/team-of-the-week/gameweek-{g['gw']}/"] + (["/premier-league/team-of-the-week/"] if i == len(gws) - 1 else [])
+        for pth in paths:
+            C(pth, kicker=f"Premier League {season} · gameweek {g['gw']}", title="Team of the week", line="Value XI, Overpaid XI and the best-paid players who didn't play.")
+    games = {"daily": ("Daily challenge", "Five rounds, same for everyone, new every day."), "draft": ("Wage-cap draft", "Build an XI under a £1m-a-week cap."),
+             "guess-the-wage": ("Guess the wage", "Read the stats. Guess the weekly wage."), "imposter": ("Who's the imposter?", "Three earn the same. One is miles off."),
+             "higher-or-lower": ("Higher or lower", "Who's paid more per minute played?"), "what-costs-more": ("What costs more?", "A Haaland goal or a house in Chelsea?")}
+    for slug, (t, l) in games.items():
+        C(f"/premier-league/{slug}/", kicker="Premier League game", title=t, line=l)
 
 
 # ---------- write everything ----------
@@ -781,58 +1039,51 @@ def render(data=None):
     ranks = {t: i + 1 for i, t in enumerate(sorted(per_min, key=lambda t: -per_min[t]))}
 
     OUT.mkdir(exist_ok=True)
-    write(OUT / "index.html", (HERE / "index.html").read_text(encoding="utf-8"))
-    shutil.copyfile(HERE / "data.json", OUT / "data.json.tmp"); (OUT / "data.json.tmp").replace(OUT / "data.json")
-    if (HERE / "game.html").exists():
-        write(OUT / "game" / "index.html", (HERE / "game.html").read_text(encoding="utf-8"))
-    if (HERE / "imposter.html").exists():
-        write(OUT / "imposter" / "index.html", (HERE / "imposter.html").read_text(encoding="utf-8"))
-    if (HERE / "draft.html").exists():
-        write(OUT / "draft" / "index.html", (HERE / "draft.html").read_text(encoding="utf-8"))
-    if (HERE / "guess.html").exists():
-        write(OUT / "guess-the-wage" / "index.html", (HERE / "guess.html").read_text(encoding="utf-8"))
-    if (HERE / "daily.html").exists():
-        write(OUT / "daily" / "index.html", (HERE / "daily.html").read_text(encoding="utf-8"))
-    if (HERE / "costs-more.html").exists():
-        write(OUT / "what-costs-more" / "index.html", (HERE / "costs-more.html").read_text(encoding="utf-8"))
+    PL = OUT / "premier-league"
+    for legacy in LEGACY_DIRS:  # folders from the old flat layout; old URLs now redirect (see server.py)
+        if (OUT / legacy).is_dir():
+            shutil.rmtree(OUT / legacy, ignore_errors=True)
+    if (OUT / "data.json").exists():
+        (OUT / "data.json").unlink()
+    write(PL / "index.html", brand_static((HERE / "index.html").read_text(encoding="utf-8"), "/premier-league/"))
+    PL.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(HERE / "data.json", PL / "data.json.tmp"); (PL / "data.json.tmp").replace(PL / "data.json")
+    write(OUT / "favicon.svg", FAVICON)
+    urls = ["/", "/premier-league/", "/about/"]
+    for src, slug in GAMES:
+        if (HERE / src).exists():
+            write(PL / slug / "index.html", brand_static((HERE / src).read_text(encoding="utf-8"), f"/premier-league/{slug}/"))
+            urls.append(f"/premier-league/{slug}/")
 
-    urls = ["/", "/premier-league-wages/"]
-    write(OUT / "premier-league-wages" / "index.html", render_hub(assets, data, ranks))
+    write(OUT / "index.html", render_home(assets, data, ranks))
+    write(OUT / "about" / "index.html", render_about(assets, data))
+    urls.append("/premier-league/wages/")
+    write(PL / "wages" / "index.html", render_hub(assets, data, ranks))
     for team in ranks:
-        write(OUT / "clubs" / slugify(CLUB_NAMES[team]) / "index.html", render_club(assets, data, team, ranks))
-        urls.append(f"/clubs/{slugify(CLUB_NAMES[team])}/")
+        write(PL / "clubs" / slugify(CLUB_NAMES[team]) / "index.html", render_club(assets, data, team, ranks))
+        urls.append(f"/premier-league/clubs/{slugify(CLUB_NAMES[team])}/")
     live = set()
     for p in players:
-        write(OUT / "players" / p["slug"] / "index.html", render_player(assets, data, p))
-        urls.append(f"/players/{p['slug']}/")
+        write(PL / "players" / p["slug"] / "index.html", render_player(assets, data, p))
+        urls.append(f"/premier-league/players/{p['slug']}/")
         live.add(p["slug"])
-    for old in (OUT / "players").iterdir():  # remove pages for players who have left
+    for old in (PL / "players").iterdir():  # remove pages for players who have left
         if old.is_dir() and old.name not in live:
             shutil.rmtree(old, ignore_errors=True)
-    if (OUT / "game" / "index.html").exists():
-        urls.append("/game/")
-    if (OUT / "what-costs-more" / "index.html").exists():
-        urls.append("/what-costs-more/")
-    if (OUT / "daily" / "index.html").exists():
-        urls.append("/daily/")
-    if (OUT / "guess-the-wage" / "index.html").exists():
-        urls.append("/guess-the-wage/")
-    if (OUT / "draft" / "index.html").exists():
-        urls.append("/draft/")
-    if (OUT / "imposter" / "index.html").exists():
-        urls.append("/imposter/")
     if data.get("managers"):
-        write(OUT / "premier-league-manager-salaries" / "index.html", render_managers(assets, data))
-        urls.append("/premier-league-manager-salaries/")
-    write(OUT / "north-south-divide" / "index.html", render_divide(assets, data))
-    urls.append("/north-south-divide/")
+        write(PL / "manager-salaries" / "index.html", render_managers(assets, data))
+        urls.append("/premier-league/manager-salaries/")
+    write(PL / "north-south-divide" / "index.html", render_divide(assets, data))
+    urls.append("/premier-league/north-south-divide/")
     gws = data.get("gameweeks") or []
     if gws:
-        write(OUT / "team-of-the-week" / "index.html", render_xi(assets, data, gws[-1], latest=True))
-        urls.append("/team-of-the-week/")
+        write(PL / "team-of-the-week" / "index.html", render_xi(assets, data, gws[-1], latest=True))
+        urls.append("/premier-league/team-of-the-week/")
         for g in gws:
-            write(OUT / "team-of-the-week" / f"gameweek-{g['gw']}" / "index.html", render_xi(assets, data, g, latest=False))
-            urls.append(f"/team-of-the-week/gameweek-{g['gw']}/")
+            write(PL / "team-of-the-week" / f"gameweek-{g['gw']}" / "index.html", render_xi(assets, data, g, latest=False))
+            urls.append(f"/premier-league/team-of-the-week/gameweek-{g['gw']}/")
+
+    make_cards(data, ranks)
 
     today = data["built_at"][:10]
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
