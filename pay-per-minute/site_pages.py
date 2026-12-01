@@ -1326,7 +1326,7 @@ def golf_panel():
     g = golf_pages.load()
     if not g or not g["events"]:
         return ""
-    evs = g["events"]
+    evs = g["current"]
     links = "".join(f'<a class="game" href="{ev["path"]}"><h3>{ic("target")}{e(ev["name"])}</h3><p>{e(ev["players"][0]["name"])} won '
                     f'{golf_pages.usd_c(ev["players"][0]["money"])}: {golf_pages.usd(ev["players"][0]["per_shot"])} a shot.</p></a>' for ev in evs)
     return (f'<section class="sport" aria-labelledby="golf-h"><div class="sport-head"><div><span class="label">{evs[0]["year"]} majors</span><h2 id="golf-h">Golf</h2></div>'

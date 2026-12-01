@@ -89,14 +89,22 @@ def caddie_share(place):
     return next(share for top, share in CADDIE if n <= top)
 
 
+ORDER = [("masters",), ("pga-championship",), ("us-open",), ("the-open",)]
+
+
 def load():
     if not GOLF.exists():
         return None
     data = json.loads(GOLF.read_text(encoding="utf-8"))
+    data["events"].sort(key=lambda ev: (ev["year"], [k for k, *_ in ORDER].index(ev["key"]) if ev["key"] in [k for k, *_ in ORDER] else 9))
+    latest_of = {}
+    for ev in data["events"]:
+        latest_of[ev["key"]] = max(latest_of.get(ev["key"], 0), ev["year"])
     for ev in data["events"]:
         ev["slug"] = ev["key"]
         ev["short"] = ev["name"][4:] if ev["name"].startswith("The ") else ev["name"]  # "the 2026 Masters", not "the 2026 The Masters"
-        ev["path"] = f"/golf/{ev['key']}/prize-money/"
+        # The latest year of each major lives at the main URL; earlier years move to /<year>/ beneath it.
+        ev["path"] = f"/golf/{ev['key']}/prize-money/" + ("" if ev["year"] == latest_of[ev["key"]] else f"{ev['year']}/")
         ev["miles_per_round"] = ev["yardage"] * WALK_FACTOR / 1760 if ev["yardage"] else 0
         for p in ev["players"]:
             p["slug"] = S.slugify(p["name"])
@@ -107,19 +115,25 @@ def load():
             p["per_min"] = p["money"] / (len(p["rounds"]) * MIN_PER_ROUND) if p["money"] else 0
             p["to_par"] = p["total"] - ev["par"] * len(p["rounds"]) if ev["par"] else None
     import csv
-    bfile = S.HERE / "golf" / "birdies_2026.csv"
-    birdies = {(r["major"], r["player"]): r for r in csv.DictReader(open(bfile, encoding="utf-8"))} if bfile.exists() else {}
+    birdies = {}
+    for bfile in sorted((S.HERE / "golf").glob("birdies_*.csv")):
+        year = int(bfile.stem.split("_")[1])
+        birdies.update({(year, r["major"], r["player"]): r for r in csv.DictReader(open(bfile, encoding="utf-8"))})
     for ev in data["events"]:
         for p in ev["players"]:
-            b = birdies.get((ev["key"], p["name"]))
+            b = birdies.get((ev["year"], ev["key"], p["name"]))
             if b and p["money"]:
                 p["birdies"] = {"n": int(b["birdies"]), "eagles": int(b["eagles"] or 0), "source": b["source_name"], "url": b["source_url"],
                                 "per": p["money"] / int(b["birdies"])}
+    # Golfer pages show each golfer's most recent year of majors.
     players = {}
-    for ev in data["events"]:
+    for ev in sorted(data["events"], key=lambda ev: -ev["year"]):
         for p in ev["players"]:
-            g = players.setdefault(p["slug"], {"slug": p["slug"], "name": p["name"], "results": []})
-            g["results"].append((ev, p))
+            g = players.setdefault(p["slug"], {"slug": p["slug"], "name": p["name"], "year": ev["year"], "results": []})
+            if g["year"] == ev["year"]:
+                g["results"].append((ev, p))
+    for g in players.values():
+        g["results"].sort(key=lambda r: data["events"].index(r[0]))
     for g in players.values():
         g["money"] = sum(p["money"] for _, p in g["results"])
         g["shots"] = sum(p["total"] for _, p in g["results"])
@@ -128,6 +142,8 @@ def load():
         g["miles"] = sum(ev["miles_per_round"] * len(p["rounds"]) for ev, p in g["results"])
         g["per_shot"] = g["money"] / g["shots"] if g["shots"] else 0
     data["players"] = players
+    data["year"] = max(ev["year"] for ev in data["events"])
+    data["current"] = [ev for ev in data["events"] if ev["year"] == data["year"]]
     return data
 
 
@@ -147,6 +163,10 @@ def shot_prices(ev):
         if strokes > 0 and a["money"] > b["money"]:
             out.append({"a": a, "b": b, "strokes": strokes, "worth": (a["money"] - b["money"]) / strokes})
     return out
+
+
+def current_players(data):
+    return [g for g in data["players"].values() if g["year"] == data["year"]]
 
 
 def glink(p):
@@ -372,15 +392,16 @@ def render_golfer(assets, data, g):
 # ---------- golf hub ----------
 
 def render_hub(assets, data):
-    evs = data["events"]
-    year = max(ev["year"] for ev in evs)
-    top = sorted((g for g in data["players"].values() if g["money"]), key=lambda g: -g["money"])
+    evs = data["current"]
+    year = data["year"]
+    top = sorted((g for g in current_players(data) if g["money"]), key=lambda g: -g["money"])
     dearest = max((p for ev in evs for p in ev["players"]), key=lambda p: p["per_shot"])
     dearest_ev = next(ev for ev in evs if dearest in ev["players"])
     gaps = sorted(((ev, x) for ev in evs for x in shot_prices(ev)), key=lambda t: -t[1]["worth"])
     gap_ev, gap = gaps[0]
-    answer = (f"Across the four {year} majors, the most expensive shots belonged to {glink(dearest)}: <strong>{usd(dearest['per_shot'])} a shot</strong> "
-              f"winning the {e(dearest_ev['name'])}. The most valuable single stroke came at the {e(gap_ev['name'])}, where one shot between "
+    scope = (f"At the {year} {evs[0]['short']}" if len(evs) == 1 else f"Across the {'four' if len(evs) == 4 else len(evs)} {year} majors{' so far' if len(evs) < 4 else ''}")
+    answer = (f"{scope}, the most expensive shots belonged to {glink(dearest)}: <strong>{usd(dearest['per_shot'])} a shot</strong> "
+              f"winning the {e(dearest_ev['short'])}. The most valuable single stroke came at the {e(gap_ev['short'])}, where one shot between "
               f"{e(gap['a']['place'])} and {e(gap['b']['place'])} was worth <strong>{usd(gap['worth'])}</strong>.")
     cards = "".join(
         f'<a class="game" href="{ev["path"]}"><h3>{ic("trophy")}{e(ev["name"])} {ev["year"]}</h3>'
@@ -407,6 +428,9 @@ def render_hub(assets, data):
               f'<a class="game" href="/golf/daily/"><h3>{ic("calendar")}Golf daily challenge</h3><p>Five rounds, new every day. Who earned more?</p></a>'
               f'<a class="game" href="/golf/higher-or-lower/"><h3>{ic("shuffle")}Golf higher or lower</h3><p>Who earned more per shot? Keep the streak going.</p></a></div>'
             + f'<section><h2>{ic("trophy", "h-ic")}Top earners across the {year} majors</h2>{table}</section>'
+            + (f'<section><h2>{ic("calendar", "h-ic")}Earlier years</h2><div class="chips">'
+               + "".join(f'<a href="{ev["path"]}">{ic("trophy")}{e(ev["name"])} {ev["year"]}</a>' for ev in data["events"] if ev["year"] != year)
+               + "</div></section>" if any(ev["year"] != year for ev in data["events"]) else "")
             + S.faq_html(qas)
             + f"<p class='source'>{ic('note')} Scores and payouts from each major's published final leaderboard. {RATE_NOTE}</p>")
     ld = [S.itemlist_ld(f"Golf majors prize money {year}", [(f"{ev['name']} prize money {ev['year']}", ev["path"]) for ev in evs]),
@@ -570,7 +594,7 @@ GAME_JS = """
 
 def render_game(assets, data):
     pool = [{"n": g["name"], "s": g["slug"], "v": round(g["per_shot"], 2),
-             "e": ", ".join(f"{p['place']} {ev['name']}" for ev, p in g["results"])} for g in data["players"].values() if g["money"]]
+             "e": ", ".join(f"{p['place']} {ev['name']}" for ev, p in g["results"])} for g in current_players(data) if g["money"]]
     crumbs = golf_crumbs(("Higher or lower", "/golf/higher-or-lower/"))
     qas = [("How does golf higher or lower work?",
             "You see one golfer's prize money per shot from the majors. Guess whether the next golfer earned more or less per shot. Keep going for a streak."),
@@ -596,7 +620,7 @@ def render_versus(assets, data):
     if not pl:
         return None
     golfers = []
-    for g in data["players"].values():
+    for g in current_players(data):
         if g["money"]:
             gpm = g["money"] / USD_PER_GBP / (g["rounds"] * MIN_PER_ROUND)
             golfers.append((g, gpm, min(pl, key=lambda p: abs(p["ppm"] - gpm))))
@@ -638,7 +662,7 @@ def render_versus(assets, data):
 
 def render_caddies(assets, data):
     rows = []
-    for g in data["players"].values():
+    for g in current_players(data):
         if g["money"]:
             cut = sum(p["money"] * caddie_share(p["place"]) for _, p in g["results"])
             rows.append((g, cut, cut / g["shots"]))
@@ -729,7 +753,7 @@ DAILY_JS = """
 def render_daily(assets, data):
     pool = [{"n": g["name"], "slug": g["slug"], "e": ", ".join(f"{p['place']} {ev['short']}" for ev, p in g["results"]),
              "s": round(g["per_shot"], 2), "h": round(g["money"] / g["holes"], 2), "t": g["money"]}
-            for g in data["players"].values() if g["money"]]
+            for g in current_players(data) if g["money"]]
     js = DAILY_JS.replace("p.s}/", "p.slug}/")
     crumbs = golf_crumbs(("Golf daily", "/golf/daily/"))
     css = GAME_CSS + ".hol button.card { text-align: left; cursor: pointer; font: inherit; color: inherit; } .hol button.card:disabled { cursor: default; }"
