@@ -1366,9 +1366,9 @@ def render_home(assets, data, ranks):
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Price of Sport", "url": SITE_URL + "/",
            "description": "What sport really costs: Premier League wages per minute played, per goal and per point."},
           {"@context": "https://schema.org", "@type": "Organization", "name": "Price of Sport", "url": SITE_URL + "/", "logo": SITE_URL + "/favicon.svg"}]
-    title = "Price of Sport: what footballers are paid per minute"
-    desc = (f"What sport really costs. Every Premier League player's wage per minute played, per goal and per point in {season}, "
-            f"plus manager salaries, team of the week and games.")
+    title = "Price of Sport: what footballers and golfers really earn"
+    desc = (f"What sport really costs: every Premier League player's wage per minute played and per goal in {season}, "
+            f"and golf's prize money per shot at the majors. Plus games.")
     # Links from before the move under /premier-league/ (e.g. /#players) carry the view in the hash, which never reaches the server.
     shim = ("<script>(function(){var h=location.hash.slice(1);"
             "if(['players','value','actions','clubs','managers','divide','xi','team','bench','you'].indexOf(h)>-1)"

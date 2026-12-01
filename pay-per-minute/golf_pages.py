@@ -234,7 +234,8 @@ def render_event(assets, data, ev):
     prices = shot_prices(ev)
     top_gap = prices[0] if prices else None
     paid = sum(p["money"] for p in ps)
-    title_name = f"{ev['name']} prize money {ev['year']}"
+    search_name = {"us-open": "US Open golf", "the-open": "The Open"}.get(ev["key"], ev["short"])
+    title_name = f"{search_name} prize money {ev['year']}"
     answer = (f"The {e(ev['year'])} {e(ev['short'])} paid <strong>{usd(paid)}</strong> to the {len(pros)} professionals who made the cut. "
               f"{glink(win)} won <strong>{usd(win['money'])}</strong> (about {gbp_of(win['money'])}) for {win['total']} shots: "
               f"<strong>{usd(win['per_shot'])} a shot</strong>, or {usd(win['per_hole'])} for every hole he played.")
@@ -287,7 +288,9 @@ def render_event(assets, data, ev):
                       f"{usd(PIMENTO)}. {e(win['name'])}'s winnings would buy <strong>{win['money'] / PIMENTO:,.0f}</strong> of them, and each of his shots was worth "
                       f"<strong>{win['per_shot'] / PIMENTO:,.0f} sandwiches</strong>. Last place, {e(pros[-1]['name'])}, still earned {pros[-1]['per_shot'] / PIMENTO:,.0f} "
                       "sandwiches a shot.</p></section>")
-    qas = [(f"How much did the winner of the {ev['year']} {ev['short']} get?",
+    qas = [(f"How much does the {ev['short']} winner get?",
+            f"In {ev['year']} the winner, {e(win['name'])}, took {usd(win['money'])} of a {usd(ev['purse'])} purse, about {gbp_of(win['money'])}."),
+           (f"How much did the winner of the {ev['year']} {ev['short']} get?",
             f"{e(win['name'])} won {usd(win['money'])} (about {gbp_of(win['money'])}), which works out at {usd(win['per_shot'])} for each of his {win['total']} shots."),
            (f"What was the total prize money at the {ev['year']} {ev['short']}?",
             f"The advertised purse was {usd(ev['purse'])}. The payouts to players who made the cut listed here add up to {usd(paid)}."),
@@ -306,10 +309,14 @@ def render_event(assets, data, ev):
             + price_html + birdie_html(ev) + sunday_html(ev) + course + cost_html + S.faq_html(qas)
             + f'<section><h2>{ic("trophy", "h-ic")}The other majors</h2><div class="chips">{others}</div></section>'
             + f"<p class='source'>{ic('note')} Scores and payouts: <a href='{e(ev['source'])}' rel='nofollow noopener'>published final leaderboard</a>. {RATE_NOTE}</p>")
-    title = S.with_brand(f"{ev['name']} prize money {ev['year']}: every payout per shot")
+    title = S.with_brand(f"{search_name} prize money {ev['year']}: every payout per shot")
     desc = (f"{ev['name']} {ev['year']} prize money: {win['name']} won {usd(win['money'])}, {usd(win['per_shot'])} a shot. "
             f"Every player's payout per shot and per hole, and what one shot was worth.")
-    ld = [S.itemlist_ld(title_name, [(p["name"], f"/golf/players/{p['slug']}/") for p in ps[:20]]), S.faq_ld(qas), S.crumbs_ld(crumbs)]
+    event_ld = {"@context": "https://schema.org", "@type": "SportsEvent", "name": f"{ev['year']} {ev['short']}", "sport": "Golf",
+                "endDate": end_date(ev), "eventStatus": "https://schema.org/EventScheduled",
+                "location": {"@type": "Place", "name": ev["course"], "address": ev["location"]},
+                "competitor": [{"@type": "Person", "name": p["name"]} for p in ps[:10]], "url": S.SITE_URL + ev["path"]}
+    ld = [event_ld, S.itemlist_ld(title_name, [(p["name"], f"/golf/players/{p['slug']}/") for p in ps[:20]]), S.faq_ld(qas), S.crumbs_ld(crumbs)]
     return S.page(assets, path=ev["path"], title=title, description=desc, body=body, current="/golf/", jsonld=ld)
 
 
@@ -470,7 +477,8 @@ def render_money_list(assets, data, rows):
                 "DP World Tour": "Official money in euros for the Race to Dubai's top 10, ordered by money; bonuses from the season-end pool are in US dollars.",
                 "PGA Tour": "Official money. Places 11 to 25 come from mid-October earnings tables that match the final rounded totals."}[tour]
         srcs = sorted({(r["source_name"], r["source_url"]) for r in rs})
-        sections.append(f'<section><h2>{ic("trophy", "h-ic")}{e(tour)} money list 2026</h2>'
+        heading = "Race to Dubai prize money 2026 (DP World Tour)" if tour == "DP World Tour" else f"{tour} money list 2026"
+        sections.append(f'<section><h2>{ic("trophy", "h-ic")}{e(heading)}</h2>'
                         "<div class='tscroll'><table class='wtable'><thead><tr><th class='n'>#</th><th>Player</th><th class='n'>Prize money</th>"
                         "<th class='n opt'>Bonus</th><th class='n opt'>Events</th><th class='n'>Per event</th></tr></thead>"
                         f"<tbody>{body}</tbody></table></div><p class='source'>{e(note)} Sources: "
@@ -493,7 +501,7 @@ def render_money_list(assets, data, rows):
             + '<header class="ph"><div class="meta"><span>Golf</span><span>2026 season</span></div>'
             + f"<h1>Golf money list 2026</h1><p class='answer'>{answer}</p></header>" + "".join(sections) + S.faq_html(qas)
             + f"<p class='source'>{ic('note')} {RATE_NOTE}</p>")
-    return S.page(assets, path="/golf/money-list/", title=S.with_brand("Golf money list 2026: PGA Tour, LIV and DP World Tour"),
+    return S.page(assets, path="/golf/money-list/", title=S.with_brand("Golf money list 2026: PGA Tour, Race to Dubai, LIV"),
                   description="2026 golf prize money: the PGA Tour, LIV Golf and DP World Tour money lists, with prize money per event where it's known.",
                   body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
 
@@ -521,18 +529,21 @@ def render_liv(assets, data, fees, season):
     answer = (f"The biggest reported LIV Golf signing fee was {gname(data, top[0]['player'])}'s, at more than <strong>{usd_c(top[1])}</strong>. "
               f"Spread over his {top[0]['seasons']} LIV seasons, that's about <strong>{usd_c(top[2])} a season</strong>, or {usd(top[3])} for every day since he signed. "
               "LIV announced on 5 November 2026 that it was shutting down.")
-    qas = [("How much did LIV Golf pay its players to join?",
+    rahm = next((r for r in rows if r[0]["player"] == "Jon Rahm"), None)
+    qas = ([("How much was Jon Rahm's LIV contract?",
+             f"Reported at more than {usd_c(rahm[1])} when he joined in December 2023 (other reports go up to $600m), about {usd_c(rahm[2])} a season. "
+             "LIV announced in November 2026 that it was shutting down.")] if rahm else []) + [("How much did LIV Golf pay its players to join?",
             "Upfront fees were never published. Press reports put the biggest at $100m to $300m or more; every figure here is a reported estimate, with its source."),
            ("Is LIV Golf still going?", "No. LIV Golf announced on 5 November 2026 that it was shutting down (reported by CBS News)."),
            ("How is 'per day' worked out?", "The reported fee divided by the days from the month he signed to 30 November 2026, or to when he left LIV.")]
     crumbs = golf_crumbs(("LIV signing fees", "/golf/liv-signing-fees/"))
     body = (S.crumbs_html(crumbs)
             + '<header class="ph"><div class="meta"><span>Golf</span><span>LIV Golf 2022 to 2026</span></div>'
-            + f"<h1>LIV Golf signing fees: the cost per season and per day</h1><p class='answer'>{answer}</p></header>"
+            + f"<h1>LIV Golf contracts: what every signing fee cost per season and per day</h1><p class='answer'>{answer}</p></header>"
             + f'<section><h2>{ic("wallet", "h-ic")}Reported signing fees</h2>{table}</section>'
             + f'<section><h2>{ic("note", "h-ic")}Where each figure comes from</h2><div class="facts"><ul class="facts">{notes}</ul></div></section>'
             + S.faq_html(qas))
-    return S.page(assets, path="/golf/liv-signing-fees/", title=S.with_brand("LIV Golf signing fees: cost per season and per day"),
+    return S.page(assets, path="/golf/liv-signing-fees/", title=S.with_brand("LIV Golf contracts: Rahm, Mickelson and every fee"),
                   description="LIV Golf's reported signing fees, from Rahm's $300m+ to Mickelson's $200m, worked out per season and per day, next to what each won on LIV in 2026.",
                   body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
 
@@ -676,7 +687,7 @@ def render_caddies(assets, data):
     year = top[0]["results"][0][0]["year"]
     answer = (f"Carrying {glink(top[0])}'s bag was the best-paid job in golf's {year} majors: an estimated <strong>{usd(top[1])}</strong> at the customary "
               f"caddie's share, or <strong>{usd(top[2])} for every shot</strong> he carried the clubs for. Caddies usually also get a weekly fee and expenses, not counted here.")
-    qas = [("How much do caddies get paid?",
+    qas = [("How much do caddies make?",
             "Typically a weekly fee plus a share of prize money: about 10% of a win, 7% of a top-10 finish and 5% otherwise. Deals are private and vary."),
            (f"Which caddie earned the most at the {year} majors?",
             f"{e(top[0]['name'])}'s, with an estimated {usd(top[1])} from the four majors.")]
@@ -686,7 +697,7 @@ def render_caddies(assets, data):
             + f"<h1>The caddie leaderboard</h1><p class='answer'>{answer}</p></header>"
             + f'<section><h2>{ic("briefcase", "h-ic")}Best-paid bags at the {year} majors</h2>{table}<p class="source">{e(ASSUMPTIONS)}</p></section>'
             + S.faq_html(qas))
-    return S.page(assets, path="/golf/caddies/", title=S.with_brand(f"How much do caddies earn? The {year} majors"),
+    return S.page(assets, path="/golf/caddies/", title=S.with_brand(f"How much do caddies make? The {year} majors"),
                   description=f"Estimated caddie earnings at golf's {year} majors: {top[0]['name']}'s caddie made about {usd_c(top[1])}, {usd(top[2])} per shot carried.",
                   body=body, current="/golf/", jsonld=[S.faq_ld(qas), S.crumbs_ld(crumbs)])
 
@@ -759,7 +770,7 @@ def render_daily(assets, data):
     css = GAME_CSS + ".hol button.card { text-align: left; cursor: pointer; font: inherit; color: inherit; } .hol button.card:disabled { cursor: default; }"
     body = (S.crumbs_html(crumbs)
             + '<header class="ph"><div class="meta"><span>Golf</span><span>Daily game</span><span>New every day</span></div>'
-            + "<h1>Golf daily challenge</h1><p class='answer'>Five rounds, the same for everyone today. Who earned more at golf's majors?</p></header>"
+            + "<h1>Daily golf quiz</h1><p class='answer'>Five rounds, the same for everyone today. Who earned more at golf's majors?</p></header>"
             + f"<style>{css}</style><div id='play'><p class='hol-score' id='q'></p><div class='hol'><button class='card' id='a' type='button'></button>"
               "<button class='card' id='b' type='button'></button></div><p class='hol-msg' id='msg' role='status'></p>"
               "<div class='hol-actions'><button id='next' type='button' hidden>Next</button></div></div>"
@@ -767,7 +778,7 @@ def render_daily(assets, data):
               "<p class='hol-msg' id='copied' role='status'></p><h3 class='label'>See their prize money</h3><div class='seen-chips' id='players'></div></div>"
             + f'<script type="application/json" id="golf-data">{json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")}</script>'
             + f"<script>{js}</script>")
-    return S.page(assets, path="/golf/daily/", title=S.with_brand("Golf daily challenge: who earned more?"),
+    return S.page(assets, path="/golf/daily/", title=S.with_brand("Golf quiz: the daily prize money challenge"),
                   description="A free daily golf game: five rounds comparing what players earned per shot, per hole and in total at the majors. New every day.",
                   body=body, current="/golf/", jsonld=[S.crumbs_ld(crumbs)])
 
