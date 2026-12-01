@@ -153,6 +153,36 @@ def golf_crumbs(*extra):
     return [("Home", "/"), ("Golf", "/golf/")] + list(extra)
 
 
+def eagle_txt(t):
+    return f" + {t['eagles']} eagle{'s' if t['eagles'] > 1 else ''}" if t["eagles"] else ""
+
+
+def sunday_html(ev):
+    """Final-round birdies for the leaders, and what each shot saved was worth at their finishing spot."""
+    cards = [p for p in ev["players"] if p.get("final_round") and p["money"]]
+    if not cards:
+        return ""
+    worth = {x["a"]["total"]: x["worth"] for x in shot_prices(ev)}
+    rows, best = [], None
+    for p in cards:
+        t = p["final_round"]
+        w = worth.get(p["total"], 0)
+        gained = (t["birdies"] + 2 * t["eagles"]) * w
+        rows.append(f"<tr><td>{glink(p)}</td><td class='n'>{t['birdies']}{eagle_txt(t)}</td>"
+                    f"<td class='n opt'>{t['bogeys'] + t['doubles'] + t.get('worse', 0)}</td><td class='n'>{p['rounds'][3]}</td>"
+                    f"<td class='n ppm'>{usd(w) if w else '–'}</td></tr>")
+        if w and (best is None or w > best[1]):
+            best = (p, w)
+    lede = ("How the leaders played the last 18 holes, and what one shot was worth at the score each finished on: "
+            "every birdie on Sunday was worth about that much in prize money.")
+    if best:
+        lede += f" The most valuable Sunday birdies belonged to {e(best[0]['name'])}: about <strong>{usd(best[1])}</strong> each."
+    return (f'<section><h2>{ic("star", "h-ic")}Sunday\'s birdies: what each one was worth</h2><p class="lede">{lede}</p>'
+            "<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='n'>Birdies</th><th class='n opt'>Bogeys+</th>"
+            f"<th class='n'>Round</th><th class='n'>One shot worth</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
+            "<p class='source'>From the published final-round scorecard (leaders only). Cumulative scores were checked against each round total.</p></section>")
+
+
 # ---------- a major's prize money page ----------
 
 def render_event(assets, data, ev):
@@ -229,7 +259,7 @@ def render_event(assets, data, ev):
             + f'<header class="ph"><div class="meta"><span>Golf</span><span>{e(ev["dates"])}</span><span>{e(ev["course"])}</span></div>'
             + f"<h1>{e(title_name)}</h1><p class='answer'>{answer}</p></header>" + tiles
             + f'<section><h2>{ic("list", "h-ic")}Every payout, per shot and per hole</h2>{table}</section>'
-            + price_html + course + cost_html + S.faq_html(qas)
+            + price_html + sunday_html(ev) + course + cost_html + S.faq_html(qas)
             + f'<section><h2>{ic("trophy", "h-ic")}The other majors</h2><div class="chips">{others}</div></section>'
             + f"<p class='source'>{ic('note')} Scores and payouts: <a href='{e(ev['source'])}' rel='nofollow noopener'>published final leaderboard</a>. {RATE_NOTE}</p>")
     title = S.with_brand(f"{ev['name']} prize money {ev['year']}: every payout per shot")

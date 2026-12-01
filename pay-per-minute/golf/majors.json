@@ -25,7 +25,15 @@
       71
      ],
      "total": 276,
-     "money": 4500000
+     "money": 4500000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 5,
+      "pars": 10,
+      "bogeys": 2,
+      "doubles": 1,
+      "worse": 0
+     }
     },
     {
      "place": "2",
@@ -40,7 +48,15 @@
       68
      ],
      "total": 277,
-     "money": 2430000
+     "money": 2430000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 4,
+      "pars": 14,
+      "bogeys": 0,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T3",
@@ -55,7 +71,15 @@
       66
      ],
      "total": 278,
-     "money": 1080000
+     "money": 1080000,
+     "final_round": {
+      "eagles": 1,
+      "birdies": 6,
+      "pars": 9,
+      "bogeys": 2,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T3",
@@ -70,7 +94,15 @@
       68
      ],
      "total": 278,
-     "money": 1080000
+     "money": 1080000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 5,
+      "pars": 12,
+      "bogeys": 1,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T3",
@@ -85,7 +117,15 @@
       70
      ],
      "total": 278,
-     "money": 1080000
+     "money": 1080000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 6,
+      "pars": 8,
+      "bogeys": 4,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T3",
@@ -100,7 +140,15 @@
       73
      ],
      "total": 278,
-     "money": 1080000
+     "money": 1080000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 13,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T7",
@@ -115,7 +163,15 @@
       73
      ],
      "total": 279,
-     "money": 725625
+     "money": 725625,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 4,
+      "pars": 10,
+      "bogeys": 3,
+      "doubles": 1,
+      "worse": 0
+     }
     },
     {
      "place": "T7",
@@ -205,7 +261,15 @@
       75
      ],
      "total": 283,
-     "money": 427500
+     "money": 427500,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 0,
+      "pars": 16,
+      "bogeys": 1,
+      "doubles": 1,
+      "worse": 0
+     }
     },
     {
      "place": "T12",
@@ -475,7 +539,15 @@
       80
      ],
      "total": 287,
-     "money": 146250
+     "money": 146250,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 3,
+      "pars": 7,
+      "bogeys": 5,
+      "doubles": 3,
+      "worse": 0
+     }
     },
     {
      "place": "T30",
@@ -849,7 +921,15 @@
       65
      ],
      "total": 271,
-     "money": 3690000
+     "money": 3690000,
+     "final_round": {
+      "eagles": 1,
+      "birdies": 6,
+      "pars": 8,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T2",
@@ -864,7 +944,15 @@
       68
      ],
      "total": 274,
-     "money": 1804000
+     "money": 1804000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 4,
+      "pars": 12,
+      "bogeys": 2,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T2",
@@ -879,7 +967,15 @@
       70
      ],
      "total": 274,
-     "money": 1804000
+     "money": 1804000,
+     "final_round": {
+      "eagles": 1,
+      "birdies": 2,
+      "pars": 12,
+      "bogeys": 2,
+      "doubles": 1,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -894,7 +990,15 @@
       69
      ],
      "total": 275,
-     "money": 843866
+     "money": 843866,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 5,
+      "pars": 9,
+      "bogeys": 4,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -909,7 +1013,15 @@
       69
      ],
      "total": 275,
-     "money": 843866
+     "money": 843866,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 4,
+      "pars": 11,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -924,7 +1036,15 @@
       65
      ],
      "total": 275,
-     "money": 843866
+     "money": 843866,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 6,
+      "pars": 11,
+      "bogeys": 1,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T7",
@@ -939,7 +1059,15 @@
       69
      ],
      "total": 276,
-     "money": 637050
+     "money": 637050,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 15,
+      "bogeys": 1,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T7",
@@ -954,7 +1082,15 @@
       69
      ],
      "total": 276,
-     "money": 637050
+     "money": 637050,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 3,
+      "pars": 13,
+      "bogeys": 2,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T7",
@@ -969,7 +1105,15 @@
       68
      ],
      "total": 276,
-     "money": 637050
+     "money": 637050,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 3,
+      "pars": 14,
+      "bogeys": 1,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T10",
@@ -999,7 +1143,15 @@
       63
      ],
      "total": 277,
-     "money": 496707
+     "money": 496707,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 7,
+      "pars": 11,
+      "bogeys": 0,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T10",
@@ -1014,7 +1166,15 @@
       70
      ],
      "total": 277,
-     "money": 496707
+     "money": 496707,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 4,
+      "pars": 10,
+      "bogeys": 4,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T10",
@@ -1149,7 +1309,15 @@
       72
      ],
      "total": 279,
-     "money": 364762
+     "money": 364762,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 3,
+      "pars": 11,
+      "bogeys": 3,
+      "doubles": 1,
+      "worse": 0
+     }
     },
     {
      "place": "T14",
@@ -1314,7 +1482,15 @@
       74
      ],
      "total": 280,
-     "money": 125523
+     "money": 125523,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 10,
+      "bogeys": 6,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T26",
@@ -2078,7 +2254,15 @@
       73
      ],
      "total": 276,
-     "money": 4500000
+     "money": 4500000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 11,
+      "bogeys": 5,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "2",
@@ -2093,7 +2277,15 @@
       67
      ],
      "total": 277,
-     "money": 2430000
+     "money": 2430000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 5,
+      "pars": 11,
+      "bogeys": 2,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "3",
@@ -2108,7 +2300,15 @@
       70
      ],
      "total": 279,
-     "money": 1532530
+     "money": 1532530,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 4,
+      "pars": 10,
+      "bogeys": 4,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -2123,7 +2323,15 @@
       70
      ],
      "total": 280,
-     "money": 920882
+     "money": 920882,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 14,
+      "bogeys": 2,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -2138,7 +2346,15 @@
       67
      ],
      "total": 280,
-     "money": 920882
+     "money": 920882,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 6,
+      "pars": 9,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -2153,7 +2369,15 @@
       71
      ],
      "total": 280,
-     "money": 920882
+     "money": 920882,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 13,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T7",
@@ -3172,7 +3396,15 @@
       68
      ],
      "total": 270,
-     "money": 3200000
+     "money": 3200000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 5,
+      "pars": 10,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "2",
@@ -3187,7 +3419,15 @@
       64
      ],
      "total": 271,
-     "money": 1842000
+     "money": 1842000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 7,
+      "pars": 10,
+      "bogeys": 1,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "3",
@@ -3202,7 +3442,15 @@
       72
      ],
      "total": 272,
-     "money": 1181000
+     "money": 1181000,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 1,
+      "pars": 14,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -3217,7 +3465,15 @@
       68
      ],
      "total": 273,
-     "money": 827500
+     "money": 827500,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 5,
+      "pars": 10,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T4",
@@ -3232,7 +3488,15 @@
       67
      ],
      "total": 273,
-     "money": 827500
+     "money": 827500,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 6,
+      "pars": 9,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T6",
@@ -3247,7 +3511,15 @@
       71
      ],
      "total": 274,
-     "money": 550883
+     "money": 550883,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 3,
+      "pars": 11,
+      "bogeys": 4,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T6",
@@ -3292,7 +3564,15 @@
       71
      ],
      "total": 275,
-     "money": 336380
+     "money": 336380,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 13,
+      "bogeys": 3,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T9",
@@ -3307,7 +3587,15 @@
       72
      ],
      "total": 275,
-     "money": 336380
+     "money": 336380,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 0,
+      "pars": 16,
+      "bogeys": 2,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T9",
@@ -3382,7 +3670,15 @@
       72
      ],
      "total": 276,
-     "money": 234325
+     "money": 234325,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 2,
+      "pars": 14,
+      "bogeys": 1,
+      "doubles": 0,
+      "worse": 1
+     }
     },
     {
      "place": "T14",
@@ -3742,7 +4038,15 @@
       74
      ],
      "total": 278,
-     "money": 102817
+     "money": 102817,
+     "final_round": {
+      "eagles": 0,
+      "birdies": 1,
+      "pars": 12,
+      "bogeys": 5,
+      "doubles": 0,
+      "worse": 0
+     }
     },
     {
      "place": "T40",

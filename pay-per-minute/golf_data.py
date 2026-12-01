@@ -7,7 +7,7 @@ turn cites the tournament's own results. Facts only (scores, places, payouts); e
 Run by hand after each major:  python3 golf_data.py 2026
 The output is committed, so the live site never needs to reach Wikipedia.
 """
-import json, pathlib, re, sys, time, urllib.parse, urllib.request
+import json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "golf" / "majors.json"
@@ -24,8 +24,14 @@ MAJORS = [  # (key, short name, Wikipedia title pattern)
 def fetch(title):
     url = "https://en.wikipedia.org/w/index.php?" + urllib.parse.urlencode({"title": title, "action": "raw"})
     req = urllib.request.Request(url, headers={"User-Agent": "PriceOfSport/1.0 (golf prize money pages)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8")
+    for attempt in range(5):  # Wikipedia rate-limits bursts: back off and retry
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == 4:
+                raise
+            time.sleep(15 * (attempt + 1))
 
 
 def infobox(text, field):
@@ -88,12 +94,55 @@ def leaderboard(text):
     return rows
 
 
+def to_par_num(cell):
+    t = plain(re.sub(r'style="[^"]*"\s*\|', "", cell)).replace("−", "-").replace("–", "-").strip()
+    if t.upper() == "E":
+        return 0
+    m = re.match(r"^([+-]?\d+)$", t)
+    return int(m.group(1)) if m else None
+
+
+def final_round_cards(text, rows, par_total_54):
+    """Hole-by-hole final-round results for the players in the published scorecard (usually the leaders).
+
+    The table gives cumulative scores to par after each hole, so each hole's result is the change from the hole before;
+    the starting point is the player's score to par after three rounds.
+    """
+    m = re.search(r"=+\s*Scorecard\s*=+", text)
+    if not m:
+        return {}
+    i = m.end()
+    block = text[i:text.find("|}", i)]
+    pars = None
+    out = {}
+    for line in block.splitlines():
+        cells = [c.strip() for c in line.lstrip("|").split("||")]
+        if cells and cells[0].startswith("Par"):
+            pars = [int(c) for c in cells[1:19] if c.strip().isdigit()]
+            continue
+        if not pars or "flagicon" not in line:
+            continue
+        surname = plain(re.sub(r"align=left\|", "", cells[0])).strip()
+        row = next((r for r in rows if r["name"].split()[-1] == surname or r["name"].endswith(surname)), None)
+        vals = [to_par_num(c) for c in cells[1:19]]
+        if row is None or None in vals or len(vals) != 18:
+            continue
+        prev = sum(row["rounds"][:3]) - par_total_54
+        tally = {"eagles": 0, "birdies": 0, "pars": 0, "bogeys": 0, "doubles": 0, "worse": 0}
+        for v in vals:
+            d = v - prev
+            prev = v
+            tally["eagles" if d <= -2 else "birdies" if d == -1 else "pars" if d == 0 else "bogeys" if d == 1 else "doubles" if d == 2 else "worse"] += 1
+        out[row["name"]] = tally
+    return out
+
+
 def build(year):
     events = []
     for key, short, pattern in MAJORS:
         title = pattern.format(y=year)
         text = fetch(title)
-        time.sleep(1)
+        time.sleep(5)
         rows = leaderboard(text)
         if not rows:
             print(f"{title}: no leaderboard found, skipped")
@@ -108,6 +157,10 @@ def build(year):
             "players": rows,
         })
         events[-1].update(OVERRIDES.get((key, year), {}))
+        ev = events[-1]
+        if ev["par"]:
+            for name, tally in final_round_cards(text, rows, ev["par"] * 3).items():
+                next(r for r in rows if r["name"] == name)["final_round"] = tally
         paid = sum(r["money"] for r in rows)
         print(f"{short} {year}: {len(rows)} finishers, ${paid:,} of ${events[-1]['purse']:,} purse listed, par {events[-1]['par']}, {events[-1]['yardage']} yd")
     return events
