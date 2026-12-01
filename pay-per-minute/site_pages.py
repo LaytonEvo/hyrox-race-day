@@ -290,6 +290,8 @@ def html_unescape(t):
 
 def brand_static(html, current):
     """Give a hand-written page (the app and the games) the shared nav, favicon and brand."""
+    # The source files carry a noindex for their raw copies (e.g. on GitHub Pages); the built pages must not.
+    html = html.replace('<meta name="robots" content="noindex" data-source-copy>\n', "")
     html = re.sub(r'<nav class="topnav".*?</nav>', lambda m: nav_html(current), html, count=1, flags=re.S)
     html = html.replace("</style>", NAV_CSS + "</style>", 1)
     title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
