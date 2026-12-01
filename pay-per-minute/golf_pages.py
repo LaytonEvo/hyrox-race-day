@@ -106,6 +106,15 @@ def load():
             p["per_round"] = p["money"] / len(p["rounds"]) if p["money"] else 0
             p["per_min"] = p["money"] / (len(p["rounds"]) * MIN_PER_ROUND) if p["money"] else 0
             p["to_par"] = p["total"] - ev["par"] * len(p["rounds"]) if ev["par"] else None
+    import csv
+    bfile = S.HERE / "golf" / "birdies_2026.csv"
+    birdies = {(r["major"], r["player"]): r for r in csv.DictReader(open(bfile, encoding="utf-8"))} if bfile.exists() else {}
+    for ev in data["events"]:
+        for p in ev["players"]:
+            b = birdies.get((ev["key"], p["name"]))
+            if b and p["money"]:
+                p["birdies"] = {"n": int(b["birdies"]), "eagles": int(b["eagles"] or 0), "source": b["source_name"], "url": b["source_url"],
+                                "per": p["money"] / int(b["birdies"])}
     players = {}
     for ev in data["events"]:
         for p in ev["players"]:
@@ -153,6 +162,19 @@ def golf_crumbs(*extra):
     return [("Home", "/"), ("Golf", "/golf/")] + list(extra)
 
 
+def birdie_html(ev):
+    ps = [p for p in ev["players"] if p.get("birdies")]
+    if not ps:
+        return ""
+    rows = "".join(f"<tr><td>{glink(p)}</td><td>{e(p['place'])}</td><td class='n'>{p['birdies']['n']}</td><td class='n'>{usd(p['money'])}</td>"
+                   f"<td class='n ppm'>{usd(p['birdies']['per'])}</td></tr>" for p in ps)
+    srcs = sorted({(p["birdies"]["source"], p["birdies"]["url"]) for p in ps})
+    return (f'<section><h2>{ic("star", "h-ic")}Cost per birdie</h2><p class="lede">Prize money divided by birdies made over all four rounds, for the players whose totals have been published.</p>'
+            "<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th>Pos</th><th class='n'>Birdies</th><th class='n'>Prize money</th><th class='n'>Per birdie</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table></div><p class='source'>Birdie counts: "
+            + " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(n)}</a>' for n, u in srcs) + ".</p></section>")
+
+
 def eagle_txt(t):
     return f" + {t['eagles']} eagle{'s' if t['eagles'] > 1 else ''}" if t["eagles"] else ""
 
@@ -198,6 +220,8 @@ def render_event(assets, data, ev):
               f"<strong>{usd(win['per_shot'])} a shot</strong>, or {usd(win['per_hole'])} for every hole he played.")
     if top_gap:
         answer += (f" One shot between first and second was worth {usd(top_gap['worth'])}.")
+    if win.get("birdies"):
+        answer += (f" He made {win['birdies']['n']} birdies, so each one came with <strong>{usd(win['birdies']['per'])}</strong> of prize money.")
     tiles = stat_tiles([
         ("trophy", "Winner's share", usd_c(win["money"]), f"{win['name']}, {gbp_of(win['money'])}"),
         ("ball", "Winner per shot", usd(win["per_shot"]), f"{win['total']} shots, {gbp_of(win['per_shot'])}"),
@@ -259,7 +283,7 @@ def render_event(assets, data, ev):
             + f'<header class="ph"><div class="meta"><span>Golf</span><span>{e(ev["dates"])}</span><span>{e(ev["course"])}</span></div>'
             + f"<h1>{e(title_name)}</h1><p class='answer'>{answer}</p></header>" + tiles
             + f'<section><h2>{ic("list", "h-ic")}Every payout, per shot and per hole</h2>{table}</section>'
-            + price_html + sunday_html(ev) + course + cost_html + S.faq_html(qas)
+            + price_html + birdie_html(ev) + sunday_html(ev) + course + cost_html + S.faq_html(qas)
             + f'<section><h2>{ic("trophy", "h-ic")}The other majors</h2><div class="chips">{others}</div></section>'
             + f"<p class='source'>{ic('note')} Scores and payouts: <a href='{e(ev['source'])}' rel='nofollow noopener'>published final leaderboard</a>. {RATE_NOTE}</p>")
     title = S.with_brand(f"{ev['name']} prize money {ev['year']}: every payout per shot")
