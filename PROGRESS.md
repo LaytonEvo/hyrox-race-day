@@ -9,6 +9,10 @@
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
+- [ ] **All players in, every wage checked** (Next up #1, started 2026-12-03). Turn 1:
+  - Audit script flagged 63 of 311 rows. 48 are being re-researched: weak or "new deal, wage not reported" sources, 2025-dated sources, loans, and Enzo's £350k. The other 15 are plausible (academy wages, genuine top earners).
+  - 162 FPL players with league minutes have no wage: 68 regulars (180+ minutes, already searched twice, low yield) and 94 fringe players. This turn covers the first 44 fringe players, sorted by minutes.
+  - Still to do: fringe players 45-94; a light second-source check on the highest earners; the audit report `pay-per-minute/docs/wage-audit-2026-12.md`.
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
