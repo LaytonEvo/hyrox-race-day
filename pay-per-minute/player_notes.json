@@ -67,11 +67,11 @@
   ]
  },
  "cole-palmer": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-03",
   "contract_until": "summer 2033",
   "paragraphs": [
    "Palmer joined Chelsea from Manchester City in September 2023. After his first season he signed a two-year extension in August 2024 that keeps him at Stamford Bridge until the summer of 2033. A later report said a further year had been added; we haven't been able to confirm it.",
-   "Chelsea don't publish wages. Reports after the 2024 extension put his pay at about £120,000 a week, similar to Enzo Fernández and Moisés Caicedo. We use Capology's 2026/27 estimate of £130,000 a week before tax, and bonuses are paid on top."
+   "Chelsea don't publish wages. Reports after the 2024 extension put his pay at about £120,000 a week, similar to Enzo Fernández and Moisés Caicedo. We use Capology's current 2026/27 estimate of £220,000 a week before tax; Capology raised it from £130,000 in autumn 2026. Bonuses are paid on top."
   ],
   "sources": [
    [
@@ -83,9 +83,9 @@
     "https://www.premierleague.com/en/news/4081823"
    ],
    [
-    "Capology: Cole Palmer salary",
-    "https://www.capology.com/player/cole-palmer-37382/"
-   ]
+    "Capology: Chelsea salaries 2026/27",
+   "https://www.capology.com/club/chelsea/salaries/"
+  ]
   ]
  }
 }

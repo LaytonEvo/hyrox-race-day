@@ -3,19 +3,18 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-03 - Wage task turn 2: all 162 missing players researched; 87 added (311 -> 398 rows), 69 held back, 6 left the league. Audit re-research is next. Not yet deployed.
+**Last updated:** 2026-12-03 - Wage task turn 3: 311 -> 398 rows; all original rows audited once (78 corrected, 11 relabelled). Not yet deployed: waiting on Layton's go-ahead and a spot-check.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
 - [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. Work is on branch `claude/fervent-tesla-m5jr61`, **not yet on the deploy branch or main**.
-  - *Turns 1 and 2 done (3 Dec)*: all 162 missing players researched once. 87 added to `wages.csv` (398 rows, `build.py` 0 unmatched, site renders), 69 held back with reasons in the audit doc, 6 have left the league. Script flags for the original 311 rows are listed in the audit doc; no existing row changed yet.
-  - *Turn 3 (next)*: audit re-research, 4 agents: the 47 script-flagged rows, the 31 rows whose source text admits doubt, and original rows citing a Capology player profile for a 2026 mover (those profiles are often stale; Capology club pages and Spotrac 2026-27 payrolls are current). Record every change (old, new, source, why) under "Changes to existing rows" in the audit doc.
-  - *Turn 4*: light second-source check on the remaining original rows, highest earners first.
-  - *Later*: add Dowman (ARS) after his professional deal starts on 31 Dec 2026; second pass on held-back players if The National becomes reachable.
-  - *Then*: finish the audit doc, rebuild, render, spot-check, push to the deploy branch and fast-forward main (needs Layton's go-ahead from this session's branch).
-  - *Method notes*: treat Capology and Spotrac as one source; Salarysport is erratic (club and player pages disagree), so never add on Salarysport alone. Scratch scripts are not kept: the missing list is "FPL minutes >= 1 and (team short code, web_name) not in wages.csv".
+  - *Done (3 Dec, turns 1 to 3)*: all 162 missing players researched: 87 added, 69 held back with reasons, 6 have left the league (398 rows, `build.py` 0 unmatched, 610 pages render). All 311 original rows checked against current Capology/Spotrac/Salarysport club lists: 194 confirmed, 78 corrected, 11 relabelled, 11 proposed changes not applied, 28 doubtful but kept. Palmer's note in `player_notes.json` updated to match.
+  - *Caveat*: every audit figure was read from search snippets (capology.com, spotrac.com, fbref.com and bet365 News cannot be fetched here). Layton to spot-check the biggest changes on the pages themselves: Rogers £280k, Caicedo £250k, Palmer £220k, João Pedro £200k, A.Becker £250k, Foden £300k, Mount £150k.
+  - *Waiting on Layton*: go-ahead to push to the deploy branch `claude/great-thompson-s0t9jj` and fast-forward main (this session may only push to its own branch).
+  - *Left over (optional follow-up session)*: the 11 unapplied proposals and 28 doubtful rows (Van de Ven, Szoboszlai, Gakpo, Wirtz, Henderson (CRY), Maguire, Suzuki, Doku, Hall, Roefs and others: new contracts, or list figures that may include bonuses); second pass on the 69 held-back players; add Dowman (ARS) after his professional deal starts on 31 Dec 2026.
+  - *Method notes*: Capology and Spotrac 2026/27 lists were revised upward in autumn 2026 (Chelsea and Forest most), so July/August snapshots (The National, bet365 News, Football Whispers) run low. Capology player profiles go stale after transfers; club pages are current. Salarysport is erratic: never add or change on it alone. A web search limited to spotrac.com for "2026-27 <club> payroll <player names> weekly" returns per-player figures in snippets.
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
@@ -29,6 +28,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 8. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
 
 ## Done (recent)
+- 2026-12-03 Player coverage from 311 to 398 and first full audit of existing wages, on branch `claude/fervent-tesla-m5jr61` (not deployed)
 - 2026-12-03 Redirects: one hop from any host or old URL; HEAD follows old-path redirects (`451c0d5`, `d4d1548`)
 - 2026-12-03 Newsletter-ready: RSS feed and an optional sign-up box (`521676c`)
 - 2026-12-03 Player coverage from 162 to 311, all sourced (`82209c2`, `b74ecc8`)
@@ -51,7 +51,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 ## Known issues / blockers
 - Scheduled tasks run on their own: a **wage check** every two months on the 5th (next 5 Jan 2027) and a **golf majors update** every Monday from April to July (first 5 Apr 2027). Both open PRs for Layton to merge.
 - Golf season money lists lack events and rounds played (pgatour.com and ESPN are blocked here), so "per event" only shows where known.
-- From this cloud environment thenationalnews.com, teamtalk.com, planetfootball.com and unitedinfocus.com do not resolve, and bet365 News and FBref return 403; only Salarysport pages fetch. The National's club salary lists would settle many held-back wages if the hosts were allowed in the environment's network settings.
+- From this cloud environment capology.com, spotrac.com, thenationalnews.com, teamtalk.com, planetfootball.com and unitedinfocus.com do not resolve, and bet365 News and FBref return 403; only Salarysport pages fetch. The National's club salary lists would settle many held-back wages if the hosts were allowed in the environment's network settings.
 - Cold deploy renders in about 55s (308 receipts plus share cards). Fine within Railway's health check, but watch it if pages grow a lot.
 
 ## Open questions for Layton
