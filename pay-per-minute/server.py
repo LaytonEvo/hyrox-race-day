@@ -101,25 +101,29 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         base = CANONICAL_HOST[4:] if CANONICAL_HOST.startswith("www.") else CANONICAL_HOST
         alias = host in (base, "www." + base) or host.endswith(".up.railway.app")  # Railway's own address too
         if CANONICAL_HOST and host != CANONICAL_HOST and alias and not self.path.startswith("/health"):
-            self.send_response(301)
-            self.send_header("Location", f"https://{CANONICAL_HOST}{self.path}")
+            self.send_response(301)  # straight to the final page, so an old link on another host is one hop, not two
+            self.send_header("Location", f"https://{CANONICAL_HOST}{moved(self.path) or self.path}")
             self.end_headers()
             return True
         return False
 
-    def do_GET(self):
-        if self.redirect_host():
-            return
+    def redirect_old(self):
         target = moved(self.path)
         if target:
-            self.send_response(301); self.send_header("Location", target); self.end_headers(); return
+            self.send_response(301); self.send_header("Location", target); self.end_headers()
+            return True
+        return False
+
+    def do_GET(self):
+        if self.redirect_host() or self.redirect_old():
+            return
         if self.path.split("?", 1)[0] == "/health":
             self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers()
             self.wfile.write(b"ok"); return
         super().do_GET()
 
     def do_HEAD(self):
-        if self.redirect_host():
+        if self.redirect_host() or self.redirect_old():
             return
         super().do_HEAD()
 
