@@ -3,27 +3,29 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-03 - Handoff files added; email sign-up parked; full player coverage and data audit made the top task.
+**Last updated:** 2026-12-03 - Wage task turn 1: 48 regulars added (311 -> 359 rows), 20 held back, audit flags listed. Not yet deployed.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
+- [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. Work is on branch `claude/fervent-tesla-m5jr61`, **not yet on the deploy branch or main**.
+  - *Turn 1 done (3 Dec)*: all 68 missing regulars (180+ mins) researched; 48 added to `wages.csv` (359 rows, `build.py` 0 unmatched, site renders 571 pages), 20 held back with reasons in the audit doc. Script flags for the existing 311 rows are listed in the audit doc; no existing row changed yet.
+  - *Turn 2*: research the 94 fringe players (1 to 179 mins; list in the audit doc), 4 agents of about 20, about 45 searches each. Six have left the league and only need listing.
+  - *Turn 3*: audit re-research: the 47 script-flagged rows, the 31 rows whose source text admits doubt, and existing rows citing a Capology player profile for a 2026 mover (those profiles are often stale; Capology club pages are current). Then a light second-source check, highest earners first.
+  - *Then*: finish the audit doc, rebuild, render, spot-check, push to the deploy branch and fast-forward main (needs Layton's go-ahead from this session's branch).
+  - *Method notes*: treat Capology and Spotrac as one source; Salarysport is erratic (club and player pages disagree), so never add on Salarysport alone. Scratch scripts are not kept: the missing list is "FPL minutes >= 1 and (team short code, web_name) not in wages.csv".
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
-1. **All players in, every wage checked** (may take 2 or 3 turns because of the search cap; note progress here between turns):
-   - *Coverage*: run `python3 build.py`, then list every FPL player with 1+ league minutes missing from `wages.csv` (68 regulars with 180+ minutes, plus fringe players). Research in batches of about 20 players, at most 4 agents per turn. Add a row only when a named source gives a medium or high confidence figure, or two sources agree within about 15%. Map agents' full names back to FPL `web_name`.
-   - *Audit of the existing 311 rows*: flag likely errors with a script first. These include annual figures entered as weekly, wages far off the club's pattern (e.g. under £10k or over £300k), loan players (whose parent club's wage is used), players transferred since the source date, `left_league` and `unmatched_wages` from `build.py`, duplicate players and missing `source_url`. Re-research the flagged rows, and do a light second-source check on the rest, starting with the highest earners.
-   - *Output*: an updated `wages.csv`; `pay-per-minute/docs/wage-audit-2026-12.md` listing every change (old, new, source, why) and every player still missing with the reason; rebuild, check `build.py` reports 0 unmatched, render, and spot-check pages; commit, push, and fast-forward main.
-2. **Corrections form**: a "spotted a wrong wage?" link or form on player pages and `/about/` (which still says "coming soon"). Decide where submissions go first (see Open questions).
-3. **Team of the season page**: season Value XI and Overpaid XI from `data["history"]` (per-gameweek minutes and points) at `/premier-league/team-of-the-season/2026-27/`, with nav, sitemap and share card. Must be live by April.
-4. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. Football side, `site_pages.py`.
-5. **Commute calculator**: an interactive page where you enter your salary and see it in Haaland seconds or McIlroy shots. Uses `/premier-league/data.json` and the golf data.
-6. **"Would you rather" social cards**: square images (`og.py`, like `og.social`) pairing a football and a golf figure. Generate weekly.
-7. **Review Search Console performance** (late December): which pages get impressions, then tune titles and internal links. Needs Layton's screenshots or access.
-8. **Spare domains**: `www.priceofsport.co.uk` has a TLS error; move it to Cloudflare like the main domain if it's worth keeping.
-9. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
+1. **Corrections form**: a "spotted a wrong wage?" link or form on player pages and `/about/` (which still says "coming soon"). Decide where submissions go first (see Open questions).
+2. **Team of the season page**: season Value XI and Overpaid XI from `data["history"]` (per-gameweek minutes and points) at `/premier-league/team-of-the-season/2026-27/`, with nav, sitemap and share card. Must be live by April.
+3. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. Football side, `site_pages.py`.
+4. **Commute calculator**: an interactive page where you enter your salary and see it in Haaland seconds or McIlroy shots. Uses `/premier-league/data.json` and the golf data.
+5. **"Would you rather" social cards**: square images (`og.py`, like `og.social`) pairing a football and a golf figure. Generate weekly.
+6. **Review Search Console performance** (late December): which pages get impressions, then tune titles and internal links. Needs Layton's screenshots or access.
+7. **Spare domains**: `www.priceofsport.co.uk` has a TLS error; move it to Cloudflare like the main domain if it's worth keeping.
+8. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
 
 ## Done (recent)
 - 2026-12-03 Redirects: one hop from any host or old URL; HEAD follows old-path redirects (`451c0d5`, `d4d1548`)
@@ -48,6 +50,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 ## Known issues / blockers
 - Scheduled tasks run on their own: a **wage check** every two months on the 5th (next 5 Jan 2027) and a **golf majors update** every Monday from April to July (first 5 Apr 2027). Both open PRs for Layton to merge.
 - Golf season money lists lack events and rounds played (pgatour.com and ESPN are blocked here), so "per event" only shows where known.
+- From this cloud environment thenationalnews.com, teamtalk.com, planetfootball.com and unitedinfocus.com do not resolve, and bet365 News and FBref return 403; only Salarysport pages fetch. The National's club salary lists would settle many held-back wages if the hosts were allowed in the environment's network settings.
 - Cold deploy renders in about 55s (308 receipts plus share cards). Fine within Railway's health check, but watch it if pages grow a lot.
 
 ## Open questions for Layton
