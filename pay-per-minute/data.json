@@ -14560,7 +14560,7 @@
   "FUL": "2026-11-29",
   "CHE": "2026-11-27"
  },
- "built_at": "2026-12-03T07:47:02+00:00",
+ "built_at": "2026-12-03T15:17:00+00:00",
  "managers": [
   {
    "team": "ARS",
@@ -14578,8 +14578,8 @@
    "ga": 9,
    "games": 12,
    "pts": 29,
-   "days": 103.59516203703704,
-   "earned": 4257335.426179605
+   "days": 103.90763888888888,
+   "earned": 4270176.94063927
   },
   {
    "team": "NFO",
@@ -14597,8 +14597,8 @@
    "ga": 17,
    "games": 12,
    "pts": 12,
-   "days": 103.59516203703704,
-   "earned": 3263957.16007103
+   "days": 103.90763888888888,
+   "earned": 3273802.321156773
   },
   {
    "team": "CHE",
@@ -14616,8 +14616,8 @@
    "ga": 23,
    "games": 12,
    "pts": 16,
-   "days": 103.59516203703704,
-   "earned": 3263957.16007103
+   "days": 103.90763888888888,
+   "earned": 3273802.321156773
   },
   {
    "team": "MCI",
@@ -14635,8 +14635,8 @@
    "ga": 16,
    "games": 12,
    "pts": 23,
-   "days": 103.59516203703704,
-   "earned": 2838223.6174530694
+   "days": 103.90763888888888,
+   "earned": 2846784.627092846
   },
   {
    "team": "LIV",
@@ -14654,8 +14654,8 @@
    "ga": 11,
    "games": 12,
    "pts": 22,
-   "days": 103.59516203703704,
-   "earned": 2270578.8939624554
+   "days": 103.90763888888888,
+   "earned": 2277427.701674277
   },
   {
    "team": "AVL",
@@ -14673,8 +14673,8 @@
    "ga": 19,
    "games": 12,
    "pts": 15,
-   "days": 103.59516203703704,
-   "earned": 2270578.8939624554
+   "days": 103.90763888888888,
+   "earned": 2277427.701674277
   },
   {
    "team": "TOT",
@@ -14692,8 +14692,8 @@
    "ga": 11,
    "games": 12,
    "pts": 18,
-   "days": 103.59516203703704,
-   "earned": 2270578.8939624554
+   "days": 103.90763888888888,
+   "earned": 2277427.701674277
   },
   {
    "team": "NEW",
@@ -14711,8 +14711,8 @@
    "ga": 18,
    "games": 12,
    "pts": 16,
-   "days": 103.59516203703704,
-   "earned": 1702934.1704718417
+   "days": 103.90763888888888,
+   "earned": 1708070.7762557075
   },
   {
    "team": "MUN",
@@ -14749,7 +14749,7 @@
    "ga": 8,
    "games": 2,
    "pts": 0,
-   "days": 15.324328703703705,
+   "days": 15.636805555555556,
    "earned": null
   },
   {
@@ -14768,8 +14768,8 @@
    "ga": 15,
    "games": 12,
    "pts": 17,
-   "days": 103.59516203703704,
-   "earned": 1419111.8087265347
+   "days": 103.90763888888888,
+   "earned": 1423392.313546423
   },
   {
    "team": "COV",
@@ -14787,8 +14787,8 @@
    "ga": 24,
    "games": 12,
    "pts": 12,
-   "days": 103.59516203703704,
-   "earned": 1419111.8087265347
+   "days": 103.90763888888888,
+   "earned": 1423392.313546423
   },
   {
    "team": "CRY",
@@ -14825,7 +14825,7 @@
    "ga": 6,
    "games": 2,
    "pts": 0,
-   "days": 17.324328703703703,
+   "days": 17.636805555555554,
    "earned": null
   },
   {
@@ -14844,8 +14844,8 @@
    "ga": 15,
    "games": 12,
    "pts": 21,
-   "days": 103.59516203703704,
-   "earned": 1135289.4469812277
+   "days": 103.90763888888888,
+   "earned": 1138713.8508371385
   },
   {
    "team": "HUL",
@@ -14863,8 +14863,8 @@
    "ga": 13,
    "games": 12,
    "pts": 17,
-   "days": 103.59516203703704,
-   "earned": 851467.0852359209
+   "days": 103.90763888888888,
+   "earned": 854035.3881278537
   },
   {
    "team": "FUL",
@@ -14882,8 +14882,8 @@
    "ga": 15,
    "games": 12,
    "pts": 11,
-   "days": 103.59516203703704,
-   "earned": 737938.1405377982
+   "days": 103.90763888888888,
+   "earned": 740164.0030441401
   },
   {
    "team": "BRE",
@@ -14901,8 +14901,8 @@
    "ga": 11,
    "games": 12,
    "pts": 20,
-   "days": 103.59516203703704,
-   "earned": 737938.1405377982
+   "days": 103.90763888888888,
+   "earned": 740164.0030441401
   },
   {
    "team": "BHA",
@@ -14920,8 +14920,8 @@
    "ga": 10,
    "games": 12,
    "pts": 22,
-   "days": 103.59516203703704,
-   "earned": 709555.9043632674
+   "days": 103.90763888888888,
+   "earned": 711696.1567732116
   },
   {
    "team": "IPS",
@@ -14939,8 +14939,8 @@
    "ga": 24,
    "games": 12,
    "pts": 12,
-   "days": 103.59516203703704,
-   "earned": 567644.7234906139
+   "days": 103.90763888888888,
+   "earned": 569356.9254185692
   },
   {
    "team": "LEE",
@@ -14958,8 +14958,8 @@
    "ga": 9,
    "games": 12,
    "pts": 20,
-   "days": 103.59516203703704,
-   "earned": 567644.7234906139
+   "days": 103.90763888888888,
+   "earned": 569356.9254185692
   },
   {
    "team": "SUN",
@@ -14977,8 +14977,8 @@
    "ga": 19,
    "games": 12,
    "pts": 9,
-   "days": 103.59516203703704,
-   "earned": 567644.7234906139
+   "days": 103.90763888888888,
+   "earned": 569356.9254185692
   }
  ],
  "rating_min_minutes": 270,
@@ -15065,7 +15065,7 @@
    "assists": 0,
    "bps": 208,
    "points": 41,
-   "rating": 7.27,
+   "rating": 7.28,
    "xgi": 3.52,
    "tackles": 6,
    "recoveries": 31,
@@ -15360,14 +15360,14 @@
    "starts": 5,
    "goals": 0,
    "assists": 0,
-   "bps": 122,
-   "points": 15,
-   "rating": 6.67,
-   "xgi": 1.91,
-   "tackles": 9,
+   "bps": 124,
+   "points": 16,
+   "rating": 6.73,
+   "xgi": 1.87,
+   "tackles": 10,
    "recoveries": 28,
    "cbi": 9,
-   "defcon": 46,
+   "defcon": 47,
    "og": 0,
    "saves": 0,
    "cs": 1,
@@ -16520,9 +16520,9 @@
    "rating": 5.82,
    "xgi": 0.89,
    "tackles": 32,
-   "recoveries": 49,
+   "recoveries": 48,
    "cbi": 48,
-   "defcon": 129,
+   "defcon": 128,
    "og": 0,
    "saves": 0,
    "cs": 4,
@@ -17244,11 +17244,11 @@
    "bps": 225,
    "points": 48,
    "rating": 6.62,
-   "xgi": 4.91,
-   "tackles": 16,
+   "xgi": 4.88,
+   "tackles": 17,
    "recoveries": 49,
    "cbi": 16,
-   "defcon": 81,
+   "defcon": 82,
    "og": 0,
    "saves": 0,
    "cs": 2,
@@ -17310,7 +17310,7 @@
    "bps": 170,
    "points": 52,
    "rating": 6.71,
-   "xgi": 1.23,
+   "xgi": 1.21,
    "tackles": 12,
    "recoveries": 34,
    "cbi": 124,
@@ -17507,7 +17507,7 @@
    "assists": 1,
    "bps": 180,
    "points": 52,
-   "rating": 7.19,
+   "rating": 7.18,
    "xgi": 0.29,
    "tackles": 15,
    "recoveries": 33,
@@ -18066,14 +18066,14 @@
    "starts": 7,
    "goals": 2,
    "assists": 1,
-   "bps": 146,
+   "bps": 144,
    "points": 33,
-   "rating": 7.2,
-   "xgi": 0.81,
+   "rating": 7.14,
+   "xgi": 0.82,
    "tackles": 21,
-   "recoveries": 33,
+   "recoveries": 32,
    "cbi": 15,
-   "defcon": 69,
+   "defcon": 68,
    "og": 0,
    "saves": 0,
    "cs": 1,
@@ -18101,7 +18101,7 @@
    "assists": 0,
    "bps": 41,
    "points": 6,
-   "rating": 6.46,
+   "rating": 6.45,
    "xgi": 0.59,
    "tackles": 6,
    "recoveries": 10,
@@ -18267,7 +18267,7 @@
    "bps": 315,
    "points": 59,
    "rating": 7.38,
-   "xgi": 3.57,
+   "xgi": 3.6,
    "tackles": 25,
    "recoveries": 60,
    "cbi": 22,
@@ -18434,9 +18434,9 @@
    "rating": 6.0,
    "xgi": 1.26,
    "tackles": 26,
-   "recoveries": 40,
-   "cbi": 32,
-   "defcon": 58,
+   "recoveries": 41,
+   "cbi": 31,
+   "defcon": 57,
    "og": 0,
    "saves": 0,
    "cs": 2,
@@ -18495,10 +18495,10 @@
    "starts": 9,
    "goals": 0,
    "assists": 1,
-   "bps": 61,
+   "bps": 63,
    "points": 22,
-   "rating": 5.58,
-   "xgi": 1.39,
+   "rating": 5.62,
+   "xgi": 1.35,
    "tackles": 2,
    "recoveries": 26,
    "cbi": 50,
@@ -18924,14 +18924,14 @@
    "starts": 12,
    "goals": 0,
    "assists": 0,
-   "bps": 210,
+   "bps": 206,
    "points": 34,
-   "rating": 6.2,
+   "rating": 6.13,
    "xgi": 1.88,
-   "tackles": 34,
+   "tackles": 35,
    "recoveries": 71,
    "cbi": 33,
-   "defcon": 138,
+   "defcon": 139,
    "og": 0,
    "saves": 0,
    "cs": 3,
@@ -18960,7 +18960,7 @@
    "bps": 185,
    "points": 47,
    "rating": 6.93,
-   "xgi": 1.01,
+   "xgi": 1.0,
    "tackles": 26,
    "recoveries": 57,
    "cbi": 68,
@@ -19223,7 +19223,7 @@
    "assists": 1,
    "bps": 112,
    "points": 27,
-   "rating": 8.27,
+   "rating": 8.26,
    "xgi": 1.16,
    "tackles": 7,
    "recoveries": 19,
@@ -19320,10 +19320,10 @@
    "starts": 9,
    "goals": 2,
    "assists": 4,
-   "bps": 217,
+   "bps": 216,
    "points": 52,
-   "rating": 7.96,
-   "xgi": 3.67,
+   "rating": 7.94,
+   "xgi": 3.7,
    "tackles": 19,
    "recoveries": 29,
    "cbi": 10,
@@ -19587,7 +19587,7 @@
    "bps": 18,
    "points": 7,
    "rating": 5.51,
-   "xgi": 0.06,
+   "xgi": 0.03,
    "tackles": 3,
    "recoveries": 10,
    "cbi": 20,
@@ -19881,10 +19881,10 @@
    "starts": 8,
    "goals": 1,
    "assists": 2,
-   "bps": 146,
+   "bps": 149,
    "points": 33,
-   "rating": 6.37,
-   "xgi": 3.14,
+   "rating": 6.44,
+   "xgi": 3.09,
    "tackles": 25,
    "recoveries": 39,
    "cbi": 10,
@@ -20741,7 +20741,7 @@
    "assists": 1,
    "bps": 142,
    "points": 38,
-   "rating": 6.2,
+   "rating": 6.19,
    "xgi": 2.23,
    "tackles": 25,
    "recoveries": 58,
@@ -21216,8 +21216,8 @@
    "pen_missed": 0,
    "gc": 12,
    "photo": "441264",
-   "status": "i",
-   "news": "Muscular injury - Unknown return date",
+   "status": "d",
+   "news": "Muscular injury - 50% chance of playing",
    "slug": "brian-brobbey"
   },
   {
@@ -21666,11 +21666,11 @@
    "bps": 236,
    "points": 64,
    "rating": 6.43,
-   "xgi": 9.0,
+   "xgi": 8.93,
    "tackles": 3,
    "recoveries": 19,
-   "cbi": 23,
-   "defcon": 45,
+   "cbi": 22,
+   "defcon": 44,
    "og": 0,
    "saves": 0,
    "cs": 4,
@@ -21942,8 +21942,8 @@
    "pen_missed": 0,
    "gc": 1,
    "photo": "547027",
-   "status": "i",
-   "news": "Muscular injury - Unknown return date",
+   "status": "d",
+   "news": "Muscular injury - 50% chance of playing",
    "slug": "habib-diarra"
   },
   {
@@ -21995,8 +21995,8 @@
    "assists": 0,
    "bps": 61,
    "points": 29,
-   "rating": 6.22,
-   "xgi": 0.63,
+   "rating": 6.21,
+   "xgi": 0.6,
    "tackles": 7,
    "recoveries": 16,
    "cbi": 46,
@@ -22127,7 +22127,7 @@
    "assists": 0,
    "bps": 31,
    "points": 14,
-   "rating": 5.39,
+   "rating": 5.38,
    "xgi": 0.47,
    "tackles": 10,
    "recoveries": 12,
@@ -22194,7 +22194,7 @@
    "bps": 108,
    "points": 20,
    "rating": 5.29,
-   "xgi": 0.47,
+   "xgi": 0.46,
    "tackles": 16,
    "recoveries": 31,
    "cbi": 25,
@@ -24635,7 +24635,7 @@
    "assists": 1,
    "bps": 213,
    "points": 52,
-   "rating": 6.72,
+   "rating": 6.73,
    "xgi": 3.33,
    "tackles": 8,
    "recoveries": 31,
