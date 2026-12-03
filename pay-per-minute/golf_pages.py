@@ -777,7 +777,7 @@ def render_daily(assets, data):
               "<div id='done' hidden><h2>Full time</h2><p class='hol-msg' id='final'></p><div class='hol-actions'><button id='share' type='button'>Copy result</button></div>"
               "<p class='hol-msg' id='copied' role='status'></p><h3 class='label'>See their prize money</h3><div class='seen-chips' id='players'></div></div>"
             + f'<script type="application/json" id="golf-data">{json.dumps(pool, ensure_ascii=False).replace("</", "<\\/")}</script>'
-            + f"<script>{js}</script>")
+            + f"<script>{js}</script>" + S.signup_html())
     return S.page(assets, path="/golf/daily/", title=S.with_brand("Golf quiz: the daily prize money challenge"),
                   description="A free daily golf game: five rounds comparing what players earned per shot, per hole and in total at the majors. New every day.",
                   body=body, current="/golf/", jsonld=[S.crumbs_ld(crumbs)])

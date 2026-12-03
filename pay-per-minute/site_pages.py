@@ -301,6 +301,9 @@ def brand_static(html, current):
              f'<meta property="og:title" content="{title}">\n<meta property="og:url" content="{e(SITE_URL + current)}">\n'
              + (f'<meta property="og:description" content="{desc.group(1)}">\n' if desc else "") + og_meta(current, html_unescape(title)) + "\n")
     html = html.replace("</head>", extra + "</head>", 1) if "</head>" in html else html.replace("<style>", extra + "<style>", 1)
+    if current == "/premier-league/daily/" and SIGNUP_ACTION:
+        box = '<div style="max-width:1040px;margin:24px auto;padding:0 16px">' + signup_html() + "</div>"
+        html = html.replace("</body>", box + "\n</body>", 1) if "</body>" in html else html + box
     html = html.replace("</body>", NAV_JS + "\n</body>", 1) if "</body>" in html else html + "\n" + NAV_JS + "\n"
     return html
 
@@ -345,6 +348,7 @@ def page(assets, *, path, title, description, body, current="", jsonld=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 {fonts}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Price of Sport" href="/feed.xml">
 <style>{css}{PAGE_CSS}{NAV_CSS}</style>
 {ld}
 </head>
@@ -368,6 +372,56 @@ GOLF_FOOTER = """<footer class="page-footer">
   <p>Prize money is official tournament prize money in US dollars, from each event's published results. Estimates (balls, gloves, caddie's cut, distance walked) are based on stated assumptions.</p>
   <p><a href="/golf/">Golf prize money per shot</a> · <a href="/golf/masters/prize-money/">Masters prize money</a> · <a href="/golf/the-open/prize-money/">The Open prize money</a> · <a href="/premier-league/">Premier League pay per minute</a> · <a href="/about/">How it works</a> · <a href="/">Price of Sport</a></p>
 </footer>"""
+
+# Newsletter sign-up: works with any provider's plain HTML form (Kit, Beehiiv, MailerLite, Buttondown...).
+# Set SIGNUP_ACTION to the form's action URL (and SIGNUP_FIELD if its email field isn't called "email").
+# Until it's set, no box is shown.
+SIGNUP_ACTION = os.environ.get("SIGNUP_ACTION", "").strip()
+SIGNUP_FIELD = os.environ.get("SIGNUP_FIELD", "email").strip() or "email"
+SIGNUP_CSS = """
+.signup { border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); padding: 18px; display: grid; gap: 10px; max-width: 640px; }
+.signup h2, .signup h3 { margin: 0; }
+.signup form { display: flex; gap: 8px; flex-wrap: wrap; }
+.signup input[type=email] { flex: 1 1 220px; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.signup button { font: 600 15px/1 inherit; padding: 12px 18px; border-radius: 6px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+.signup small { color: var(--muted); }
+"""
+
+
+def signup_html(heading="Get the daily challenge by email"):
+    if not SIGNUP_ACTION:
+        return ""
+    return (f'<style>{SIGNUP_CSS}</style><section class="signup" aria-labelledby="signup-h"><h3 id="signup-h">{e(heading)}</h3>'
+            '<p class="lede" style="margin:0">One short email: today\'s puzzles, the week\'s most overpaid player and the best value. Free, unsubscribe any time.</p>'
+            f'<form action="{e(SIGNUP_ACTION)}" method="post" target="_blank" rel="noopener">'
+            f'<label class="sr" for="signup-email">Email address</label><input id="signup-email" type="email" name="{e(SIGNUP_FIELD)}" placeholder="you@example.com" required autocomplete="email">'
+            '<button type="submit">Sign up</button></form><small>We only use your email to send this newsletter.</small></section>')
+
+
+def rss(data):
+    """RSS feed for newsletter tools (RSS-to-email): a daily-challenge item per day and a card per gameweek."""
+    import email.utils
+    today = datetime.date.fromisoformat(data["built_at"][:10])
+    items = []
+    for back in range(14):
+        d = today - datetime.timedelta(days=back)
+        stamp = email.utils.format_datetime(datetime.datetime(d.year, d.month, d.day, 6, 0, tzinfo=datetime.timezone.utc))
+        items.append((stamp, f"Daily challenge, {d.strftime('%-d %B %Y')}",
+                      f"{SITE_URL}/premier-league/daily/#{d.isoformat()}",
+                      "Five rounds of football money questions, the same for everyone today. Plus the daily golf quiz.", None))
+    for path, p, st in (data.get("_awards") or {}).values():
+        g = (data.get("gameweeks") or [{}])[-1].get("gw")
+        kind = "Most overpaid" if "overpaid" in path else "Best value"
+        stamp = email.utils.format_datetime(datetime.datetime.fromisoformat(data["built_at"]))
+        items.append((stamp, f"{kind} of gameweek {g}: {p['display']}", f"{SITE_URL}/premier-league/team-of-the-week/",
+                      f"{p['display']} ({p['club']}): {money(p['weekly'] / max(1, st['m']))} per minute that week, match rating {st['r']:.1f}.", SITE_URL + path))
+    body = "".join(
+        f"<item><title>{e(t)}</title><link>{e(l)}</link><guid isPermaLink=\"false\">{e(l + '|' + t)}</guid><pubDate>{stamp}</pubDate>"
+        f"<description>{e(desc)}</description>" + (f'<enclosure url="{e(img)}" type="image/png" length="0"/>' if img else "") + "</item>"
+        for stamp, t, l, desc, img in items)
+    return ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Price of Sport</title>'
+            f"<link>{SITE_URL}/</link><description>Daily football and golf money games, and the week's most overpaid player.</description>"
+            f"<language>en-gb</language>{body}</channel></rss>\n")
 
 
 def faq_ld(qas):
@@ -1250,7 +1304,7 @@ def render_games(assets, data):
             + "<h1>Premier League quiz games</h1><p class='answer'>Six free football money games built on real Premier League wages and stats: "
               "<strong>guess the wage</strong>, <strong>higher or lower</strong>, <strong>spot the imposter</strong>, a <strong>wage-cap draft</strong>, "
               "<strong>what costs more?</strong> and a <strong>daily challenge</strong>.</p></header>"
-            + f'<div class="games">{cards}</div>' + howto + faq_html(qas))
+            + f'<div class="games">{cards}</div>' + signup_html() + howto + faq_html(qas))
     ld = [itemlist_ld("Premier League quiz games", [(l, h) for h, _, l in GAMES_MENU])]
     ld += [{"@context": "https://schema.org", "@type": "WebApplication", "name": l, "url": SITE_URL + h, "applicationCategory": "GameApplication",
             "operatingSystem": "Any", "description": GAME_HOWTO.get(h, ""), "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}}
@@ -1373,7 +1427,7 @@ def render_home(assets, data, ranks):
     shim = ("<script>(function(){var h=location.hash.slice(1);"
             "if(['players','value','actions','clubs','managers','divide','xi','team','bench','you'].indexOf(h)>-1)"
             "location.replace('/premier-league/#'+h);})();</script>")
-    return page(assets, path="/", title=title, description=desc, body=shim + f"<style>{HOME_CSS}</style>" + body, current="/", jsonld=ld)
+    return page(assets, path="/", title=title, description=desc, body=shim + f"<style>{HOME_CSS}</style>" + body + signup_html(), current="/", jsonld=ld)
 
 
 def render_404(assets):
@@ -1614,6 +1668,7 @@ def render(data=None):
 
     make_cards(data, ranks)
 
+    write(OUT / "feed.xml", rss(data))
     import golf_pages  # imports this module, so load it late
     golf_dates = golf_pages.render(assets, OUT, players)
     urls += list(golf_dates)
