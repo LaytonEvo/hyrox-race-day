@@ -3,16 +3,16 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-03 - Handoff files added; email sign-up parked; full player coverage and data audit made the top task.
+**Last updated:** 2026-12-03 - Wage audit turn 1: 4 corrections, 16 players added, report in docs/wage-audit-2026-12.md.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
-- [ ] **All players in, every wage checked** (Next up #1, started 2026-12-03). Turn 1:
-  - Audit script flagged 63 of 311 rows. 48 are being re-researched: weak or "new deal, wage not reported" sources, 2025-dated sources, loans, and Enzo's £350k. The other 15 are plausible (academy wages, genuine top earners).
-  - 162 FPL players with league minutes have no wage: 68 regulars (180+ minutes, already searched twice, low yield) and 94 fringe players. This turn covers the first 44 fringe players, sorted by minutes.
-  - Still to do: fringe players 45-94; a light second-source check on the highest earners; the audit report `pay-per-minute/docs/wage-audit-2026-12.md`.
+- [ ] **All players in, every wage checked** (Next up #1). Turn 1 is done (2026-12-03); see `pay-per-minute/docs/wage-audit-2026-12.md`:
+  - 48 flagged rows re-checked. 4 corrected (Foden £280k, Mount £150k, Van de Ven £240k, Simms £25k), 5 better-sourced, 23 left as "unsure" with their notes.
+  - 16 fringe players added and 2 who've left removed. Now 325 players.
+  - Still to do (turn 2): research fringe players 45-94 from the "Still missing" list in the audit report (50 never searched), in 2 or 3 batches of about 20 with at most 4 agents. Then do a light second-source check on the top 40 earners that weren't flagged. Then update the report and close this task. The 68 regulars searched twice already: only retry if a club-wide 2026/27 list (The National, bet365 News) turns up.
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
