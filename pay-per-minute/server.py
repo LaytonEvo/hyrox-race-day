@@ -94,6 +94,14 @@ def moved(path):
     return None
 
 
+def with_slash(path):
+    """Add the trailing slash a folder page needs, so the host redirect lands on the final URL in one hop."""
+    bare, q = (path.split("?", 1) + [""])[:2]
+    if not bare.endswith("/") and (SITE / bare.lstrip("/")).is_dir():
+        bare += "/"
+    return bare + ("?" + q if q else "")
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
     def redirect_host(self):
         """Send the other form of the domain (with or without www.) to the canonical one, so search engines see one site."""
@@ -102,7 +110,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         alias = host in (base, "www." + base) or host.endswith(".up.railway.app")  # Railway's own address too
         if CANONICAL_HOST and host != CANONICAL_HOST and alias and not self.path.startswith("/health"):
             self.send_response(301)  # straight to the final page, so an old link on another host is one hop, not two
-            self.send_header("Location", f"https://{CANONICAL_HOST}{moved(self.path) or self.path}")
+            self.send_header("Location", f"https://{CANONICAL_HOST}{with_slash(moved(self.path) or self.path)}")
             self.end_headers()
             return True
         return False
