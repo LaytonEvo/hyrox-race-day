@@ -3,16 +3,17 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-03 - Wage task turn 1: 48 regulars added (311 -> 359 rows), 20 held back, audit flags listed. Not yet deployed.
+**Last updated:** 2026-12-03 - Wage task turn 2: all 162 missing players researched; 87 added (311 -> 398 rows), 69 held back, 6 left the league. Audit re-research is next. Not yet deployed.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
 - [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. Work is on branch `claude/fervent-tesla-m5jr61`, **not yet on the deploy branch or main**.
-  - *Turn 1 done (3 Dec)*: all 68 missing regulars (180+ mins) researched; 48 added to `wages.csv` (359 rows, `build.py` 0 unmatched, site renders 571 pages), 20 held back with reasons in the audit doc. Script flags for the existing 311 rows are listed in the audit doc; no existing row changed yet.
-  - *Turn 2*: research the 94 fringe players (1 to 179 mins; list in the audit doc), 4 agents of about 20, about 45 searches each. Six have left the league and only need listing.
-  - *Turn 3*: audit re-research: the 47 script-flagged rows, the 31 rows whose source text admits doubt, and existing rows citing a Capology player profile for a 2026 mover (those profiles are often stale; Capology club pages are current). Then a light second-source check, highest earners first.
+  - *Turns 1 and 2 done (3 Dec)*: all 162 missing players researched once. 87 added to `wages.csv` (398 rows, `build.py` 0 unmatched, site renders), 69 held back with reasons in the audit doc, 6 have left the league. Script flags for the original 311 rows are listed in the audit doc; no existing row changed yet.
+  - *Turn 3 (next)*: audit re-research, 4 agents: the 47 script-flagged rows, the 31 rows whose source text admits doubt, and original rows citing a Capology player profile for a 2026 mover (those profiles are often stale; Capology club pages and Spotrac 2026-27 payrolls are current). Record every change (old, new, source, why) under "Changes to existing rows" in the audit doc.
+  - *Turn 4*: light second-source check on the remaining original rows, highest earners first.
+  - *Later*: add Dowman (ARS) after his professional deal starts on 31 Dec 2026; second pass on held-back players if The National becomes reachable.
   - *Then*: finish the audit doc, rebuild, render, spot-check, push to the deploy branch and fast-forward main (needs Layton's go-ahead from this session's branch).
   - *Method notes*: treat Capology and Spotrac as one source; Salarysport is erratic (club and player pages disagree), so never add on Salarysport alone. Scratch scripts are not kept: the missing list is "FPL minutes >= 1 and (team short code, web_name) not in wages.csv".
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.

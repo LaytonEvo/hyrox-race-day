@@ -3,14 +3,13 @@
 Working record for "all players in, every wage checked" (PROGRESS.md, Next up 1). **Not finished**: see "Still to do".
 All wages are reported estimates. Nothing here uses SalaryLeaks, and nothing is guessed.
 
-## Where it stands (after turn 1, 3 December 2026)
+## Where it stands (after turn 2, 3 December 2026)
 
-- FPL players with 1+ league minutes this season: 464. In `wages.csv` before: 311 rows (302 with minutes). Now: 359 rows.
-- Regulars (180+ minutes) missing at the start: 68. All 68 researched: **48 added**, **20 held back** (below).
-- Fringe players (1 to 179 minutes) still to research: 94 (listed below). Six of them have left the league.
+- FPL players with 1+ league minutes this season: 464. In `wages.csv` at the start: 311 rows. Now: 398 rows.
+- All 162 missing players have now been researched once: **87 added** (48 regulars, 39 fringe), **69 held back** (20 regulars, 49 fringe; reasons below), **6 have left the league**.
 - Audit of the 311 existing rows: script flags done (below); re-research not started.
 
-## How figures were accepted this turn
+## How figures were accepted
 
 - No major outlet (BBC, Sky, Guardian, Athletic) reported a wage for any of the 68, so every figure is an estimate from Capology, Spotrac, Salarysport or a club wage list.
 - Capology and Spotrac were nearly always identical, so they are treated as one source, not two.
@@ -20,7 +19,7 @@ All wages are reported estimates. Nothing here uses SalaryLeaks, and nothing is 
 - Capology's player profile pages are often stale after a 2026 transfer (still showing the old club); its club pages are more current. This matters for the audit of existing rows.
 - Agents read Capology, Spotrac, FBref and bet365 from search snippets (the sites cannot be fetched from the cloud environment); Salarysport pages were fetched directly.
 
-## Added (48)
+## Added: regulars (48)
 
 | Team | Player (FPL name) | Weekly | Source | Second source / notes |
 |---|---|---|---|---|
@@ -81,6 +80,52 @@ Rows to treat with care (worth a second look when a better source appears):
 - **Martinez, Lacroix, Cherif**: Salarysport figure, backed by one other list (Legit.ng, Legit.ng, TheSportsDB) within 15%.
 - **Kroupi.Jr**: talks over a new deal that would roughly double his wage are reported; nothing signed.
 
+## Added: fringe players (39)
+
+| Team | Player (FPL name) | Weekly | Source | Second source / notes |
+|---|---|---|---|---|
+| ARS | Mosquera | £55,000 | [Capology estimate, 2026/27](https://www.capology.com/player/cristhian-mosquera-38165/) | The National, Arsenal salaries 2026/27: £55,000 https://www.thenationalnews.com/sport/football/2026/07/30/arsenal-salaries-202627-declan-rice-and-kai-havertz-on-big-money-but-bukayo-saka-is-top-earner/ ; Salarysport 2026/27 club page: £62,000 https://salarysport.com/football/premier-league/arsenal-f.c./ |
+| ARS | Zubimendi | £75,000 | [The National, Arsenal salaries 2026/27](https://www.thenationalnews.com/sport/football/2026/07/30/arsenal-salaries-202627-declan-rice-and-kai-havertz-on-big-money-but-bukayo-saka-is-top-earner/) | bet365 News 2026 Arsenal guide: £90,000 https://news.bet365.com/en-gb/article/arsenal-salaries-and-player-wages-premier-league/2026071414114171507 ; Salarysport 2026/27 club page: £220,000 (its player page says £140,000) https://salarysport.com/football/premier-league/arsenal-f.c./ |
+| ARS | Arrizabalaga | £60,000 | [The National, Arsenal salaries 2026/27](https://www.thenationalnews.com/sport/football/2026/07/30/arsenal-salaries-202627-declan-rice-and-kai-havertz-on-big-money-but-bukayo-saka-is-top-earner/) | bet365 News 2026 Arsenal guide: £60,000 https://news.bet365.com/en-gb/article/arsenal-salaries-and-player-wages-premier-league/2026071414114171507 ; Salarysport 2026/27 club page: £100,000 https://salarysport.com/football/premier-league/arsenal-f.c./ |
+| AVL | M.Bizot | £45,000 | [Capology estimate, 2026/27](https://www.capology.com/player/marco-bizot-33307/) | Salarysport 2026/27 club page: £34,000 https://salarysport.com/football/premier-league/aston-villa/ |
+| AVL | Abraham | £140,000 | [Capology estimate, 2026/27](https://www.capology.com/player/tammy-abraham-35705/) | Salarysport 2026/27 club page: £130,000 https://salarysport.com/football/premier-league/aston-villa/ |
+| AVL | Garnacho | £110,000 | [Capology estimate, 2026/27 (Chelsea wage; on loan at Villa)](https://www.capology.com/player/alejandro-garnacho-38169/) | bet365 News Villa wage table: £120,000 https://news.bet365.com/en-gb/article/aston-villa-salaries-and-player-wages/2025070814594864990 ; Salarysport 2026/27 club page: £93,000 https://salarysport.com/football/premier-league/aston-villa/. On loan from Chelsea |
+| BHA | Svoboda | £30,000 | [bet365 News club wage list, 2026/27](https://news.bet365.com/en-gb/article/brighton-salaries-and-player-wages-premier-league/2026072015185995537) | Salarysport 2026/27 club page: £34,000 https://salarysport.com/football/premier-league/brighton-&-hove-albion/ |
+| BHA | Minteh | £50,000 | [bet365 News club wage list, 2026/27](https://news.bet365.com/en-gb/article/brighton-salaries-and-player-wages-premier-league/2026072015185995537) | Salarysport 2026/27 club page: £61,000 (its player page: £37,000) https://salarysport.com/football/premier-league/brighton-&-hove-albion/ |
+| BOU | Brooks | £80,000 | [bet365 News Bournemouth wage list (updated for 2026 signings)](https://news.bet365.com/en-gb/article/bournemouth-salaries-and-player-wages/2025070816213362248) | Salarysport 2026/27 club page: £72,000 https://salarysport.com/football/premier-league/afc-bournemouth/ |
+| BOU | Gannon-Doak | £30,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/player/_/id/94530/ben-doak) | Salarysport 2026/27 club page: £63,000 (player page £43,000) https://salarysport.com/football/premier-league/afc-bournemouth/ |
+| BOU | Adli | £70,000 | [bet365 News Bournemouth wage list (updated for 2026 signings)](https://news.bet365.com/en-gb/article/bournemouth-salaries-and-player-wages/2025070816213362248) | Capology player page: £60,000 (labelled 2025-26) https://www.capology.com/player/amine-adli-36656/ ; Salarysport 2026/27 club page: £88,000 https://salarysport.com/football/premier-league/afc-bournemouth/ |
+| BOU | Rodríguez | £35,000 | [bet365 News Bournemouth wage list (updated for 2026 signings)](https://news.bet365.com/en-gb/article/bournemouth-salaries-and-player-wages/2025070816213362248) | Salarysport 2026/27 club page: £45,000 https://salarysport.com/football/premier-league/afc-bournemouth/ |
+| BOU | Diakité | £90,000 | [Capology estimate, 2026/27](https://www.capology.com/club/bournemouth/salaries/) | Salarysport 2026/27 club page £83,000 https://salarysport.com/football/premier-league/afc-bournemouth/ |
+| BOU | Tóth.A | £40,000 | [Capology estimate, 2026/27](https://www.capology.com/club/bournemouth/salaries/) | Salarysport 2026/27 club page £48,000 https://salarysport.com/football/premier-league/afc-bournemouth/ |
+| BRE | Carvalho | £40,000 | [Capology estimate, 2026/27](https://www.capology.com/player/fabio-carvalho-37498/) | Spotrac 2026-27 Brentford payroll £45,000 https://www.spotrac.com/epl/brentford-fc/payroll; Salarysport 2026/27 club page £57,000 https://salarysport.com/football/premier-league/brentford/ |
+| BRE | Henry | £50,000 | [Capology estimate (current contract)](https://www.capology.com/player/rico-henry-35619/) | Salarysport 2026/27 club page £48,000 https://salarysport.com/football/premier-league/brentford/ |
+| CHE | Quenda | £90,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/chelsea-fc/payroll/_/year/2026) | Salarysport 2026/27 club page £61,000 https://salarysport.com/football/premier-league/chelsea-f.c./ |
+| CHE | Barco | £110,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/chelsea-fc/payroll/_/year/2026) | Salarysport 2026/27 club page £87,000 https://salarysport.com/football/premier-league/chelsea-f.c./ |
+| COV | Hamer | £40,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026) | Salarysport 2026/27 club page £39,000 https://salarysport.com/football/premier-league/coventry-city/ |
+| COV | Kesler-Hayden | £25,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026) | Salarysport 2026/27 club page £22,000 https://salarysport.com/football/premier-league/coventry-city/ |
+| COV | Latibeaudiere | £15,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/coventry-city/payroll/_/year/2026) | Salarysport 2026/27 club page £12,000 https://salarysport.com/football/premier-league/coventry-city/ |
+| CRY | Guessand | £80,000 | [Spotrac payroll, 2026/27 (Aston Villa wage; on loan at Palace)](https://www.spotrac.com/epl/crystal-palace/payroll) | Salarysport 2026/27 club page £54,000 https://salarysport.com/football/premier-league/crystal-palace/. On loan from Aston Villa |
+| CRY | Chadi Riad | £35,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/crystal-palace/payroll) | Salarysport 2026/27 club page £42,000 https://salarysport.com/football/premier-league/crystal-palace/ |
+| CRY | Chilwell | £80,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/crystal-palace/payroll) | Salarysport 2026/27 club page £68,000 https://salarysport.com/football/premier-league/crystal-palace/ |
+| CRY | Hughes | £60,000 | [Capology estimate (current contract)](https://www.capology.com/player/will-hughes-34806/) | Salarysport 2026/27 club page £56,000 https://salarysport.com/football/premier-league/crystal-palace/ |
+| CRY | Gozo | £20,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/crystal-palace/payroll) | Salarysport 2026/27 club page £25,000 https://salarysport.com/football/premier-league/crystal-palace/ |
+| EVE | Nørgaard | £70,000 | [Spotrac payroll, 2026/27](https://www.spotrac.com/epl/everton-fc/payroll) | Salarysport 2026/27 club page £77,000 https://salarysport.com/football/premier-league/everton-f.c./ |
+| FUL | Cairney | £35,000 | [Capology estimate; one-year extension January 2026](https://www.capology.com/player/tom-cairney-33258/) | Salarysport Fulham 2026/27 club page: £52,000/wk (player page £47,000), https://salarysport.com/football/premier-league/fulham/ |
+| HUL | McNair | £12,500 | [bet365 News Hull wages, July 2026](https://news.bet365.com/en-gb/article/hull-city-salaries-and-player-wages-premier-league/2026072311471311988) | Salarysport Hull 2026/27 club page: £15,000/wk, https://salarysport.com/football/premier-league/hull-city/ |
+| IPS | Furlong | £27,500 | [bet365 News Ipswich wages, July 2026](https://news.bet365.com/en-gb/article/ipswich-town-salaries-and-player-wages-premier-league/2026072311024223856) | Salarysport player page: £27,000/wk, https://salarysport.com/football/player/darnell-furlong/ (its club page says £37,000) |
+| IPS | McAteer | £20,000 | [Capology estimate, 2026/27](https://www.capology.com/player/kasey-mcateer-37217/) | Salarysport player page: £30,000/wk, https://salarysport.com/football/player/kasey-mcateer/ (its club page says £35,000) |
+| LEE | James | £75,000 | [Capology estimate (current contract)](https://www.capology.com/player/daniel-james-35744/) | Salarysport Leeds 2026/27 club page: £67,000/wk, https://salarysport.com/football/premier-league/leeds-united/ |
+| LEE | Gruev | £15,000 | [Capology estimate, 2026/27](https://www.capology.com/player/ilia-gruev-36652/) | bet365 News Leeds Premier League list (July 2026, citing Capology): £15,000/wk, https://news.bet365.com/en-gb/article/leeds-united-salaries-and-player-wages-premier-league/2026072310114762496 |
+| LIV | Tsimikas | £75,000 | [The National, Liverpool salaries 2026/27](https://www.thenationalnews.com/sport/football/2026/08/25/liverpool-salary-202627/) | Salarysport 2026/27 club page £130,000 (its player page says £110,000) https://salarysport.com/football/premier-league/liverpool-f.c./ |
+| MCI | Vitor Reis | £40,000 | [The National, Man City salaries 2026/27](https://www.thenationalnews.com/sport/football/2026/08/25/manchester-city-player-salaries-erling-haaland-leads-the-way-by-a-distance-in-202627/) | Salarysport 2026/27 club page £57,000 https://salarysport.com/football/premier-league/manchester-city-f.c./; Spotrac 2025-26 payroll £40,000 (£2,080,000 a year, to 2029) https://www.spotrac.com/epl/manchester-city-fc/payroll |
+| NFO | Netz | £35,000 | [Spotrac payroll; contract signed February 2026](https://www.spotrac.com/epl/nottingham-forest-fc) | Salarysport 2026/27 club page £40,000 https://salarysport.com/football/premier-league/nottingham-forest/; Capology player page £35,000 https://www.capology.com/player/luca-netz-37756/ |
+| NFO | Dominguez | £35,000 | [Capology estimate, 2026/27](https://www.capology.com/player/nicolas-dominguez-35974/) | Salarysport 2026/27 club page £59,000 https://salarysport.com/football/premier-league/nottingham-forest/; Spotrac 2025-26 £35,000 https://www.spotrac.com/epl/nottingham-forest-fc |
+| TOT | Bergvall | £60,000 | [Capology estimate, 2026/27](https://www.capology.com/player/lucas-bergvall-38750/) | Salarysport 2026/27 club page £85,000 https://salarysport.com/football/premier-league/tottenham-hotspur-f.c./; TEAMtalk contract list £60,000 (2025/26) https://www.teamtalk.com/tottenham-hotspur/the-key-contract-details-every-tottenham-first-team-player-expiry-dates-weekly-wages-agents |
+| TOT | Davies | £80,000 | [Capology estimate (current contract)](https://www.capology.com/player/ben-davies-34083/) | Salarysport 2026/27 club page £85,000 https://salarysport.com/football/premier-league/tottenham-hotspur-f.c./; TEAMtalk £80,000 https://www.teamtalk.com/tottenham-hotspur/spurs-wages-top-10-highest-paid-players |
+
+Fringe rows to treat with care: **Garnacho** and **Guessand** are on loan (parent-club wage shown; Villa reportedly want to end Garnacho's loan in January). **Henry, Hughes, James, Davies, Netz, McNair, Furlong** use a figure first published for 2025/26 on a contract that has not changed. **Gannon-Doak, Dominguez, Bergvall, Tsimikas, Vitor Reis**: Salarysport differs by more than 30%. **Zubimendi**: The National £75,000, bet365 News £90,000.
+
 ## Researched but not added (20 regulars)
 
 | Team | Player (FPL name) | Minutes | Best figure seen | Why not added |
@@ -106,106 +151,72 @@ Rows to treat with care (worth a second look when a better source appears):
 | LEE | Elvedi | 938 | £45,000 | Capology and Spotrac £45,000, Salarysport £79,000; his old Gladbach wage was about £59,000, so £45,000 looks low |
 | TOT | Van Hecke | 1080 | £170,000 | Capology, Spotrac and bet365 News £170,000, but Salarysport £120,000 and Football FanCast £100,000 |
 
-## Still missing: fringe players not yet researched (94)
+## Researched but not added (49 fringe players)
 
-| Team | Player (FPL name) | Full name | Minutes | Note |
+Mostly academy players and new signings for whom the only figure is Salarysport's, which is not reliable on its own.
+
+| Team | Player (FPL name) | Minutes | Best figure seen | Why not added |
 |---|---|---|---|---|
-| ARS | Mosquera | Cristhian Mosquera | 168 |  |
-| ARS | Zubimendi | Martín Zubimendi Ibáñez | 100 |  |
-| ARS | Dowman | Max Dowman | 29 |  |
-| ARS | Arrizabalaga | Kepa Arrizabalaga Revuelta | 20 |  |
-| AVL | Ruggeri | Matteo Ruggeri | 158 |  |
-| AVL | M.Bizot | Marco Bizot | 90 |  |
-| AVL | Abraham | Tammy Abraham | 71 |  |
-| AVL | Madjo | Brian Madjo | 52 |  |
-| AVL | Garnacho | Alejandro Garnacho Ferreyra | 34 |  |
-| AVL | Bogarde | Lamare Bogarde | 16 |  |
-| BHA | Svoboda | Michael Svoboda | 95 |  |
-| BHA | Hadjam | Jaouen Hadjam | 57 |  |
-| BHA | Minteh | Yankuba Minteh | 54 |  |
-| BHA | Osman | Ibrahim Osman | 53 |  |
-| BHA | David | Promise David | 23 |  |
-| BHA | Yohanna | Zadok Yohanna | 12 |  |
-| BHA | Azeez | Femi Azeez | 11 |  |
-| BHA | O'Riley | Matt O'Riley | 10 |  |
-| BOU | Brooks | David Brooks | 125 |  |
-| BOU | Gannon-Doak | Ben Gannon-Doak | 97 |  |
-| BOU | Adli | Amine Adli | 88 |  |
-| BOU | Rodríguez | Álvaro Rodríguez | 74 |  |
-| BOU | Diakité | Bafodé Diakité | 33 |  |
-| BOU | Jebbison | Daniel Jebbison | 31 |  |
-| BOU | Sanchez | Juanlu Sánchez | 18 |  |
-| BOU | Tóth.A | Alex Tóth | 17 |  |
-| BOU | Soler | Julio Soler Barreto | 6 |  |
-| BRE | Carvalho | Fábio Freitas Gouveia Carvalho | 17 |  |
-| BRE | Henry | Rico Henry | 2 |  |
-| CHE | Quenda | Geovany Quenda | 133 |  |
-| CHE | Barco | Valentín Barco | 124 |  |
-| CHE | Sánchez | Robert Lynch Sánchez | 90 | Has joined Como on loan for the rest of the season |
-| CHE | Nicoll-Jazuli | Mahdi Nicoll-Jazuli | 3 |  |
-| COV | Hamer | Gustavo Hamer | 152 |  |
-| COV | Kesler-Hayden | Kaine Kesler-Hayden | 3 |  |
-| COV | Latibeaudiere | Joel Latibeaudiere | 1 |  |
-| CRY | Ahanor | Honest Ahanor | 160 |  |
-| CRY | Guessand | Evann Guessand | 146 |  |
-| CRY | Osorio | Darío Osorio | 90 |  |
-| CRY | Chadi Riad | Chadi Riad Dnanou | 72 |  |
-| CRY | Chilwell | Ben Chilwell | 69 |  |
-| CRY | Hughes | Will Hughes | 44 |  |
-| CRY | Gozo | Zavier Gozo | 36 |  |
-| EVE | Beto | Norberto Bercique Gomes Betuncal | 31 | Has joined Fiorentina permanently |
-| EVE | Alcaraz | Carlos Alcaraz Durán | 23 |  |
-| EVE | Nørgaard | Christian Nørgaard | 10 |  |
-| FUL | Larsson | Hugo Larsson | 155 |  |
-| FUL | J.Cuenca | Jorge Cuenca Barreno | 90 |  |
-| FUL | Kevin | Kevin Santos Lopes de Macedo | 75 |  |
-| FUL | Cairney | Tom Cairney | 54 |  |
-| FUL | Ángel | Manuel Ángel Morán Ibáñez | 19 |  |
-| HUL | Gelhardt | Joe Gelhardt | 128 |  |
-| HUL | Morita | Hidemasa Morita | 106 |  |
-| HUL | Drameh | Cody Drameh | 65 | Has joined Genoa permanently |
-| HUL | Millar | Liam Millar | 50 | Has joined Birmingham on loan for the rest of the season |
-| HUL | Vaz | Robinio Vaz | 50 |  |
-| HUL | Hjertø-Dahl | Jens Hjertø-Dahl | 30 |  |
-| HUL | McNair | Paddy McNair | 26 |  |
-| HUL | Mouzakitis | Christos Mouzakitis | 18 |  |
-| HUL | Ansah | Ilyas Ansah | 6 |  |
-| IPS | Akpom | Chuba Akpom | 124 |  |
-| IPS | Furlong | Darnell Furlong | 107 |  |
-| IPS | Matusiwa | Azor Matusiwa | 48 |  |
-| IPS | McAteer | Kasey McAteer | 42 |  |
-| IPS | Walle Egeli | Sindre Walle Egeli | 19 |  |
-| LEE | James | Daniel James | 161 |  |
-| LEE | Bard | Melvin Bard | 161 |  |
-| LEE | Bahoya | Jean-Mattéo Bahoya | 11 |  |
-| LEE | Gruev | Ilia Gruev | 1 |  |
-| LIV | Koumas | Lewis Koumas | 148 |  |
-| LIV | Tsimikas | Kostas Tsimikas | 137 |  |
-| MCI | Lewis | Rico Lewis | 101 |  |
-| MCI | Allan | Allan Andrade Elias | 41 |  |
-| MCI | McAidoo | Ryan McAidoo | 32 |  |
-| MCI | Vitor Reis | Vitor de Oliveira Nunes dos Reis | 1 |  |
-| MCI | Braithwaite | Kaden Braithwaite | 1 |  |
-| MUN | Lacey | Shea Lacey | 66 |  |
-| NEW | Touré | Bazoumana Touré | 118 |  |
-| NEW | Bamba | Aladji Bamba | 34 |  |
-| NEW | Woltemade | Nick Woltemade | 19 | Has joined Juventus on loan for the rest of the season |
-| NFO | I.Sangaré | Ibrahim Sangaré | 170 |  |
-| NFO | Netz | Luca Netz | 76 |  |
-| NFO | Dominguez | Nicolás Domínguez | 74 |  |
-| SUN | Fofana | Malick Fofana | 145 |  |
-| SUN | Methalie | Dayann Méthalie | 108 |  |
-| SUN | Tutierov | Tymur Tutierov | 83 |  |
-| SUN | Jocelin.T | Djiamgone Jocelin Ta Bi | 25 |  |
-| SUN | J.Angulo | Juan Angulo | 9 |  |
-| SUN | Mundle | Romaine Mundle | 1 |  |
-| TOT | Bergvall | Lucas Bergvall | 169 |  |
-| TOT | Williams-Barnett | Luca Williams-Barnett | 91 |  |
-| TOT | Moore | Mikey Moore | 89 | Has joined FC Köln on loan for the rest of the season |
-| TOT | Tosin | Tosin Adarabioyo | 75 |  |
-| TOT | Davies | Ben Davies | 22 |  |
+| ARS | Dowman | 29 | £35,000 | Capology £35,000 is his professional deal, which only starts on his 17th birthday (31 December 2026); he is a scholar until then. Add in January |
+| AVL | Ruggeri | 158 | none | No usable 2026/27 figure. bet365 table snippet lists £120,000 (the URL is dated July 2025 but the table includes 2026 signings, so it has been updated; snippet only). Salarysport club page £89,000, Salarysport player page... |
+| AVL | Madjo | 52 | £5,500 | Only Salarysport lists him (£5,500), and it looks auto-generated. No Capology, Spotrac, bet365 or press figure found. A blog (iconpolls) quotes a video-game figure: ignored. Treat as effectively unknown. |
+| AVL | Bogarde | 16 | £30,000 | Salarysport club page £30,000 but its own player page says £8,000 (pre-April-2025 contract, as does Capology-based 2024-25 data of £416,000 a year). No current Capology/Spotrac figure seen (Spotrac lists a 2025 extension, no... |
+| BHA | Hadjam | 57 | £33,000 | Only Salarysport gives a figure (£33,000, contract to 2031). Not in the bet365 2026/27 Brighton table; no Capology or Spotrac figure seen. |
+| BHA | Osman | 53 | £30,000 | Conflicting. Two search summaries of the same bet365 page gave £30,000 and £20,000, so the snippet reading is unreliable; Salarysport says £16,000. Spotrac shows a 2025-26 figure of 2.34m a year (currency unclear in snippet;... |
+| BHA | David | 23 | £2,800 | Stale and almost certainly not his real pay: the £2,800 is Salarysport's figure from his Union SG contract. Capology's page for him is paywalled. No Brighton wage reported anywhere. I would treat this as 'none' for publishing... |
+| BHA | Yohanna | 12 | £40,000 | 2026/27 figures for the current club, but they conflict by 2x (bet365 £40,000 snippet v Salarysport £20,000) and no Capology/Spotrac figure was found. Club said terms undisclosed. |
+| BHA | Azeez | 11 | £45,000 | bet365 News £45,000, but the list is dated before he signed; Salarysport £37,000; Capology still shows his Millwall wage |
+| BHA | O'Riley | 10 | £75,000 | Conflicting. bet365 2026/27 table snippet £75,000; Salarysport £55,000 / £49,000; Capology-based 2024-25 figures were £50,000 to £65,000 and Spotrac 2024-25 £50,000. No current Capology figure seen. Several content-farm 'leak'... |
+| BOU | Jebbison | 31 | £30,000 | Sources conflict: Capology club page and Spotrac multi-year table £30,000/wk (£1.56m); Spotrac 2026-27 payroll table and Salarysport £20,000/wk. Labelled 2026/27 for Bournemouth but unresolved, hence low. Loan status this season... |
+| BOU | Sanchez | 18 | £45,000 | 2026/27 figure for current club, but sources conflict badly: Capology £45,000/wk (£2.34m, and it shows expiry 2027, which is wrong: deal runs to 2031), Spotrac payroll about £48,000 (£2.5m/52, my conversion), Salarysport £80,000.... |
+| BOU | Soler | 6 | £30,000 | Capology snippet (£30,000) had the first name cut off; Spotrac shows £20,000 |
+| CHE | Nicoll-Jazuli | 3 | £1,400 | 16-year-old on a scholarship deal agreed July 2026 (David Ornstein, via footballtransfers.com); expected to sign professional terms when he turns 17 in January 2027. No press or Capology/Spotrac wage. The £1,400 Salarysport... |
+| CRY | Ahanor | 160 | £20,000 | On loan from Atalanta for 2026/27; Chelsea have agreed to sign him in 2027 (ESPN, theScore). Spotrac lists £20,000/wk (£1.04m) with no expiry, the same placeholder-looking figure as Osorio. No Atalanta wage or press figure found. |
+| CRY | Osorio | 90 | £20,000 | On loan from Midtjylland. Spotrac £20,000/wk with no expiry (placeholder-looking); Salarysport £7,500 (probably his Midtjylland wage). Sources conflict badly; no press figure. An emol.com article (2 Sept 2026) appears to discuss... |
+| EVE | Alcaraz | 23 | £25,000 | Sources conflict badly: Spotrac £25,000/wk (£1.3m, expiry 2027) and Capology English profile £25,000 (other-language Capology profiles £20,000) against Salarysport £57,000. No press wage figure found. |
+| FUL | Larsson | 155 | £46,800 | On loan from Eintracht Frankfurt; only a converted euro figure (about £46,800) with no season stated |
+| FUL | J.Cuenca | 90 | £25,000 | Capology £25,000 against Salarysport £60,000 |
+| FUL | Kevin | 75 | £70,000 | No Capology or Spotrac figure surfaced. Salarysport's club page says £70,000 but its own player page says £60,000; TransferFeed implies about £50,000. Sources disagree by up to 40%. Figure is labelled 2026/27 for Fulham but is... |
+| FUL | Ángel | 19 | £21,000 | Only Salarysport gives a figure (£21,000). No Capology, Spotrac or press wage found. Labelled 2026/27 for Fulham but aggregator-only. |
+| HUL | Gelhardt | 128 | £15,000 | Capology says £15,000/wk for 2026-27 but lists him as a Leeds player, i.e. the old Leeds contract; he signed a new Hull deal in August 2026, so this is STALE. Yorkshire Evening Post noted matching his Leeds terms would be a... |
+| HUL | Morita | 106 | £39,000 | Salarysport's club page says £39,000 but another Salarysport page says £26,000. Capology profile exists but the figure is behind its paywall. No other source. |
+| HUL | Vaz | 50 | £24,800 | On loan: parent-club wage. FootMercato gives EUR 1.5m/yr at Roma (/52 x0.86 = about £24,800/wk); Salarysport gives £44,000. They conflict by about 75%. The only other figure seen was on SalaryLeaks and was ignored. Not a reliable... |
+| HUL | Hjertø-Dahl | 30 | £33,000 | Only Salarysport gives a figure. No Capology, Spotrac or press wage found. |
+| HUL | Mouzakitis | 18 | £28,000 | Only Salarysport gives a figure (£28,000 on both club and player pages). No Capology, Spotrac or press wage found. |
+| HUL | Ansah | 6 | £45,000 | Salarysport's own pages disagree badly (£45,000 on the club page, about £21,000 implied by its US page). No Capology, Spotrac or press wage found. |
+| IPS | Akpom | 124 | £57,000 | Sources conflict badly. Capology's £26,000 is the 2025-26 loan-era figure (expiry shown as June 2026) and predates the permanent contract. Salarysport says £57,000 on its club page and £80,000 on its player page. He was reported... |
+| IPS | Matusiwa | 48 | £30,000 | Capology/bet365 £30,000 is a 2025/26 (Championship) figure; Salarysport £43,000 |
+| IPS | Walle Egeli | 19 | £15,000 | bet365 £15,000 is a 2025/26 (Championship) figure; Salarysport £20,000 or more |
+| LEE | Bard | 161 | £17,000 | On loan, so the parent-club (Nice) wage is what is wanted; none found. Only Salarysport gives a figure (£17,000 under Leeds). |
+| LEE | Bahoya | 11 | £21,000 | On loan with an obligation to buy. Only Salarysport gives a figure (£21,000 under Leeds); no Capology, Spotrac or press wage found. |
+| LIV | Koumas | 148 | £7,200 | Only Salarysport gives a figure and its pages disagree (£7,200 v £5,000). He is not on The National's 2026/27 Liverpool list, which stops at £25,000/wk. No Capology or Spotrac figure surfaced. |
+| MCI | Lewis | 101 | £25,000 | The National lists £25,000 for 2026/27 and Spotrac 2025-26 shows the same, but £25,000 is the figure the Daily Star reported for his 2023 contract; he signed a new five-year deal to 2030 in September 2025, so it is probably... |
+| MCI | Allan | 41 | £59,000 | Salarysport only (aggregator; never medium alone). It is a 2026/27 figure for the current club. No Capology/Spotrac/press wage figure found; transfer reports give only fee and contract length. |
+| MCI | McAidoo | 32 | £13,000 | Salarysport only and its own pages disagree (£13,000 vs £2,700). Looks auto-generated. No Capology/Spotrac figure found. |
+| MCI | Braithwaite | 1 | £6,000 | Salarysport only, and the fetched page (£6,000) disagrees with a search snippet of it (£3,000). No Capology/Spotrac figure found. |
+| MUN | Lacey | 66 | £3,100 | Salarysport only and its pages disagree (£3,100 vs £1,600; contract end 2029 vs 2027). No Capology/Spotrac or press figure found. (A SalaryLeaks figure appeared in results and was ignored.) |
+| NEW | Touré | 118 | none | No figure given because the only source contradicts itself: Salarysport club page £120,000, its player page £28,000 (contract to 2029). No Capology/Spotrac or press wage figure found in search snippets. |
+| NEW | Bamba | 34 | none | No figure given: Salarysport club page says £53,000 but its player page says £100 a week, clearly a placeholder. No Capology/Spotrac or press wage figure found. |
+| NFO | I.Sangaré | 170 | £75,000 | STALE: he signed a new contract to June 2029 on 28 July 2026 (terms undisclosed). Capology's £75,000 is labelled 2025-26 and still shows a 2028 expiry, so it predates the new deal. One report on the extension quoted an annual... |
+| SUN | Fofana | 145 | none | No figure given: the fetched Salarysport club page read £69,000 but search snippets of Salarysport's Sunderland table and player page say £16,000 (about $21,280). Neither is reliable for a club-record signing. No Capology/Spotrac... |
+| SUN | Methalie | 108 | none | No figure given: fetched Salarysport club page read £67,000, another Salarysport page says £844 a week (carried over from Toulouse). No Capology/Spotrac or press wage figure found. |
+| SUN | Tutierov | 83 | £7,600 | Salarysport only; looks auto-generated. No other source found. Join date not researched. |
+| SUN | Jocelin.T | 25 | £15,000 | Salarysport only (consistent across its pages at £15,000) so capped at low. No Capology/Spotrac figure seen. |
+| SUN | J.Angulo | 9 | £15,000 | Salarysport only. Do not confuse with Nilson Angulo (Capology £25,000) or Capology's 'Juan Angulo' profile, which is a 36-year-old Colombian defender. No press wage figure found. |
+| SUN | Mundle | 1 | £10,000 | bet365 £10,000 may be from the July 2025 list; Salarysport £21,000 to £28,000 |
+| TOT | Williams-Barnett | 91 | £19,000 | Salarysport only; looks auto-generated. PA reported in November 2026 that he has agreed a new long-term deal, terms unknown, so any figure may already be out of date. |
+| TOT | Tosin | 75 | £77,000 | The £77,000 is a 2026/27 figure for Spurs but Salarysport only. Capology's player page (£120,000, £6.24m a year) still shows Chelsea, so it is his OLD wage. No report of his Spurs terms found. |
 
-Players marked "Has joined ..." have left the league; `build.py` skips departed players, so they will be listed here but not added.
+## Left the league (6; not added, `build.py` skips departed players)
+
+| Team | Player | Minutes | FPL note |
+|---|---|---|---|
+| CHE | Sánchez | 90 | Has joined Como on loan for the rest of the season |
+| EVE | Beto | 31 | Has joined Fiorentina permanently |
+| HUL | Drameh | 65 | Has joined Genoa permanently |
+| HUL | Millar | 50 | Has joined Birmingham on loan for the rest of the season |
+| NEW | Woltemade | 19 | Has joined Juventus on loan for the rest of the season |
+| TOT | Moore | 89 | Has joined FC Köln on loan for the rest of the season |
 
 ## Audit of the 311 existing rows
 
@@ -291,8 +302,7 @@ None yet.
 
 ## Still to do
 
-1. Research the 94 fringe players (about five batches of 20).
-2. Re-research the flagged existing rows above, plus every existing row that cites a Capology player profile for a player who moved club in 2026.
-3. Light second-source check on the remaining rows, highest earners first.
-4. Second pass on the 20 held-back regulars if a better source appears (The National's club salary lists are the best candidate, but thenationalnews.com is blocked from the cloud environment).
-5. Rebuild, render, spot-check pages, then deploy.
+1. Re-research the flagged existing rows above, plus every existing row that cites a Capology player profile for a player who moved club in 2026.
+2. Light second-source check on the remaining rows, highest earners first.
+3. Second pass on the 69 held-back players if a better source appears (The National's club salary lists are the best candidate, but thenationalnews.com is blocked from the cloud environment). Add Dowman after 31 December 2026.
+4. Rebuild, render, spot-check pages, then deploy.
