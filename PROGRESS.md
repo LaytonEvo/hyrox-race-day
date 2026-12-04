@@ -3,7 +3,7 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-04 - Wage task deployed: 311 -> 401 rows, all original rows audited once, then 108 figures independently re-checked (7 fixed). Merged with a parallel session's turn 1.
+**Last updated:** 2026-12-04 - Season simulator game built (not deployed). Wage task deployed: 311 -> 401 rows, all original rows audited once, then 108 figures independently re-checked (7 fixed). Merged with a parallel session's turn 1.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
@@ -14,6 +14,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
   - *Caveat*: every audit figure was read from search snippets (capology.com, spotrac.com, fbref.com and bet365 News cannot be fetched here). Layton to spot-check the biggest changes on the pages themselves: Rogers £280k, Caicedo £250k, Palmer £220k, João Pedro £200k, A.Becker £250k, Foden £300k, Mount £150k.
   - *Left over (optional follow-up session)*: the 11 unapplied proposals and 28 doubtful rows (Van de Ven, Szoboszlai, Gakpo, Wirtz, Henderson (CRY), Maguire, Suzuki, Doku, Hall, Roefs and others: new contracts, or list figures that may include bonuses); second pass on the 69 held-back players; add Dowman (ARS) after his professional deal starts on 31 Dec 2026.
   - *Method notes*: Capology and Spotrac 2026/27 lists were revised upward in autumn 2026 (Chelsea and Forest most), so July/August snapshots (The National, bet365 News, Football Whispers) run low. Capology player profiles go stale after transfers; club pages are current. Salarysport is erratic: never add or change on it alone. A web search limited to spotrac.com for "2026-27 <club> payroll <player names> weekly" returns per-player figures in snippets.
+- [ ] **Season simulator game** (`pay-per-minute/season.html`, `/premier-league/season-simulator/`). Built 4 Dec 2026 on `claude/fervent-tesla-m5jr61`, **not deployed yet**: Layton to try it, then say when to push to the deploy branch. Sign an XI from shortlists of five (two reshuffles), simulate 38 games against the other 19 clubs' most-used elevens. Two aims: win the league on the lowest wage bill, get relegated on the highest. Daily draw (same shortlists for everyone) or random; records saved in the browser; share link replays the season. Inspired by 38-0.app's genre only: own name, look, draft mechanic and data. Ideas not built: January transfer gamble, global leaderboard (needs a database), a third "survive on a shoestring" aim, a custom share card.
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)

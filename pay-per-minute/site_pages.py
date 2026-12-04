@@ -34,7 +34,7 @@ CLUB_COLOURS = {
     "LEE": "#1D428A", "LIV": "#C8102E", "MCI": "#5B9FD6", "MUN": "#DA291C", "NEW": "#241F20", "NFO": "#DD0000",
     "TOT": "#132257", "SUN": "#EB172B",
 }
-GAMES = [("daily.html", "daily"), ("draft.html", "draft"), ("guess.html", "guess-the-wage"), ("imposter.html", "imposter"),
+GAMES = [("daily.html", "daily"), ("season.html", "season-simulator"), ("draft.html", "draft"), ("guess.html", "guess-the-wage"), ("imposter.html", "imposter"),
          ("game.html", "higher-or-lower"), ("costs-more.html", "what-costs-more")]
 LEGACY_DIRS = ["players", "clubs", "premier-league-wages", "premier-league-manager-salaries", "team-of-the-week",
                "north-south-divide", "game", "daily", "draft", "guess-the-wage", "imposter", "what-costs-more"]
@@ -218,7 +218,8 @@ PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players
            ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"),
            ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
            ("/premier-league/paid-to-watch/", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
-GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/draft/", "trophy", "Wage-cap draft"),
+GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/season-simulator/", "whistle", "Season simulator"),
+              ("/premier-league/draft/", "trophy", "Wage-cap draft"),
               ("/premier-league/guess-the-wage/", "note", "Guess the wage"), ("/premier-league/imposter/", "users", "Who's the imposter?"),
               ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
 GOLF_MENU = [("/golf/", "trophy", "Prize money per shot"), ("/golf/masters/prize-money/", "target", "The Masters"),
@@ -1266,6 +1267,7 @@ a.hs:hover { border-color: var(--ink); }
 
 GAME_BLURBS = {
     "/premier-league/daily/": "Five rounds, the same for everyone, new every day. Share your score.",
+    "/premier-league/season-simulator/": "Sign an XI, play 38 games. Win the title on the cheap, or go down in style.",
     "/premier-league/draft/": "Build an XI under a £1m-a-week cap and see how close you get to the best.",
     "/premier-league/guess-the-wage/": "Read the stats, slide to a weekly wage, score up to 100 a player.",
     "/premier-league/imposter/": "Three players earn about the same. One is miles off. Spot them.",
@@ -1276,6 +1278,8 @@ GAME_BLURBS = {
 GAME_HOWTO = {  # crawlable how-to text for the games hub (the games themselves are JavaScript)
     "/premier-league/daily/": "Every day brings five new rounds, the same for every player in the UK, picked from the Premier League wage data. "
                               "Answer each one, then share your score as a grid of emoji without spoiling the answers.",
+    "/premier-league/season-simulator/": "Sign eleven Premier League players from shortlists at their reported wages, then simulate a full 38-game season "
+                                         "against the other 19 clubs. Try to win the league with the lowest wage bill, or to get relegated with the highest.",
     "/premier-league/draft/": "Pick a goalkeeper, defenders, midfielders and forwards without going over a £1m-a-week wage cap. "
                               "Your XI is scored on this season's real FPL points, then compared with the best team the cap allows.",
     "/premier-league/guess-the-wage/": "You see a player's stats but not his wage. Slide to your guess of his weekly salary: the closer you get, "
@@ -1301,8 +1305,8 @@ def render_games(assets, data):
     crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Games", "/premier-league/games/")]
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>Free, no sign-up</span></div>'
-            + "<h1>Premier League quiz games</h1><p class='answer'>Six free football money games built on real Premier League wages and stats: "
-              "<strong>guess the wage</strong>, <strong>higher or lower</strong>, <strong>spot the imposter</strong>, a <strong>wage-cap draft</strong>, "
+            + "<h1>Premier League quiz games</h1><p class='answer'>Seven free football money games built on real Premier League wages and stats: "
+              "a <strong>season simulator</strong>, <strong>guess the wage</strong>, <strong>higher or lower</strong>, <strong>spot the imposter</strong>, a <strong>wage-cap draft</strong>, "
               "<strong>what costs more?</strong> and a <strong>daily challenge</strong>.</p></header>"
             + f'<div class="games">{cards}</div>' + signup_html() + howto + faq_html(qas))
     ld = [itemlist_ld("Premier League quiz games", [(l, h) for h, _, l in GAMES_MENU])]
@@ -1580,6 +1584,7 @@ def make_cards(data, ranks):
         for pth in paths:
             C(pth, kicker=f"Premier League {season} · gameweek {g['gw']}", title="Team of the week", line="Value XI, Overpaid XI and the best-paid players who didn't play.")
     games = {"daily": ("Daily challenge", "Five rounds, same for everyone, new every day."), "draft": ("Wage-cap draft", "Build an XI under a £1m-a-week cap."),
+             "season-simulator": ("Season simulator", "Win the league on the cheap. Or go down in style."),
              "guess-the-wage": ("Guess the wage", "Read the stats. Guess the weekly wage."), "imposter": ("Who's the imposter?", "Three earn the same. One is miles off."),
              "higher-or-lower": ("Higher or lower", "Who's paid more per minute played?"), "what-costs-more": ("What costs more?", "A Haaland goal or a house in Chelsea?")}
     for slug, (t, l) in games.items():
