@@ -21,13 +21,13 @@
      34,
      37,
      36,
-     32,
+     142,
      13,
      483,
      45,
      411,
-     379,
-     346
+     106,
+     379
     ],
     "bench": [
      28,
@@ -38,8 +38,8 @@
      159,
      627,
      452,
-     401,
      380,
+     401,
      25
     ]
    },
@@ -78,6 +78,18 @@
      "og": 0,
      "r": 5.8,
      "v": 11
+    },
+    "142": {
+     "id": 142,
+     "m": 90,
+     "g": 0,
+     "a": 0,
+     "sv": 0,
+     "cs": 0,
+     "gc": 2,
+     "og": 0,
+     "r": 5.9,
+     "v": 19
     },
     "145": {
      "id": 145,
@@ -181,18 +193,6 @@
      "gc": 0,
      "og": 0,
      "r": null
-    },
-    "32": {
-     "id": 32,
-     "m": 90,
-     "g": 0,
-     "a": 0,
-     "sv": 0,
-     "cs": 0,
-     "gc": 4,
-     "og": 0,
-     "r": 5.0,
-     "v": 19
     },
     "416": {
      "id": 416,
@@ -312,18 +312,6 @@
      "r": 7.6,
      "v": 85
     },
-    "346": {
-     "id": 346,
-     "m": 90,
-     "g": 0,
-     "a": 0,
-     "sv": 0,
-     "cs": 1,
-     "gc": 0,
-     "og": 0,
-     "r": 5.5,
-     "v": 22
-    },
     "350": {
      "id": 350,
      "m": 90,
@@ -334,7 +322,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.8,
-     "v": 15
+     "v": 20
     },
     "483": {
      "id": 483,
@@ -348,6 +336,18 @@
      "r": 5.4,
      "v": 15
     },
+    "106": {
+     "id": 106,
+     "m": 82,
+     "g": 0,
+     "a": 0,
+     "sv": 0,
+     "cs": 1,
+     "gc": 0,
+     "og": 0,
+     "r": 5.4,
+     "v": 16
+    },
     "379": {
      "id": 379,
      "m": 90,
@@ -358,7 +358,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.9,
-     "v": 16
+     "v": 17
     },
     "244": {
      "id": 244,
@@ -453,12 +453,12 @@
      200,
      356,
      503,
+     405,
      15,
      372,
-     405,
      26,
-     166,
-     401
+     106,
+     166
     ],
     "bench": [
      442,
@@ -522,18 +522,6 @@
      "r": 5.5,
      "v": 7
     },
-    "401": {
-     "id": 401,
-     "m": 90,
-     "g": 0,
-     "a": 0,
-     "sv": 0,
-     "cs": 0,
-     "gc": 2,
-     "og": 0,
-     "r": 6.4,
-     "v": 30
-    },
     "277": {
      "id": 277,
      "m": 90,
@@ -556,7 +544,7 @@
      "gc": 0,
      "og": 0,
      "r": 5.7,
-     "v": 17
+     "v": 16
     },
     "279": {
      "id": 279,
@@ -766,7 +754,7 @@
      "gc": 2,
      "og": 0,
      "r": 4.9,
-     "v": 6
+     "v": 12
     },
     "94": {
      "id": 94,
@@ -791,6 +779,18 @@
      "og": 0,
      "r": 6.0,
      "v": 16
+    },
+    "106": {
+     "id": 106,
+     "m": 90,
+     "g": 0,
+     "a": 0,
+     "sv": 0,
+     "cs": 0,
+     "gc": 1,
+     "og": 0,
+     "r": 5.7,
+     "v": 25
     },
     "238": {
      "id": 238,
@@ -985,7 +985,7 @@
      "gc": 0,
      "og": 0,
      "r": 6.1,
-     "v": 22
+     "v": 24
     },
     "280": {
      "id": 280,
@@ -1243,7 +1243,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.4,
-     "v": 16
+     "v": 15
     },
     "242": {
      "id": 242,
@@ -1428,7 +1428,7 @@
      "gc": 0,
      "og": 0,
      "r": 5.9,
-     "v": 16
+     "v": 17
     },
     "533": {
      "id": 533,
@@ -1440,7 +1440,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.3,
-     "v": 23
+     "v": 24
     },
     "152": {
      "id": 152,
@@ -1520,7 +1520,7 @@
      "gc": 1,
      "og": 0,
      "r": 5.9,
-     "v": 26
+     "v": 25
     },
     "37": {
      "id": 37,
@@ -1882,7 +1882,7 @@
      "gc": 3,
      "og": 0,
      "r": 6.0,
-     "v": 18
+     "v": 20
     },
     "16": {
      "id": 16,
@@ -2044,7 +2044,7 @@
      "gc": 3,
      "og": 0,
      "r": 5.3,
-     "v": 12
+     "v": 11
     },
     "203": {
      "id": 203,
@@ -2128,7 +2128,7 @@
      "gc": 0,
      "og": 0,
      "r": 5.6,
-     "v": 8
+     "v": 7
     },
     "380": {
      "id": 380,
@@ -2164,9 +2164,9 @@
      173,
      175,
      304,
-     340,
      210,
-     642,
+     340,
+     545,
      599,
      194,
      79
@@ -2199,18 +2199,6 @@
     ]
    },
    "stats": {
-    "642": {
-     "id": 642,
-     "m": 85,
-     "g": 0,
-     "a": 1,
-     "sv": 0,
-     "cs": 0,
-     "gc": 2,
-     "og": 0,
-     "r": 7.7,
-     "v": 79
-    },
     "6": {
      "id": 6,
      "m": 0,
@@ -2289,6 +2277,18 @@
      "gc": 0,
      "og": 0,
      "r": null
+    },
+    "545": {
+     "id": 545,
+     "m": 90,
+     "g": 0,
+     "a": 0,
+     "sv": 0,
+     "cs": 0,
+     "gc": 2,
+     "og": 0,
+     "r": 7.0,
+     "v": 80
     },
     "167": {
      "id": 167,
@@ -2454,7 +2454,7 @@
      "gc": 1,
      "og": 0,
      "r": 7.5,
-     "v": 89
+     "v": 81
     },
     "599": {
      "id": 599,
@@ -2466,7 +2466,7 @@
      "gc": 1,
      "og": 0,
      "r": 7.8,
-     "v": 89
+     "v": 90
     },
     "350": {
      "id": 350,
@@ -2478,7 +2478,7 @@
      "gc": 3,
      "og": 0,
      "r": 5.2,
-     "v": 6
+     "v": 12
     },
     "356": {
      "id": 356,
@@ -2597,7 +2597,7 @@
      60,
      129,
      127,
-     268,
+     261,
      138,
      194,
      79
@@ -2690,6 +2690,18 @@
      "r": 6.0,
      "v": 21
     },
+    "261": {
+     "id": 261,
+     "m": 90,
+     "g": 1,
+     "a": 0,
+     "sv": 0,
+     "cs": 1,
+     "gc": 0,
+     "og": 0,
+     "r": 9.1,
+     "v": 78
+    },
     "390": {
      "id": 390,
      "m": 90,
@@ -2724,18 +2736,6 @@
      "og": 0,
      "r": 7.8,
      "v": 79
-    },
-    "268": {
-     "id": 268,
-     "m": 77,
-     "g": 0,
-     "a": 0,
-     "sv": 0,
-     "cs": 1,
-     "gc": 0,
-     "og": 0,
-     "r": 6.6,
-     "v": 78
     },
     "142": {
      "id": 142,
@@ -2828,7 +2828,7 @@
      "gc": 0,
      "og": 0,
      "r": 5.9,
-     "v": 17
+     "v": 16
     },
     "426": {
      "id": 426,
@@ -2840,7 +2840,7 @@
      "gc": 1,
      "og": 0,
      "r": 5.7,
-     "v": 11
+     "v": 10
     },
     "429": {
      "id": 429,
@@ -2932,7 +2932,7 @@
      "gc": 0,
      "og": 0,
      "r": 7.9,
-     "v": 69
+     "v": 70
     },
     "464": {
      "id": 464,
@@ -3233,7 +3233,7 @@
      "gc": 3,
      "og": 0,
      "r": 5.1,
-     "v": 12
+     "v": 11
     },
     "420": {
      "id": 420,
@@ -3628,7 +3628,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.7,
-     "v": 19
+     "v": 18
     },
     "419": {
      "id": 419,
@@ -3733,7 +3733,7 @@
      "gc": 1,
      "og": 0,
      "r": 5.8,
-     "v": 15
+     "v": 22
     },
     "356": {
      "id": 356,
@@ -3864,7 +3864,7 @@
      "gc": 1,
      "og": 0,
      "r": 5.9,
-     "v": 16
+     "v": 17
     },
     "380": {
      "id": 380,
@@ -4481,7 +4481,7 @@
      "gc": 4,
      "og": 0,
      "r": 5.4,
-     "v": 11
+     "v": 10
     },
     "411": {
      "id": 411,
@@ -4760,8 +4760,8 @@
     "overpaid": [
      384,
      418,
-     420,
      4,
+     420,
      388,
      627,
      40,
@@ -4795,7 +4795,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.8,
-     "v": 14
+     "v": 13
     },
     "4": {
      "id": 4,
@@ -4807,7 +4807,7 @@
      "gc": 2,
      "og": 0,
      "r": 5.9,
-     "v": 21
+     "v": 20
     },
     "388": {
      "id": 388,
@@ -5157,7 +5157,7 @@
      "gc": 1,
      "og": 0,
      "r": 5.4,
-     "v": 3
+     "v": 4
     },
     "380": {
      "id": 380,
@@ -17189,36 +17189,6 @@
      0
     ]
    },
-   "461": {
-    "m": [
-     0,
-     1,
-     0,
-     33,
-     16,
-     31,
-     34,
-     0,
-     3,
-     0,
-     0,
-     0
-    ],
-    "p": [
-     0,
-     1,
-     0,
-     6,
-     1,
-     1,
-     1,
-     0,
-     1,
-     0,
-     0,
-     0
-    ]
-   },
    "263": {
     "m": [
      17,
@@ -17291,7 +17261,7 @@
   "FUL": "2026-12-03",
   "CHE": "2026-12-02"
  },
- "built_at": "2026-12-04T09:41:39+00:00",
+ "built_at": "2026-12-04T09:44:29+00:00",
  "managers": [
   {
    "team": "ARS",
@@ -17309,8 +17279,8 @@
    "ga": 10,
    "games": 13,
    "pts": 30,
-   "days": 104.67475694444444,
-   "earned": 4301702.340182648
+   "days": 104.67672453703703,
+   "earned": 4301783.200152207
   },
   {
    "team": "NFO",
@@ -17328,8 +17298,8 @@
    "ga": 18,
    "games": 13,
    "pts": 13,
-   "days": 104.67475694444444,
-   "earned": 3297971.79414003
+   "days": 104.67672453703703,
+   "earned": 3298033.7867833585
   },
   {
    "team": "CHE",
@@ -17347,8 +17317,8 @@
    "ga": 24,
    "games": 13,
    "pts": 19,
-   "days": 104.67475694444444,
-   "earned": 3297971.79414003
+   "days": 104.67672453703703,
+   "earned": 3298033.7867833585
   },
   {
    "team": "MCI",
@@ -17366,8 +17336,8 @@
    "ga": 16,
    "games": 13,
    "pts": 26,
-   "days": 104.67475694444444,
-   "earned": 2867801.5601217654
+   "days": 104.67672453703703,
+   "earned": 2867855.4667681376
   },
   {
    "team": "LIV",
@@ -17385,8 +17355,8 @@
    "ga": 12,
    "games": 13,
    "pts": 25,
-   "days": 104.67475694444444,
-   "earned": 2294241.2480974123
+   "days": 104.67672453703703,
+   "earned": 2294284.3734145104
   },
   {
    "team": "AVL",
@@ -17404,8 +17374,8 @@
    "ga": 20,
    "games": 13,
    "pts": 18,
-   "days": 104.67475694444444,
-   "earned": 2294241.2480974123
+   "days": 104.67672453703703,
+   "earned": 2294284.3734145104
   },
   {
    "team": "TOT",
@@ -17423,8 +17393,8 @@
    "ga": 12,
    "games": 13,
    "pts": 19,
-   "days": 104.67475694444444,
-   "earned": 2294241.2480974123
+   "days": 104.67672453703703,
+   "earned": 2294284.3734145104
   },
   {
    "team": "NEW",
@@ -17442,8 +17412,8 @@
    "ga": 19,
    "games": 13,
    "pts": 19,
-   "days": 104.67475694444444,
-   "earned": 1720680.9360730592
+   "days": 104.67672453703703,
+   "earned": 1720713.2800608824
   },
   {
    "team": "MUN",
@@ -17480,7 +17450,7 @@
    "ga": 10,
    "games": 3,
    "pts": 0,
-   "days": 16.40392361111111,
+   "days": 16.405891203703703,
    "earned": null
   },
   {
@@ -17499,8 +17469,8 @@
    "ga": 17,
    "games": 13,
    "pts": 17,
-   "days": 104.67475694444444,
-   "earned": 1433900.7800608827
+   "days": 104.67672453703703,
+   "earned": 1433927.7333840688
   },
   {
    "team": "COV",
@@ -17518,8 +17488,8 @@
    "ga": 24,
    "games": 13,
    "pts": 15,
-   "days": 104.67475694444444,
-   "earned": 1433900.7800608827
+   "days": 104.67672453703703,
+   "earned": 1433927.7333840688
   },
   {
    "team": "CRY",
@@ -17556,7 +17526,7 @@
    "ga": 8,
    "games": 3,
    "pts": 0,
-   "days": 18.40392361111111,
+   "days": 18.405891203703703,
    "earned": null
   },
   {
@@ -17575,8 +17545,8 @@
    "ga": 15,
    "games": 13,
    "pts": 22,
-   "days": 104.67475694444444,
-   "earned": 1147120.6240487061
+   "days": 104.67672453703703,
+   "earned": 1147142.1867072552
   },
   {
    "team": "HUL",
@@ -17594,8 +17564,8 @@
    "ga": 14,
    "games": 13,
    "pts": 18,
-   "days": 104.67475694444444,
-   "earned": 860340.4680365296
+   "days": 104.67672453703703,
+   "earned": 860356.6400304412
   },
   {
    "team": "FUL",
@@ -17613,8 +17583,8 @@
    "ga": 16,
    "games": 13,
    "pts": 12,
-   "days": 104.67475694444444,
-   "earned": 745628.4056316591
+   "days": 104.67672453703703,
+   "earned": 745642.4213597159
   },
   {
    "team": "BRE",
@@ -17632,8 +17602,8 @@
    "ga": 12,
    "games": 13,
    "pts": 21,
-   "days": 104.67475694444444,
-   "earned": 745628.4056316591
+   "days": 104.67672453703703,
+   "earned": 745642.4213597159
   },
   {
    "team": "BHA",
@@ -17651,8 +17621,8 @@
    "ga": 10,
    "games": 13,
    "pts": 23,
-   "days": 104.67475694444444,
-   "earned": 716950.3900304413
+   "days": 104.67672453703703,
+   "earned": 716963.8666920344
   },
   {
    "team": "IPS",
@@ -17670,8 +17640,8 @@
    "ga": 26,
    "games": 13,
    "pts": 12,
-   "days": 104.67475694444444,
-   "earned": 573560.3120243531
+   "days": 104.67672453703703,
+   "earned": 573571.0933536276
   },
   {
    "team": "LEE",
@@ -17689,8 +17659,8 @@
    "ga": 11,
    "games": 13,
    "pts": 20,
-   "days": 104.67475694444444,
-   "earned": 573560.3120243531
+   "days": 104.67672453703703,
+   "earned": 573571.0933536276
   },
   {
    "team": "SUN",
@@ -17708,8 +17678,8 @@
    "ga": 21,
    "games": 13,
    "pts": 9,
-   "days": 104.67475694444444,
-   "earned": 573560.3120243531
+   "days": 104.67672453703703,
+   "earned": 573571.0933536276
   }
  ],
  "rating_min_minutes": 270,
@@ -17854,8 +17824,8 @@
    "team": "ARS",
    "pos": "MID",
    "weekly": 300000,
-   "source": "BBC Sport estimate, 2026/27",
-   "source_url": "https://www.si.com/soccer/how-bukayo-saka-salary-compares-arsenal-premier-league-stars",
+   "source": "Capology estimate, 2026/27 (via Football Whispers)",
+   "source_url": "https://footballwhispers.com/blog/premier-league-wages-2026-27-highest-paid-players-at-every-club/",
    "minutes": 596,
    "starts": 7,
    "goals": 3,
@@ -17911,39 +17881,6 @@
    "status": "a",
    "news": "",
    "slug": "jack-grealish"
-  },
-  {
-   "id": 379,
-   "name": "Isak",
-   "full_name": "Alexander Isak",
-   "display": "Alexander Isak",
-   "team": "LIV",
-   "pos": "FWD",
-   "weekly": 300000,
-   "source": "Capology/Spotrac estimate, 2026/27",
-   "source_url": "https://www.capology.com/club/liverpool/salaries/",
-   "minutes": 1011,
-   "starts": 12,
-   "goals": 7,
-   "assists": 1,
-   "bps": 265,
-   "points": 70,
-   "rating": 6.92,
-   "xgi": 8.02,
-   "tackles": 3,
-   "recoveries": 16,
-   "cbi": 9,
-   "defcon": 28,
-   "og": 0,
-   "saves": 0,
-   "cs": 6,
-   "pen_saves": 0,
-   "pen_missed": 0,
-   "gc": 8,
-   "photo": "219168",
-   "status": "a",
-   "news": "",
-   "slug": "alexander-isak"
   },
   {
    "id": 429,
@@ -18012,39 +17949,6 @@
    "slug": "bruno-fernandes"
   },
   {
-   "id": 401,
-   "name": "Marmoush",
-   "full_name": "Omar Marmoush",
-   "display": "Omar Marmoush",
-   "team": "TOT",
-   "pos": "FWD",
-   "weekly": 295000,
-   "source": "Capology estimate, 2026/27 (Man City contract; on loan at Spurs)",
-   "source_url": "https://www.capology.com/player/omar-marmoush-36198/",
-   "minutes": 832,
-   "starts": 10,
-   "goals": 1,
-   "assists": 1,
-   "bps": 149,
-   "points": 32,
-   "rating": 5.9,
-   "xgi": 1.6,
-   "tackles": 9,
-   "recoveries": 31,
-   "cbi": 2,
-   "defcon": 42,
-   "og": 0,
-   "saves": 0,
-   "cs": 6,
-   "pen_saves": 0,
-   "pen_missed": 0,
-   "gc": 8,
-   "photo": "438234",
-   "status": "a",
-   "news": "",
-   "slug": "omar-marmoush"
-  },
-  {
    "id": 26,
    "name": "Havertz",
    "full_name": "Kai Havertz",
@@ -18076,6 +17980,39 @@
    "status": "a",
    "news": "",
    "slug": "kai-havertz"
+  },
+  {
+   "id": 379,
+   "name": "Isak",
+   "full_name": "Alexander Isak",
+   "display": "Alexander Isak",
+   "team": "LIV",
+   "pos": "FWD",
+   "weekly": 280000,
+   "source": "The National estimate, 2026/27",
+   "source_url": "https://www.thenationalnews.com/sport/football/2026/08/25/liverpool-salary-202627/",
+   "minutes": 1011,
+   "starts": 12,
+   "goals": 7,
+   "assists": 1,
+   "bps": 265,
+   "points": 70,
+   "rating": 6.92,
+   "xgi": 8.02,
+   "tackles": 3,
+   "recoveries": 16,
+   "cbi": 9,
+   "defcon": 28,
+   "og": 0,
+   "saves": 0,
+   "cs": 6,
+   "pen_saves": 0,
+   "pen_missed": 0,
+   "gc": 8,
+   "photo": "219168",
+   "status": "a",
+   "news": "",
+   "slug": "alexander-isak"
   },
   {
    "id": 371,
@@ -18342,39 +18279,6 @@
    "slug": "moises-caicedo"
   },
   {
-   "id": 350,
-   "name": "A.Becker",
-   "full_name": "Alisson Becker",
-   "display": "Alisson Becker",
-   "team": "LIV",
-   "pos": "GK",
-   "weekly": 250000,
-   "source": "Capology/Spotrac estimate, 2026/27",
-   "source_url": "https://www.capology.com/player/alisson-33879/",
-   "minutes": 1170,
-   "starts": 13,
-   "goals": 0,
-   "assists": 0,
-   "bps": 208,
-   "points": 54,
-   "rating": 6.67,
-   "xgi": 0.01,
-   "tackles": 0,
-   "recoveries": 107,
-   "cbi": 15,
-   "defcon": 0,
-   "og": 0,
-   "saves": 33,
-   "cs": 5,
-   "pen_saves": 0,
-   "pen_missed": 0,
-   "gc": 12,
-   "photo": "116535",
-   "status": "a",
-   "news": "",
-   "slug": "alisson-becker"
-  },
-  {
    "id": 368,
    "name": "Szoboszlai",
    "full_name": "Dominik Szoboszlai",
@@ -18606,6 +18510,39 @@
    "slug": "marc-guehi"
   },
   {
+   "id": 401,
+   "name": "Marmoush",
+   "full_name": "Omar Marmoush",
+   "display": "Omar Marmoush",
+   "team": "TOT",
+   "pos": "FWD",
+   "weekly": 250000,
+   "source": "Spotrac payroll, 2026/27 (on loan from Manchester City)",
+   "source_url": "https://www.spotrac.com/epl/tottenham-hotspur-fc/payroll/_/year/2026",
+   "minutes": 832,
+   "starts": 10,
+   "goals": 1,
+   "assists": 1,
+   "bps": 149,
+   "points": 32,
+   "rating": 5.9,
+   "xgi": 1.6,
+   "tackles": 9,
+   "recoveries": 31,
+   "cbi": 2,
+   "defcon": 42,
+   "og": 0,
+   "saves": 0,
+   "cs": 6,
+   "pen_saves": 0,
+   "pen_missed": 0,
+   "gc": 8,
+   "photo": "438234",
+   "status": "a",
+   "news": "",
+   "slug": "omar-marmoush"
+  },
+  {
    "id": 627,
    "name": "Barcola",
    "full_name": "Bradley Barcola",
@@ -18712,7 +18649,7 @@
    "team": "TOT",
    "pos": "DEF",
    "weekly": 240000,
-   "source": "Salarysport and Capology estimates, 2026/27",
+   "source": "Salarysport estimate, 2026/27; new deal reported at about €75m over five years",
    "source_url": "https://salarysport.com/football/premier-league/tottenham-hotspur-f.c./",
    "minutes": 916,
    "starts": 10,
@@ -18943,8 +18880,8 @@
    "team": "CHE",
    "pos": "FWD",
    "weekly": 200000,
-   "source": "Capology estimate via bet365 News, 2026/27 (new contract Aug 2026)",
-   "source_url": "https://news.bet365.com/en-gb/article/chelsea-salaries-and-player-wages-premier-league/2026072015441949475",
+   "source": "Spotrac payroll, 2026/27; new contract August 2026",
+   "source_url": "https://www.spotrac.com/epl/chelsea-fc/payroll/_/year/2026",
    "minutes": 521,
    "starts": 6,
    "goals": 5,
@@ -19726,6 +19663,39 @@
    "status": "a",
    "news": "",
    "slug": "jordan-pickford"
+  },
+  {
+   "id": 350,
+   "name": "A.Becker",
+   "full_name": "Alisson Becker",
+   "display": "Alisson Becker",
+   "team": "LIV",
+   "pos": "GK",
+   "weekly": 150000,
+   "source": "The National estimate, 2026/27",
+   "source_url": "https://www.thenationalnews.com/sport/football/2026/08/25/liverpool-salary-202627/",
+   "minutes": 1170,
+   "starts": 13,
+   "goals": 0,
+   "assists": 0,
+   "bps": 208,
+   "points": 54,
+   "rating": 6.67,
+   "xgi": 0.01,
+   "tackles": 0,
+   "recoveries": 107,
+   "cbi": 15,
+   "defcon": 0,
+   "og": 0,
+   "saves": 33,
+   "cs": 5,
+   "pen_saves": 0,
+   "pen_missed": 0,
+   "gc": 12,
+   "photo": "116535",
+   "status": "a",
+   "news": "",
+   "slug": "alisson-becker"
   },
   {
    "id": 406,
@@ -21343,6 +21313,39 @@
    "status": "a",
    "news": "",
    "slug": "dejan-kulusevski"
+  },
+  {
+   "id": 106,
+   "name": "Thiago",
+   "full_name": "Igor Thiago Nascimento Rodrigues",
+   "display": "Igor Thiago",
+   "team": "BRE",
+   "pos": "FWD",
+   "weekly": 110000,
+   "source": "Capology estimate, 2026/27; new contract to 2031 signed February 2026",
+   "source_url": "https://www.capology.com/club/brentford/salaries/",
+   "minutes": 824,
+   "starts": 10,
+   "goals": 2,
+   "assists": 3,
+   "bps": 111,
+   "points": 30,
+   "rating": 5.36,
+   "xgi": 5.38,
+   "tackles": 9,
+   "recoveries": 25,
+   "cbi": 15,
+   "defcon": 49,
+   "og": 0,
+   "saves": 0,
+   "cs": 3,
+   "pen_saves": 0,
+   "pen_missed": 1,
+   "gc": 11,
+   "photo": "502500",
+   "status": "a",
+   "news": "",
+   "slug": "igor-thiago"
   },
   {
    "id": 544,
@@ -23820,6 +23823,39 @@
    "slug": "ben-davies"
   },
   {
+   "id": 263,
+   "name": "Kevin",
+   "full_name": "Kevin Santos Lopes de Macedo",
+   "display": "Kevin",
+   "team": "FUL",
+   "pos": "MID",
+   "weekly": 80000,
+   "source": "Capology estimate via FBref, 2026/27",
+   "source_url": "https://fbref.com/en/comps/9/wages/Premier-League-Wages",
+   "minutes": 75,
+   "starts": 0,
+   "goals": 0,
+   "assists": 0,
+   "bps": 20,
+   "points": 5,
+   "rating": 7.24,
+   "xgi": 0.34,
+   "tackles": 4,
+   "recoveries": 5,
+   "cbi": 1,
+   "defcon": 10,
+   "og": 0,
+   "saves": 0,
+   "cs": 0,
+   "pen_saves": 0,
+   "pen_missed": 0,
+   "gc": 3,
+   "photo": "560552",
+   "status": "a",
+   "news": "",
+   "slug": "kevin"
+  },
+  {
    "id": 558,
    "name": "Schlager",
    "full_name": "Xaver Schlager",
@@ -24115,39 +24151,6 @@
    "status": "a",
    "news": "",
    "slug": "ryan-christie"
-  },
-  {
-   "id": 106,
-   "name": "Thiago",
-   "full_name": "Igor Thiago Nascimento Rodrigues",
-   "display": "Igor Thiago",
-   "team": "BRE",
-   "pos": "FWD",
-   "weekly": 75000,
-   "source": "Capology estimate, 2026/27 (via Football Whispers)",
-   "source_url": "https://footballwhispers.com/blog/premier-league-wages-2026-27-highest-paid-players-at-every-club/",
-   "minutes": 824,
-   "starts": 10,
-   "goals": 2,
-   "assists": 3,
-   "bps": 111,
-   "points": 30,
-   "rating": 5.36,
-   "xgi": 5.38,
-   "tackles": 9,
-   "recoveries": 25,
-   "cbi": 15,
-   "defcon": 49,
-   "og": 0,
-   "saves": 0,
-   "cs": 3,
-   "pen_saves": 0,
-   "pen_missed": 1,
-   "gc": 11,
-   "photo": "502500",
-   "status": "a",
-   "news": "",
-   "slug": "igor-thiago"
   },
   {
    "id": 96,
@@ -27153,39 +27156,6 @@
    "slug": "rico-henry"
   },
   {
-   "id": 263,
-   "name": "Kevin",
-   "full_name": "Kevin Santos Lopes de Macedo",
-   "display": "Kevin",
-   "team": "FUL",
-   "pos": "MID",
-   "weekly": 50000,
-   "source": "Spotrac Fulham payroll",
-   "source_url": "https://www.spotrac.com/epl/fulham-fc/cap",
-   "minutes": 75,
-   "starts": 0,
-   "goals": 0,
-   "assists": 0,
-   "bps": 20,
-   "points": 5,
-   "rating": 7.24,
-   "xgi": 0.34,
-   "tackles": 4,
-   "recoveries": 5,
-   "cbi": 1,
-   "defcon": 10,
-   "og": 0,
-   "saves": 0,
-   "cs": 0,
-   "pen_saves": 0,
-   "pen_missed": 0,
-   "gc": 3,
-   "photo": "560552",
-   "status": "a",
-   "news": "",
-   "slug": "kevin"
-  },
-  {
    "id": 246,
    "name": "Röhl",
    "full_name": "Merlin Röhl",
@@ -29199,6 +29169,39 @@
    "slug": "nicolas-dominguez"
   },
   {
+   "id": 340,
+   "name": "Gelhardt",
+   "full_name": "Joe Gelhardt",
+   "display": "Joe Gelhardt",
+   "team": "HUL",
+   "pos": "MID",
+   "weekly": 35000,
+   "source": "Spotrac payroll, 2026/27",
+   "source_url": "https://www.spotrac.com/epl/hull-city-fc/payroll/_/year/2026",
+   "minutes": 128,
+   "starts": 1,
+   "goals": 1,
+   "assists": 0,
+   "bps": 43,
+   "points": 13,
+   "rating": 8.34,
+   "xgi": 1.32,
+   "tackles": 4,
+   "recoveries": 11,
+   "cbi": 2,
+   "defcon": 17,
+   "og": 0,
+   "saves": 0,
+   "cs": 0,
+   "pen_saves": 0,
+   "pen_missed": 0,
+   "gc": 2,
+   "photo": "462635",
+   "status": "i",
+   "news": "Thigh injury - Expected back 14 Dec",
+   "slug": "joe-gelhardt"
+  },
+  {
    "id": 52,
    "name": "Alysson",
    "full_name": "Alysson Edward Franco da Rocha dos Santos",
@@ -29758,39 +29761,6 @@
    "status": "a",
    "news": "",
    "slug": "ben-gannon-doak"
-  },
-  {
-   "id": 461,
-   "name": "Touré",
-   "full_name": "Bazoumana Touré",
-   "display": "Bazoumana Touré",
-   "team": "NEW",
-   "pos": "MID",
-   "weekly": 28000,
-   "source": "Salarysport estimate",
-   "source_url": "https://salarysport.com/football/player/bazoumana-toure/",
-   "minutes": 118,
-   "starts": 0,
-   "goals": 1,
-   "assists": 0,
-   "bps": 50,
-   "points": 11,
-   "rating": 9.74,
-   "xgi": 0.65,
-   "tackles": 4,
-   "recoveries": 8,
-   "cbi": 2,
-   "defcon": 14,
-   "og": 0,
-   "saves": 0,
-   "cs": 0,
-   "pen_saves": 0,
-   "pen_missed": 0,
-   "gc": 3,
-   "photo": "611665",
-   "status": "a",
-   "news": "",
-   "slug": "bazoumana-toure"
   },
   {
    "id": 308,
@@ -30550,39 +30520,6 @@
    "status": "a",
    "news": "",
    "slug": "kasey-mcateer"
-  },
-  {
-   "id": 340,
-   "name": "Gelhardt",
-   "full_name": "Joe Gelhardt",
-   "display": "Joe Gelhardt",
-   "team": "HUL",
-   "pos": "MID",
-   "weekly": 20000,
-   "source": "Salarysport estimate, 2026/27",
-   "source_url": "https://salarysport.com/football/premier-league/hull-city/",
-   "minutes": 128,
-   "starts": 1,
-   "goals": 1,
-   "assists": 0,
-   "bps": 43,
-   "points": 13,
-   "rating": 8.34,
-   "xgi": 1.32,
-   "tackles": 4,
-   "recoveries": 11,
-   "cbi": 2,
-   "defcon": 17,
-   "og": 0,
-   "saves": 0,
-   "cs": 0,
-   "pen_saves": 0,
-   "pen_missed": 0,
-   "gc": 2,
-   "photo": "462635",
-   "status": "i",
-   "news": "Thigh injury - Expected back 14 Dec",
-   "slug": "joe-gelhardt"
   },
   {
    "id": 279,
