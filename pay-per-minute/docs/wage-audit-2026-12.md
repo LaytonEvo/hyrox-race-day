@@ -5,7 +5,7 @@ All wages are reported estimates. Nothing here uses SalaryLeaks, and nothing is 
 
 ## Where it stands (after turn 3, 3 December 2026)
 
-- FPL players with 1+ league minutes this season: 464. In `wages.csv` at the start: 311 rows. Now: 398 rows.
+- FPL players with 1+ league minutes this season: 464. In `wages.csv` at the start: 311 rows. Now: 402 rows after the merge below.
 - Coverage: all 162 missing players researched once: **87 added**, **69 held back** (reasons below), **6 have left the league**.
 - Audit: all 311 original rows checked once against the current club wage lists. **194 confirmed**, **78 corrected**, **11 relabelled** (figure unchanged, better source), **11 proposed changes not applied** (evidence too thin), **28 doubtful but kept** (no reliable replacement).
 
@@ -453,6 +453,15 @@ These need the figure confirmed on the page itself (or a second source) before c
 | LIV | Ngumoha | £25,000 | Capology profile 2026-27 fixed £35k (£1.82m); The National (Aug) £25k; Salarysport £25k; Goal: new contract 'quadrupled' wages (no figure seen) | Capology now lists £35k (40% above the row) after a reported new contract, but only one source; keep pending confirmation. |
 
 Also updated: the hand-written Cole Palmer note in `player_notes.json`, which quoted the old £130,000 figure.
+
+## Merged with a parallel session (4 December 2026)
+
+Another session ran a first turn of this same task on 3 December and deployed it (commit `7a6d64a`: 4 corrections, 16 players added). The two were merged on 4 December. This document replaces that session's shorter report.
+
+- Taken from the other session: **Foden £280,000** (The National's Man City list; this audit had Spotrac's £300,000) and **Van de Ven £240,000** (Salarysport and Capology; this audit had kept the stale £100,000 as doubtful).
+- Four players the other session added and this one had held back are kept, and are the weakest rows in the file: **I.Sangaré £75,000** (Capology; may predate his July 2026 contract), **Kevin £50,000** (Spotrac), **Gelhardt £20,000** and **Touré £28,000** (Salarysport only; Salarysport's own pages disagree on Touré).
+- Where both sessions had a figure for the same player and they differed, this audit's figure was kept: Simms £35,000 (not £25,000), James £75,000 (not £67,000), Quenda £90,000 (not £61,000), Adli £70,000 (not £60,000), Rodríguez £35,000 (not £45,000).
+- `wages.csv` now has 402 rows.
 
 ## Still to do
 

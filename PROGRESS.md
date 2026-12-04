@@ -3,16 +3,15 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-03 - Wage task turn 3: 311 -> 398 rows; all original rows audited once (78 corrected, 11 relabelled). Not yet deployed: waiting on Layton's go-ahead and a spot-check.
+**Last updated:** 2026-12-04 - Wage task deployed: 311 -> 402 rows, all original rows audited once (78 corrected). Merged with a parallel session's turn 1.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
-- [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. Work is on branch `claude/fervent-tesla-m5jr61`, **not yet on the deploy branch or main**.
+- [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. **Deployed 4 Dec 2026** (merged into `claude/great-thompson-s0t9jj` and main, together with a parallel session's turn 1, commit `7a6d64a`; see the "Merged" section of the audit doc). 402 rows.
   - *Done (3 Dec, turns 1 to 3)*: all 162 missing players researched: 87 added, 69 held back with reasons, 6 have left the league (398 rows, `build.py` 0 unmatched, 610 pages render). All 311 original rows checked against current Capology/Spotrac/Salarysport club lists: 194 confirmed, 78 corrected, 11 relabelled, 11 proposed changes not applied, 28 doubtful but kept. Palmer's note in `player_notes.json` updated to match.
   - *Caveat*: every audit figure was read from search snippets (capology.com, spotrac.com, fbref.com and bet365 News cannot be fetched here). Layton to spot-check the biggest changes on the pages themselves: Rogers £280k, Caicedo £250k, Palmer £220k, João Pedro £200k, A.Becker £250k, Foden £300k, Mount £150k.
-  - *Waiting on Layton*: go-ahead to push to the deploy branch `claude/great-thompson-s0t9jj` and fast-forward main (this session may only push to its own branch).
   - *Left over (optional follow-up session)*: the 11 unapplied proposals and 28 doubtful rows (Van de Ven, Szoboszlai, Gakpo, Wirtz, Henderson (CRY), Maguire, Suzuki, Doku, Hall, Roefs and others: new contracts, or list figures that may include bonuses); second pass on the 69 held-back players; add Dowman (ARS) after his professional deal starts on 31 Dec 2026.
   - *Method notes*: Capology and Spotrac 2026/27 lists were revised upward in autumn 2026 (Chelsea and Forest most), so July/August snapshots (The National, bet365 News, Football Whispers) run low. Capology player profiles go stale after transfers; club pages are current. Salarysport is erratic: never add or change on it alone. A web search limited to spotrac.com for "2026-27 <club> payroll <player names> weekly" returns per-player figures in snippets.
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
@@ -28,7 +27,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 8. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
 
 ## Done (recent)
-- 2026-12-03 Player coverage from 311 to 398 and first full audit of existing wages, on branch `claude/fervent-tesla-m5jr61` (not deployed)
+- 2026-12-04 Player coverage from 311 to 402 and first full audit of existing wages (78 corrected), deployed
 - 2026-12-03 Redirects: one hop from any host or old URL; HEAD follows old-path redirects (`451c0d5`, `d4d1548`)
 - 2026-12-03 Newsletter-ready: RSS feed and an optional sign-up box (`521676c`)
 - 2026-12-03 Player coverage from 162 to 311, all sourced (`82209c2`, `b74ecc8`)

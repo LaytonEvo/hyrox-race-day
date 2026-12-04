@@ -43,7 +43,7 @@ LIV,Ekitiké,250000,"Capology/Spotrac estimate, 2026/27",https://www.capology.co
 LIV,Gomez,85000,"The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/03/liverpool-salary-202627/
 LIV,Gravenberch,280000,"Sports Mole estimate, 2026/27",https://www.sportsmole.co.uk/football/liverpool/news/revealed-the-staggering-amount-gravenberch-will-earn-with-new-liverpool-deal_593400.html
 MCI,Haaland,525000,"Capology estimate, 2026/27",https://www.capology.com/player/erling-haaland-36728
-MCI,Foden,300000,"Spotrac payroll, 2026/27; new contract July 2026 (estimates range from £250,000)",https://www.spotrac.com/epl/manchester-city-fc/payroll/_/year/2026
+MCI,Foden,280000,"The National, Man City salaries 2026/27",https://www.thenationalnews.com/sport/football/2026/08/25/manchester-city-player-salaries-erling-haaland-leads-the-way-by-a-distance-in-202627/
 MCI,Donnarumma,250000,"FourFourTwo estimate, 2026/27",https://www.fourfourtwo.com/news/manchester-city-sign-gianluigi-donnarumma-from-psg-as-huge-salary-revealed-report
 MCI,Rúben,250000,"Capology / The National estimate, 2026/27",https://www.thenationalnews.com/sport/football/2026/08/25/manchester-city-player-salaries-erling-haaland-leads-the-way-by-a-distance-in-202627/
 MCI,Gvardiol,260000,"Spotrac payroll, 2026/27; new contract July 2026",https://www.spotrac.com/epl/manchester-city-fc/payroll/_/year/2026
@@ -80,7 +80,7 @@ TOT,Maddison,170000,"Capology estimate, 2026/27",https://www.capology.com/player
 TOT,Kudus,150000,"Capology estimate, 2026/27",https://www.capology.com/player/mohammed-kudus-36740/
 TOT,Solanke,140000,"Capology estimate, 2026/27",https://www.capology.com/player/dominic-solanke-35687/
 TOT,Kulusevski,110000,"Capology estimate, 2026/27",https://www.capology.com/player/dejan-kulusevski-36641/
-TOT,Van de Ven,100000,"Reported estimate; new contract signed August 2026, new wage not yet reported",https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/08/tottenham-hand-van-de-ven-eur75m-deal-despite-rapid-decline
+TOT,Van de Ven,240000,"Salarysport and Capology estimates, 2026/27",https://salarysport.com/football/premier-league/tottenham-hotspur-f.c./
 TOT,Mudryk,97000,Reported estimate; Chelsea wage; on loan at Spurs for 2026/27,https://www.teamtalk.com/chelsea/the-key-contract-details-of-every-chelsea-first-team-player-expiry-dates-weekly-wages-agents
 TOT,Richarlison,90000,"Capology estimate, 2026/27",https://www.capology.com/player/richarlison-35560/
 TOT,Pedro Porro,85000,"Capology estimate, 2026/27",https://www.capology.com/player/pedro-porro-36416/
@@ -397,3 +397,7 @@ NFO,Netz,35000,Spotrac payroll; contract signed February 2026,https://www.spotra
 NFO,Dominguez,35000,"Capology estimate, 2026/27",https://www.capology.com/player/nicolas-dominguez-35974/
 TOT,Bergvall,60000,"Capology estimate, 2026/27",https://www.capology.com/player/lucas-bergvall-38750/
 TOT,Davies,80000,Capology estimate (current contract),https://www.capology.com/player/ben-davies-34083/
+NFO,I.Sangaré,75000,"Capology estimate, 2026/27",https://www.capology.com/player/ibrahim-sangare-35766/
+HUL,Gelhardt,20000,"Salarysport estimate, 2026/27",https://salarysport.com/football/premier-league/hull-city/
+NEW,Touré,28000,Salarysport estimate,https://salarysport.com/football/player/bazoumana-toure/
+FUL,Kevin,50000,Spotrac Fulham payroll,https://www.spotrac.com/epl/fulham-fc/cap
