@@ -306,6 +306,13 @@ span.slot { cursor: default; }
 .ltable thead th { border-top: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .ltable .l { text-align: left; } .ltable a { color: inherit; }
 .ltable tr.me td { background: var(--accent-soft); font-weight: 600; }
+.cross { display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--paper); border-radius: 8px; padding: 14px 16px; text-decoration: none; }
+.cross .ic { width: 26px; height: 26px; color: var(--accent); }
+.cross span { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.cross strong { font: 900 22px/1 var(--display); text-transform: uppercase; }
+.cross small { font-size: 13px; opacity: .8; }
+.cross b { white-space: nowrap; font-size: 14px; }
+.cross:hover b { text-decoration: underline; }
 .ltable td.xi { white-space: normal; min-width: 240px; color: var(--muted); font-size: 12px; }
 .ltable tr.champ td:first-child { box-shadow: inset 4px 0 0 var(--good); } .ltable tr.down td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
 @media (max-width: 720px) { .aims { grid-template-columns: 1fr; } .aim strong { font-size: 22px; } .ltable { font-size: 13px; } .ltable th, .ltable td { padding: 6px 5px; } }
@@ -331,6 +338,7 @@ span.slot { cursor: default; }
   <p class="notice" id="shared" hidden></p>
 
   <section id="setup" aria-label="Choose your challenge" hidden style="display:grid;gap:14px">
+    <a class="cross" id="cross" href="/premier-league/daily-season/"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong id="cross-h">Daily season</strong><small id="cross-t">One draw a day, the same shortlists for everyone, and its own leaderboard.</small></span><b id="cross-go">Play today's →</b></a>
     <div class="aims" role="radiogroup" aria-label="Your aim">
       <button class="aim" type="button" role="radio" data-aim="title" aria-checked="true"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><strong>Champions on the cheap</strong><span>Win the league with the lowest wage bill.</span><small id="pb-title"></small></button>
       <button class="aim" type="button" role="radio" data-aim="drop" aria-checked="false"><svg class="ic" aria-hidden="true"><use href="#i-oops"/></svg><strong>Too rich to go down</strong><span>Get relegated with the highest wage bill.</span><small id="pb-drop"></small></button>
@@ -338,13 +346,11 @@ span.slot { cursor: default; }
     <div class="setup">
       <label class="field"><span class="label">Formation</span>
         <select id="formation"><option>4-3-3</option><option>4-4-2</option><option>3-5-2</option><option>3-4-3</option><option>5-3-2</option></select></label>
-      <label class="field"><span class="label">Shortlists</span>
-        <select id="draw"><option value="daily">Today's draw (same for everyone)</option><option value="random">Random draw</option></select></label>
       <label class="field"><span class="label">Ratings</span>
         <select id="hard"><option value="0">Shown</option><option value="1">Hidden (hard)</option></select></label>
       <button class="btn" type="button" id="start"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Start signing</button>
     </div>
-    <p class="prompt">For each position you get a shortlist of five players, from cheap to expensive. Sign one. You have two reshuffles for the whole squad, one gamble in the January window, and one season to get it right.</p>
+    <p class="prompt" id="howline">For each position you get a shortlist of five players, from cheap to expensive. Sign one. You have two reshuffles for the whole squad, one gamble in the January window, and one season to get it right.</p>
   </section>
 
   <section id="draft" aria-label="Sign your team" hidden style="display:grid;gap:14px">
@@ -459,6 +465,12 @@ const shuffle = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i >
 const poisson = (lam, r) => { const L = Math.exp(-lam); let n = 0, p = 1; do { n++; p *= r(); } while (p > L); return n - 1; };
 const ukToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
 
+// The same page runs two games: free play (a new random draw every time) and the daily season
+// (one draw a day, the same for everyone, one go at each aim).
+const DAILY = location.pathname.includes("/daily-season");
+const dailyLog = () => { const d = store.get("pos-season-daily"); return d && d.day === ukToday() ? d : { day: ukToday() }; };
+const played = a => DAILY ? dailyLog()[a] : null;
+function logDaily() { if (!DAILY || viewing) return; const d = dailyLog(); d[aim] = { form, ids: team, jan }; store.set("pos-season-daily", d); }
 let ALL = [], byId = {}, CLUBS = [], NAMES = {};
 let aim = "title", form = "4-3-3", seed = "", hard = false, team = [], shuffles = 0, used = 0, season = null, viewing = false, timer = null, jan = null, shown = 0;
 
@@ -613,7 +625,7 @@ function play(to) {
 }
 
 function kickoff() {
-  jan = null; shown = 0; season = simulate(team);
+  jan = null; shown = 0; season = simulate(team); logDaily();
   $("jan").hidden = true; $("skip").hidden = false;
   show("live"); play(19);
   $("live").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -633,7 +645,6 @@ function janRow(p, btn) {
     <span class="n rt" title="Season rating">${hard ? "?" : p.rating.toFixed(1)}</span><span class="n opt">${k(p.weekly)}/wk</span>${btn}</div>`;
 }
 
-function renderPitchLive() { /* the pitch is hidden during the season; nothing to redraw */ }
 function resume() { $("jan").hidden = true; $("skip").hidden = false; play(38); }
 
 function link() { return `${location.origin}/premier-league/season-simulator/?s=${aim}.${form.replace(/-/g, "")}.${encodeURIComponent(seed)}.${team.join("-")}${jan ? `.${jan.slot}-${jan.id}` : ""}`; }
@@ -712,7 +723,7 @@ function loadBoard() {
     .catch(() => { if (!BOARD) $("board").hidden = true; });
 }
 function submitScore() {
-  baim = aim; bper = /^\d{4}-\d\d-\d\d$/.test(seed) ? "today" : "all";
+  baim = aim; bper = DAILY ? "today" : "all";
   $("board-status").textContent = "Checking your season…";
   fetch("/api/season/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aim, form, seed, ids: team, jan, cid: cid() }) })
     .then(r => r.json()).then(res => {
@@ -724,8 +735,9 @@ function submitScore() {
 
 function renderBests() {
   const b = store.get("pos-season-best") || {};
-  $("pb-title").textContent = b.title != null ? `Your record: ${k(b.title)} a week` : "";
-  $("pb-drop").textContent = b.drop != null ? `Your record: ${k(b.drop)} a week` : "";
+  $("pb-title").textContent = played("title") ? "Played today." : b.title != null ? `Your record: ${k(b.title)} a week` : "";
+  $("pb-drop").textContent = played("drop") ? "Played today." : b.drop != null ? `Your record: ${k(b.drop)} a week` : "";
+  if (DAILY) $("start").lastChild.textContent = played(aim) ? "See my season" : "Start signing";
 }
 
 function restart() {
@@ -737,13 +749,17 @@ function restart() {
 
 function begin() {
   form = $("formation").value; hard = $("hard").value === "1";
-  seed = $("draw").value === "daily" ? ukToday() : Math.random().toString(36).slice(2, 8);
+  seed = DAILY ? ukToday() : Math.random().toString(36).slice(2, 8);
   team = []; shuffles = 0; used = 0; season = null; jan = null; $("board").hidden = true;
+  const done = played(aim);
+  if (done && FORMS[done.form] && done.ids.every(id => byId[id])) {  // today's go at this aim is used: show it again
+    form = done.form; team = done.ids; jan = done.jan || null; season = simulate(team, null, jan ? team2() : null); return finish();
+  }
   $("picker").hidden = false; show("draft"); renderPitch(); renderPicker();
 }
 
 function bind() {
-  document.querySelectorAll(".aim").forEach(b => b.addEventListener("click", () => { aim = b.dataset.aim; document.querySelectorAll(".aim").forEach(x => x.setAttribute("aria-checked", x === b)); baim = aim; renderBoard(); }));
+  document.querySelectorAll(".aim").forEach(b => b.addEventListener("click", () => { aim = b.dataset.aim; document.querySelectorAll(".aim").forEach(x => x.setAttribute("aria-checked", x === b)); baim = aim; renderBoard(); renderBests(); }));
   $("start").addEventListener("click", begin);
   $("plist").addEventListener("click", e => {
     const add = e.target.closest("[data-add]"); if (!add) return;
@@ -770,7 +786,7 @@ function bind() {
       $("jan-list").innerHTML = janList(slot).map(p => janRow(p, `<button class="addbtn" type="button" data-buy="${p.id}" data-slot="${slot}">Sign ${k(p.weekly)}</button>`)).join("");
     } else if (buy) {
       jan = { slot: +buy.dataset.slot, id: +buy.dataset.buy };
-      season = simulate(team, null, team2()); renderPitchLive(); resume();
+      season = simulate(team, null, team2()); logDaily(); resume();
     }
   });
   document.querySelectorAll("[data-baim]").forEach(b => b.addEventListener("click", () => { baim = b.dataset.baim; renderBoard(); }));
@@ -789,6 +805,12 @@ fetch("/premier-league/data.json").then(r => { if (!r.ok) throw new Error(r.stat
   ALL.forEach(p => { byId[p.id] = p; });
   CLUBS = (data.clubs || []).map(c => { const xi = clubXI(c.short); return { short: c.short, name: c.name, xi, ...units(xi) }; }).filter(c => c.xi.length >= 9);
   if (data.season) $("season-label").textContent = `Premier League ${data.season} · mini game`;
+  if (DAILY) {
+    bper = "today";
+    $("cross").href = "/premier-league/season-simulator/"; $("cross-h").textContent = "Free play";
+    $("cross-t").textContent = "Want more goes? A new random draw every time, and an all-time leaderboard."; $("cross-go").textContent = "Play free →";
+    document.querySelectorAll("#result [data-restart]").forEach(b => { b.lastChild.textContent = "Back to today's draw"; });
+  }
   $("loading").hidden = true; bind(); renderBests();
   const sp = new URLSearchParams(location.search).get("s");
   if (sp) {

@@ -219,6 +219,7 @@ PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players
            ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
            ("/premier-league/paid-to-watch/", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
 GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/season-simulator/", "whistle", "Season simulator"),
+              ("/premier-league/daily-season/", "calendar", "Daily season"),
               ("/premier-league/draft/", "trophy", "Wage-cap draft"),
               ("/premier-league/guess-the-wage/", "note", "Guess the wage"), ("/premier-league/imposter/", "users", "Who's the imposter?"),
               ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
@@ -287,6 +288,22 @@ def nav_html(current=""):
 
 def html_unescape(t):
     return html.unescape(t) if False else t.replace("&amp;", "&").replace("&#39;", "'")
+
+
+def daily_season(html):
+    """Turn the season simulator's source into the daily season page: same game, its own title and intro."""
+    swaps = [("<title>Premier League season simulator · Price of Sport</title>", "<title>Daily season: today's Premier League draw · Price of Sport</title>"),
+             ("Sign a Premier League XI at real reported wages and simulate all 38 games. Win the title on the lowest wage bill, or get relegated on the highest.",
+              "One Premier League draw a day, the same shortlists for everyone. Sign an XI at real reported wages, simulate the season and climb today's leaderboard."),
+             ("<h1>Season <span>simulator</span></h1>", "<h1>Daily <span>season</span></h1>"),
+             ("Sign eleven real Premier League players at their reported wages, then play out all 38 games against the other 19 clubs. "
+              "Win the title on the smallest wage bill you can, or get relegated on the biggest.",
+              "One draw a day, the same shortlists for everyone. Sign eleven real Premier League players at their reported wages and play out all 38 games. "
+              "You get one go at each aim, and a new draw at midnight UK time.")]
+    for a, b in swaps:
+        assert a in html, a
+        html = html.replace(a, b, 1)
+    return html
 
 
 def brand_static(html, current):
@@ -1268,6 +1285,7 @@ a.hs:hover { border-color: var(--ink); }
 GAME_BLURBS = {
     "/premier-league/daily/": "Five rounds, the same for everyone, new every day. Share your score.",
     "/premier-league/season-simulator/": "Sign an XI, play 38 games. Win the title on the cheap, or go down in style.",
+    "/premier-league/daily-season/": "One draw a day, the same for everyone. One go at each aim, and today's leaderboard.",
     "/premier-league/draft/": "Build an XI under a £1m-a-week cap and see how close you get to the best.",
     "/premier-league/guess-the-wage/": "Read the stats, slide to a weekly wage, score up to 100 a player.",
     "/premier-league/imposter/": "Three players earn about the same. One is miles off. Spot them.",
@@ -1280,6 +1298,8 @@ GAME_HOWTO = {  # crawlable how-to text for the games hub (the games themselves 
                               "Answer each one, then share your score as a grid of emoji without spoiling the answers.",
     "/premier-league/season-simulator/": "Sign eleven Premier League players from shortlists at their reported wages, then simulate a full 38-game season "
                                          "against the other 19 clubs. Try to win the league with the lowest wage bill, or to get relegated with the highest.",
+    "/premier-league/daily-season/": "The season simulator with one draw a day: everyone gets the same shortlists, one go at winning the league on the lowest "
+                                     "wage bill and one at getting relegated on the highest. The best seasons go on that day's anonymous leaderboard.",
     "/premier-league/draft/": "Pick a goalkeeper, defenders, midfielders and forwards without going over a £1m-a-week wage cap. "
                               "Your XI is scored on this season's real FPL points, then compared with the best team the cap allows.",
     "/premier-league/guess-the-wage/": "You see a player's stats but not his wage. Slide to your guess of his weekly salary: the closer you get, "
@@ -1305,8 +1325,8 @@ def render_games(assets, data):
     crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Games", "/premier-league/games/")]
     body = (crumbs_html(crumbs)
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>Free, no sign-up</span></div>'
-            + "<h1>Premier League quiz games</h1><p class='answer'>Seven free football money games built on real Premier League wages and stats: "
-              "a <strong>season simulator</strong>, <strong>guess the wage</strong>, <strong>higher or lower</strong>, <strong>spot the imposter</strong>, a <strong>wage-cap draft</strong>, "
+            + "<h1>Premier League quiz games</h1><p class='answer'>Eight free football money games built on real Premier League wages and stats: "
+              "a <strong>season simulator</strong> with a <strong>daily season</strong>, <strong>guess the wage</strong>, <strong>higher or lower</strong>, <strong>spot the imposter</strong>, a <strong>wage-cap draft</strong>, "
               "<strong>what costs more?</strong> and a <strong>daily challenge</strong>.</p></header>"
             + f'<div class="games">{cards}</div>' + signup_html() + howto + faq_html(qas))
     ld = [itemlist_ld("Premier League quiz games", [(l, h) for h, _, l in GAMES_MENU])]
@@ -1585,6 +1605,7 @@ def make_cards(data, ranks):
             C(pth, kicker=f"Premier League {season} · gameweek {g['gw']}", title="Team of the week", line="Value XI, Overpaid XI and the best-paid players who didn't play.")
     games = {"daily": ("Daily challenge", "Five rounds, same for everyone, new every day."), "draft": ("Wage-cap draft", "Build an XI under a £1m-a-week cap."),
              "season-simulator": ("Season simulator", "Win the league on the cheap. Or go down in style."),
+             "daily-season": ("Daily season", "One draw a day. Same shortlists for everyone."),
              "guess-the-wage": ("Guess the wage", "Read the stats. Guess the weekly wage."), "imposter": ("Who's the imposter?", "Three earn the same. One is miles off."),
              "higher-or-lower": ("Higher or lower", "Who's paid more per minute played?"), "what-costs-more": ("What costs more?", "A Haaland goal or a house in Chelsea?")}
     for slug, (t, l) in games.items():
@@ -1631,6 +1652,9 @@ def render(data=None):
         if (HERE / src).exists():
             write(PL / slug / "index.html", brand_static((HERE / src).read_text(encoding="utf-8"), f"/premier-league/{slug}/"))
             urls.append(f"/premier-league/{slug}/")
+    if (HERE / "season.html").exists():  # the daily season is the same game with one draw a day
+        write(PL / "daily-season" / "index.html", brand_static(daily_season((HERE / "season.html").read_text(encoding="utf-8")), "/premier-league/daily-season/"))
+        urls.append("/premier-league/daily-season/")
 
     write(OUT / "index.html", render_home(assets, data, ranks))
     write(OUT / "about" / "index.html", render_about(assets, data))
