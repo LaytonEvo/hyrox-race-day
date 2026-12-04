@@ -461,7 +461,61 @@ Another session ran a first turn of this same task on 3 December and deployed it
 - Taken from the other session: **Foden £280,000** (The National's Man City list; this audit had Spotrac's £300,000) and **Van de Ven £240,000** (Salarysport and Capology; this audit had kept the stale £100,000 as doubtful).
 - Four players the other session added and this one had held back are kept, and are the weakest rows in the file: **I.Sangaré £75,000** (Capology; may predate his July 2026 contract), **Kevin £50,000** (Spotrac), **Gelhardt £20,000** and **Touré £28,000** (Salarysport only; Salarysport's own pages disagree on Touré).
 - Where both sessions had a figure for the same player and they differed, this audit's figure was kept: Simms £35,000 (not £25,000), James £75,000 (not £67,000), Quenda £90,000 (not £61,000), Adli £70,000 (not £60,000), Rodríguez £35,000 (not £45,000).
-- `wages.csv` now has 402 rows.
+- `wages.csv` had 402 rows after the merge (401 after the verification below).
+
+## Independent verification (4 December 2026)
+
+A separate agent re-checked 108 live figures with instructions to try to prove each wrong: the 79 changed in the audit or merge, 4 weakly sourced additions and the 25 highest earners not changed. Result: 7 confirmed, 65 probably right, 31 doubtful, 5 wrong. As before, Capology, Spotrac and FBref were read from search snippets; only Football Whispers and Salarysport pages could be opened.
+
+### Fixed after verification
+
+| Team | Player | Was | Now | Why |
+|---|---|---|---|---|
+| LIV | Isak | £300,000 | £280,000 | £300,000 is the with-bonus figure; press reports and The National give £280,000 basic. Audit change reverted |
+| LIV | A.Becker | £250,000 | £150,000 | Only the estimate sites show £250,000; press and The National say £150,000, and Liverpool only triggered an option year. Audit change reverted |
+| TOT | Marmoush | £295,000 | £250,000 | £295,000 came from a stale Capology profile that still lists him at Man City; current Capology, FBref and Spotrac show £250,000. Loan now stated |
+| BRE | Thiago | £75,000 | £110,000 | Capology's 2026/27 club table and FBref show £110,000; the £75,000 was the August snapshot and the player profile. Audit change reverted |
+| HUL | Gelhardt | £20,000 | £35,000 | The cited Salarysport page shows £33,000, not £20,000; Spotrac 2026-27 shows £35,000 |
+| FUL | Kevin | £50,000 | £80,000 | £50,000 was the 2025/26 figure; Capology 2026/27 (via FBref) shows £80,000 fixed |
+| NEW | Touré | £28,000 | removed | £28,000 was his Hoffenheim wage. The only Newcastle figures are one FBref snippet (£75,000) and Salarysport (£120,000): not enough to publish |
+
+Source labels fixed with the figure unchanged: João Pedro (now Spotrac; the bet365 article predates his new contract), Van de Ven (Capology does not show £240,000; now cites Salarysport and the reported €75m deal), Saka (label said BBC but the link was Sports Illustrated; now Capology via Football Whispers).
+
+### Still doubtful after verification (not changed)
+
+| Team | Player | Published | What was seen |
+|---|---|---|---|
+| MUN | Mount | £150,000 | Snippet only. Capology profile: about £150,000 a week excluding bonuses for 2026-27 (£7.8m), with a note that his salary was reduced after the club's Champions League salary cut (citing The Athletic). FBref 2026-27 (Capology): £150,000.... |
+| CHE | Estêvão | £120,000 | Conflicting. Spotrac 2026-27 payroll snippet: £120,000/wk (to 2033); Legit.ng reported as £120,000. But FBref 2026-27 (Capology data, flagged unverified estimate): £60,000; Salarysport fetched page: £72,000. |
+| MCI | Foden | £280,000 | Snippet only. Spotrac 2026-27 payroll: £300,000 (£15.6m, to 2030). FBref 2026-27 (Capology): £300,000, flagged unverified estimate. Press: Foden signed a new four-year contract to 2030 in 2026; no wage reported. The National article could... |
+| LIV | Ekitiké | £250,000 | Snippet only. Spotrac 2026-27 payroll: £250,000 (row has an obvious data error, age "4"). No Capology English figure seen; a Capology Portuguese-language Liverpool page shows £200,000 and The National (3 Aug 2026) £200,000. Salarysport... |
+| CHE | Lavia | £70,000 | Spotrac 2026-27 payroll table snippet: £70,000/wk (to 2030); but Spotrac's own Lavia player page shows £45,000 for 2026-27. Salarysport fetched page: £68,000. |
+| CHE | Fofana | £220,000 | Spotrac 2026-27 payroll snippet: £220,000 (£11.44m, to 2029); Legit.ng: £220,000. But FBref 2026-27 table (Capology data): £200,000 weekly, £10.4m; The National 2 Aug 2026: £200,000; Salarysport fetched page: £200,000; Sports Mole (Aug... |
+| BOU | Adams | £80,000 | Conflicting snippets. One Spotrac 2026-27 payroll snippet: £4,160,000 / £80,000 (to 2028); another reading of the same page gave £3,120,000 (= £60,000). Capology player profile: £60,000 gross a week (£3.12m), 3 years remaining. |
+| BOU | Smith | £60,000 | Conflicting snippets. Spotrac 2026-27 payroll snippet: £3,120,000 / £60,000 (to 2027); another reading gave £2,080,000 (= £40,000). Capology profile: £40,000 gross a week, 1 year remaining. |
+| BOU | Cook | £80,000 | Conflicting snippets. Spotrac 2026-27 payroll snippet: £80,000 (to 2028); another reading gave £3,120,000 (= £60,000). Capology profile: £60,000 gross a week, expires June 2028. |
+| SUN | Reinildo | £50,000 | Snippet only. Capology profile: £2.6m for 2026-27, £50,000 per week excluding bonuses (Spotrac contract AAV £2.6m agrees). But a Guardian-sourced report at signing said around £65,000 per week on a two-year contract; Salarysport £63,000. |
+| CRY | Richards | £60,000 | Snippet only. Spotrac 2026-27 payroll: £60,000 (£3.12m, to 2027). Capology player profile: £55,000 gross per week excluding bonuses (also FBref 2025-26, unverified). |
+| CHE | Colwill | £110,000 | Spotrac 2026-27 payroll snippet: £110,000/wk (to 2029). But Capology player-profile snippet: estimated £100,000 per week excluding bonuses for 2026-27, and The National (Aug 2026): £100,000. Salarysport fetched: £75,000. |
+| CHE | Hato | £130,000 | Spotrac 2026-27 payroll snippet: £130,000/wk (to 2032). The National (Aug 2026, Capology/Spotrac): £120,000. Salarysport fetched: £100,000. |
+| BHA | F.Kadıoğlu | £95,000 | Snippet only. Spotrac 2026-27 payroll: £95,000 (£4.94m, to 2029). Capology profile: £87,500 fixed (+£21,875 bonus), to June 2028. |
+| NFO | I.Sangaré | £75,000 | Snippet only. Spotrac 2026-27 payroll: £95,000. The only £75,000 sighting is FBref's 2023-24 table (Capology). |
+| MUN | B.Fernandes | £300,000 | Conflict by date. Football Whispers FETCHED page (Capology, 17 Aug 2026) and bet365 (Jul 2026): £300,000. Current snippets: Capology club page names him top earner at £320,000 gross per week (£16.64m); Spotrac 2026-27 £320,000; United In... |
+| LIV | Szoboszlai | £250,000 | Snippet only. Capology player profile: £250,000 fixed per week (£300,000 with bonus) for 2026-27. But Capology club table / FBref (flagged unverified) and Spotrac show £320,000 after his new five-year deal (17 Jul 2026). No press report of... |
+| LIV | Gakpo | £250,000 | Snippet only. Planet Football lists Gakpo at £250,000; Empire of the Kop table £200,000 (to 2030); Capology club table / FBref (unverified) and Spotrac 2026-27 show £310,000. |
+| MCI | Donnarumma | £250,000 | Snippet only. Spotrac 2026-27 payroll: £275,000 (£14.3m, to 2030). FBref 2026-27 (Capology): £275,000. |
+| MCI | Rúben | £250,000 | Snippet only. Spotrac 2026-27 payroll: £260,000 (£13.52m). Not seen on Capology in snippets; The National article not readable. |
+| MCI | Guéhi | £250,000 | Snippet only. Capology player profile: £270,000 per week, 5 years remaining worth about £70.2m. Spotrac 2026-27 payroll: £270,000 (£14.04m, to 2031). Salarysport: £300,000. |
+| LIV | Barcola | £250,000 | Snippet only. Spotrac 2026-27 Liverpool payroll: £280,000. I could not find the Sportune/AnfieldWatch report or any other wage report in two searches; a Capology profile exists but no figure was shown. |
+| ARS | Bruno G. | £250,000 | Snippet only. Planet Football: "Reports from The Telegraph, verified by SalaryLeaks, suggest [he] will now earn £250,000 every week" (up from £160,000 at Newcastle). An earlier Telegraph-based report had about £300,000 as his expectation.... |
+| LIV | Araujo | £210,000 | Snippet only. Spotrac 2026-27 Liverpool payroll: £210,000. Capology: EUR 240,385 per week excluding bonuses for 2026-27 (Barcelona contract, roughly £205-210k). Press: Liverpool pay no loan fee and cover his entire salary, BUT he "has... |
+| ARS | Gyökeres | £200,000 | Snippet only. Capology English player profile: £220,000 gross per week excluding bonuses (+£66,000 bonus = £286,000), 2026-27 fixed £11.44m, to June 2030. Spotrac 2026-27 payroll: £220,000. Older sightings at £200,000: Capology... |
+| LIV | Wirtz | £200,000 | Snippet only. Capology player profile: currently earns an estimated £250,000 gross per week excluding bonuses; Capology 2026-27 club page £250,000; Spotrac 2026-27 £250,000. £200,000 appears only in the older National list (3 Aug 2026) and... |
+| MUN | Šeško | £200,000 | Snippet only. FBref 2026-27 (Capology) and Capology profile: £210,000 fixed (+£63,000 bonus). United In Focus 2026/27: £225,000. bet365 (Jul 2026): £200,000. |
+| MUN | De Ligt | £195,000 | Snippet only. FBref 2026-27 (Capology): £205,000. bet365 (Jul 2026) and TeamTalk: £195,000. United In Focus: £300,000 (outlier). Yardbarker list: £205,000. |
+| CHE | Martinez | £190,000 | Salarysport FETCHED Chelsea page (2026/27): Emiliano Martínez £190,000. Spotrac 2026-27 payroll snippet: £180,000/wk, contract to 2029. |
+
+Two need Layton's decision: **Bruno G. (£250,000)**: the Planet Football article says the Telegraph figure was "verified by SalaryLeaks", which may breach the no-SalaryLeaks rule; no Capology or Spotrac figure was found for him at Arsenal. **Van de Ven (£240,000)**: the same figure appears on SalaryLeaks, so Salarysport may have taken it from there; Capology still shows the old £130,000. **Rice (£300,000)** is reported as agreed but not yet signed.
 
 ## Still to do
 

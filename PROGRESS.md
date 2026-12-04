@@ -3,13 +3,13 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-04 - Wage task deployed: 311 -> 402 rows, all original rows audited once (78 corrected). Merged with a parallel session's turn 1.
+**Last updated:** 2026-12-04 - Wage task deployed: 311 -> 401 rows, all original rows audited once, then 108 figures independently re-checked (7 fixed). Merged with a parallel session's turn 1.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
 
 ## In progress
-- [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. **Deployed 4 Dec 2026** (merged into `claude/great-thompson-s0t9jj` and main, together with a parallel session's turn 1, commit `7a6d64a`; see the "Merged" section of the audit doc). 402 rows.
+- [ ] **All players in, every wage checked** (was Next up 1). Working record: `pay-per-minute/docs/wage-audit-2026-12.md`. **Deployed 4 Dec 2026** (merged into `claude/great-thompson-s0t9jj` and main, together with a parallel session's turn 1, commit `7a6d64a`; see the "Merged" section of the audit doc). An independent verification pass on 4 Dec re-checked 108 figures: 7 fixed (Isak, A.Becker, Marmoush, Thiago, Gelhardt, Kevin; Touré removed), 26 still doubtful and listed in the audit doc. 401 rows.
   - *Done (3 Dec, turns 1 to 3)*: all 162 missing players researched: 87 added, 69 held back with reasons, 6 have left the league (398 rows, `build.py` 0 unmatched, 610 pages render). All 311 original rows checked against current Capology/Spotrac/Salarysport club lists: 194 confirmed, 78 corrected, 11 relabelled, 11 proposed changes not applied, 28 doubtful but kept. Palmer's note in `player_notes.json` updated to match.
   - *Caveat*: every audit figure was read from search snippets (capology.com, spotrac.com, fbref.com and bet365 News cannot be fetched here). Layton to spot-check the biggest changes on the pages themselves: Rogers £280k, Caicedo £250k, Palmer £220k, João Pedro £200k, A.Becker £250k, Foden £300k, Mount £150k.
   - *Left over (optional follow-up session)*: the 11 unapplied proposals and 28 doubtful rows (Van de Ven, Szoboszlai, Gakpo, Wirtz, Henderson (CRY), Maguire, Suzuki, Doku, Hall, Roefs and others: new contracts, or list figures that may include bonuses); second pass on the 69 held-back players; add Dowman (ARS) after his professional deal starts on 31 Dec 2026.
