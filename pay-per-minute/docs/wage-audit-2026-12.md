@@ -523,3 +523,103 @@ Two need Layton's decision: **Bruno G. (£250,000)**: the Planet Football articl
 2. Resolve the 11 proposed changes not applied and the 28 doubtful rows (notably Van de Ven, Szoboszlai, Gakpo, Wirtz, Henderson (CRY), Maguire, Suzuki, Doku, Hall, Roefs: new contracts or figures that may include bonuses).
 3. Second pass on the 69 held-back players if a better source appears. Add Dowman after 31 December 2026.
 4. Deploy: push to the deploy branch and fast-forward main (needs Layton's go-ahead).
+
+## Whole-squad pass (4 December 2026, second session of the day)
+
+Scope widened from 'has played this season' to every player FPL lists at a club and has not left or gone out on loan (177 players had no wage). The National's five club salary guides (Arsenal, Chelsea, Man City, Liverpool, Man Utd; reachable from this environment with curl) gave 11. Eight research agents then covered the other 166 from Capology and Spotrac 2026/27 club lists as shown in search snippets (the sites themselves refuse automated readers: Capology with a Cloudflare challenge, Spotrac with a pay-per-crawl 402; neither was worked around). **90 added, 87 still without a publishable figure.** `wages.csv` now has 491 rows; `build.py` reports 0 unmatched.
+
+Accepted: one named tracker with a clear 2026/27 figure for this player at this club (medium), or better. Held: Salarysport-only, Capology and Spotrac disagreeing by more than about 15%, figures from a previous club or before a 2026 contract, and anything whose only current figure is SalaryLeaks.
+
+Flagged but added: Emersonn (IPS) £20,000 looks low for a record signing, both trackers agree; Xavi Simons (TOT) £195,000 rests on a July 2026 Capology-based list; Van den Berg (BRE) doubled to £40,000 with no new contract reported; Osorio (CRY, on loan) is a round £20,000; Coventry's Spotrac figures run above Capology's pre-promotion estimates; Beto (EVE) left on 1 September, the figure is his Everton contract. Held on the researcher's warning: Ruggeri (AVL, £120,000 conflicts with other reports), Dowman (ARS, £35,000 from 31 December 2026).
+
+### Still without a publishable figure
+
+| Club | Player | Mins | Best figure seen | Why not |
+|---|---|---|---|---|
+| ARS | Dowman | 29 | £35,000 | Capology lists an estimated gross fixed salary of £1,820,000 for 2026/27 (£35,000 a week); Sky Sports says the professional contract only takes effect on his 17th birthday, 31 December 2026, and until then he is on scholarship terms (widely reported as about £350 a week), so the figure is not yet in force on 4 December. |
+| AVL | Harwood-Bellis | 292 | £120,000 | Capology's 2026/27 Villa table shows £120,000 in search snippets, but its own player profile is stale (still Southampton, £7,500 a week) and Salarysport shows about $36,450 a week, so the figures conflict; joined Villa from Southampton on 1 September 2026 and no press wage report was found. |
+| AVL | Ruggeri | 158 | £120,000 | Capology's profile and 2026/27 Villa table agree on an estimated £120,000 gross a week excluding bonuses (deal signed 19 August 2026); Salarysport shows a much lower $29,700 a week and Capology's expiry date (2027) contradicts press reports of a deal to 2031, so treat as a rough estimate. |
+| AVL | Bogarde | 16 | none | Capology pages conflict: the English profile and some 2026/27 tables show £30,000 a week, other language versions show £45,000; Salarysport shows £8,000, and a new contract was reported under discussion in May 2026 with no confirmation found. |
+| AVL | Burrowes | 0 | none | Only Salarysport lists him (about $1,202 a week, in US dollars); he signed a new deal in March 2026 and no Capology, Spotrac or press figure was found. |
+| AVL | Rowe | 0 | none | No current figure found; the only number seen was Salarysport's 2023/24 listing of £220 a week, which is stale. |
+| AVL | Wright | 0 | none | Only Salarysport lists him (about $2,835 a week in 2026/27, in US dollars; £610 a week in 2024/25); no Capology, Spotrac or press figure was found. |
+| AVL | Cissé | 0 | none | Only Salarysport lists him (about $1,315 a week, in US dollars); no Capology, Spotrac or press figure was found. |
+| BHA | Yohanna | 12 | none | Signed from AIK in June 2026 on a five-year deal with terms undisclosed; no wage figure was found on Capology, Spotrac or in the press. |
+| BHA | Azeez | 11 | none | Joined from Millwall in September 2026 on a four-year deal; Capology's profile is stale (Millwall, £7,000 a week) and a garbled snippet of its 2026/27 Brighton table suggested £45,000, which could not be confirmed. |
+| BHA | O'Riley | 10 | £75,000 | Capology's 2026/27 Brighton table shows £75,000 a week, but its profile showed £65,000 for 2025/26 and £60,000 for 2024/25, Spotrac shows a flat £2.6m a year (£50,000 a week) through 2027 and Salarysport £49,000, so the figures conflict by more than 15%. |
+| BHA | Coppola | 0 | none | He appears to have left the club: Brighton announced a permanent transfer to Paris FC in July 2026 (five-year deal, per AP), so no Brighton wage for 2026/27 applies. |
+| BHA | Oriola | 0 | £570 | Only Salarysport lists him (£570 a week), and that appears to predate the new three-year contract he signed in June 2026; no other source found. |
+| BHA | Tzimas | 0 | £20,000 | Capology's profile (£20,000 a week, contract to June 2030), bet365 News's Capology-based list of July 2026 and Spotrac (1.04m a year) all agree on £20,000, but the profile snapshot looks like 2025/26 and one snippet of Capology's 2026/27 table showed £30,000, so the current-season figure is unconfirmed; Salarysport shows £18,000. |
+| BHA | Ibrahim | 0 | none | Only Salarysport figures (about £160 and £629 a week, inconsistent); no Capology, Spotrac or press figure found. |
+| BOU | Di Gregorio | 0 | £90,000 | On season-long loan from Juventus (to 30 June 2027). Spotrac and Capology list £90,000 a week (£4.68m), but Calcio e Finanza (August 2026) reports his Juventus salary as about €3.7m gross a season (roughly £61,000 a week at about 0.86 £/€), a conflict of more than 15%; no report of what Bournemouth pay. |
+| BRE | Furo | 0 | none | Capology 2026/27 table says £25,000 a week (£1.3m) but Spotrac 2026-27 payroll says £30,000 (£1.56m); the one source family disagrees with itself, so no figure given. |
+| CHE | Penders | 285 | £40,000 | Spotrac 2026-27 table shows £2,080,000 / £40,000 a week, but the same site still describes the deal as 8 years averaging £520,000 (£10,000 a week, also TeamTalk's figure) and no new contract was reported; Salarysport says £27,000; Capology/FBref row blank. Conflicting, so not publishable. |
+| CHE | Nicoll-Jazuli | 3 | none | Academy scholar (aged 16); first professional contract reported as due in January 2027; no wage figure anywhere. |
+| CHE | Mheuka | 0 | none | Signed a new long-term Chelsea contract in summer 2026 (reported to 2031 or 2033) but no wage was reported and he is not in the Spotrac snippets; any older figure would predate the new deal. |
+| CHE | Subuloye | 0 | none | Academy defender with a contract to at least 2030 (club announcement); no wage figure in any source. |
+| COV | Rudoni | 972 | £20,000 | Spotrac 2026-27 lists £1,040,000 / £20,000 a week (to 2028), but Capology's estimate (2025-26, repeated in a bet365 News piece of July 2026) is £12,500 and Salarysport says £15,000; the gap may be a promotion uplift but that is unconfirmed, so treated as conflicting. |
+| COV | Mfuni | 577 | none | On a season-long loan from Manchester City (to June 2027); not in Spotrac's Coventry table and no wage reported anywhere acceptable. |
+| COV | Bidwell | 0 | £15,000 | Spotrac 2026-27 lists £780,000 / £15,000 a week (to 2027), but Capology via bet365 News (July 2026) and Salarysport both say £10,000; conflicting by 50%. |
+| COV | Eccles | 0 | £10,000 | Spotrac 2026-27 lists £520,000 / £10,000 a week (to 2028), but Capology via bet365 News (July 2026) says £2,500 and Salarysport £7,100; badly conflicting. |
+| COV | Shepherd | 0 | none | Teenage academy midfielder who signed his first professional contract in December 2025; terms undisclosed and no wage figure anywhere. |
+| CRY | Ahanor | 160 | £20,000 | On loan from Atalanta for 2026/27 (he joins Chelsea in 2027); Spotrac's Palace table shows £20,000 a week but his own Spotrac page has blank salary cells, so it looks like a placeholder for a loanee; no other source. |
+| CRY | Drakes-Thomas | 0 | none | No wage figure found; only a club announcement of his professional contract (no terms) and a Football Manager database value, which is not a real-world source. |
+| EVE | Graham | 0 | £810 | Salarysport only (£810/week, contract to June 2027); not on Capology or Spotrac snippets; do not publish. |
+| EVE | G. Pickford | 0 | £640 | Salarysport only (£640/week, and it lists his deal as ending June 2026, so possibly stale); do not publish. |
+| FUL | Larsson | 174 | none | Joined Fulham from Eintracht Frankfurt on 1 Sept 2026 (loan with obligation, reported about €22m); Capology still shows his Frankfurt contract (€2.83m a year, about €54,400/week) and Salarysport shows €50,400/week; no figure for his Fulham terms found. |
+| FUL | Ángel | 19 | none | Signed from Real Madrid on 1 Sept 2026, contract to June 2029; no wage report found and Capology/Spotrac snippets show nothing (TheSportsDB shows an unsourced £1.04m a year, not usable). |
+| FUL | Kusi-Asare | 0 | £25,000 | Spotrac's £25,000/week is from his 2025/26 loan from Bayern; he signed a new five-year permanent contract on 27 June 2026 and no figure for that deal was found (Salarysport shows £17,000 and about €20,400). |
+| FUL | Zepa | 0 | £280 | Salarysport only (£280-285/week, expiry listed as June 2026 so possibly stale); do not publish. |
+| FUL | Kaiser | 0 | £770 | Salarysport only (£770/week); do not publish. |
+| HUL | Belloumi | 933 | £14,000 | He signed a new contract to June 2029 on 3 Sept 2026; the only clean figure (Salarysport £14,000) predates it and the only post-extension figure seen comes from SalaryLeaks, which cannot be used. |
+| HUL | Gourna-Douath | 369 | £30,000 | Joined from Salzburg on 15 Aug 2026 on a five-year deal; Salarysport only, and it conflicts with itself (£30,000 on the player page, £5,000 on the club page); Capology figure not visible. |
+| HUL | Morita | 106 | none | Joined on a free from Sporting on 24 July 2026 (two years plus option); Capology profile is paywalled and Salarysport's £26,000 is listed with a June 2026 expiry, i.e. his old Sporting deal. |
+| HUL | Drameh | 65 | £8,400 | LEFT Hull for Genoa permanently on 1 Sept 2026; Salarysport only (£8,400/week at Hull); no Capology figure seen. |
+| HUL | Hughes | 0 | £10,000 | Capology and Spotrac both list £10,000 a week, but a new three-year deal to 2029 was reported in early September 2026 and Capology still shows the old June 2028 expiry, so the figure probably predates the new contract; Salarysport shows £14,000; the only post-renewal figure seen comes from SalaryLeaks and is not usable. |
+| HUL | McCarthy | 0 | £1,500 | Capology 2026/27 Hull table shows £1,500 a week (£78,000 a year) but marks the row inactive (contract from Jan 2025); not found on Spotrac; snippet too unclear to publish. |
+| HUL | Dowell | 0 | £20,000 | Conflict: Spotrac 2026-27 payroll £20,000 a week (expiry 2027) versus Capology player profile £15,000 a week; Capology club-table row was unreadable in snippets. |
+| IPS | Walle Egeli | 19 | £20,000 | Conflict: Spotrac 2026-27 payroll £20,000 a week (expiry 2029) versus Capology about £15,000 a week (£975,000 total with bonus, expiry June 2028); a 33% gap. |
+| LEE | Bard | 161 | none | On loan from Nice since 1 Sept 2026; only Capology figure seen is his Nice deal for 2025/26 (EUR 62,885/wk, EUR 3.27m/yr), no 2026/27 Leeds figure and no report of the wage split; Salarysport shows AU$32,130/wk at Leeds (not used). |
+| LEE | Bahoya | 11 | none | On loan from Eintracht Frankfurt (obligation to buy) since Sept 2026; no Capology/Spotrac figure visible; only Salarysport (GBP 21,000/wk, Frankfurt deal) and Footmercato (EUR 58k/wk), which conflict. |
+| LEE | Lienou | 0 | none | Youth player; did not appear in any Leeds salary result (club-level searches only, no individual search run). |
+| LEE | Cresswell | 0 | none | Youth player; did not appear in any Leeds salary result (club-level searches only, no individual search run). |
+| LEE | Cairns | 0 | £10,000 | Capology and Spotrac both give GBP 10,000/wk for 2025/26, but that deal expired June 2026 and he signed a new two-year contract (to 2028) in summer 2026; no 2026/27 figure seen; Salarysport says GBP 8,500. |
+| LEE | Zetterer | 0 | none | Joined Leeds from Eintracht Frankfurt in late Aug 2026 (three-year deal); Capology profile still shows his Frankfurt contract (EUR 72,500/wk for 2026-27); the only Leeds-specific figure found was on SalaryLeaks, which cannot be used. |
+| LIV | Koumas | 148 | £5,000 | Salarysport only (GBP 5,000/wk, and it lists him under Hull City, his 2025/26 loan club); no Capology or Spotrac row visible. |
+| LIV | Jaros | 0 | £22,000 | Salarysport only (GBP 22,000/wk, contract to 2028); Spotrac page is stale (GBP 364,000/yr = GBP 7,000/wk, 2024 deal, also quoted by TEAMtalk); he signed a new deal in 2025, terms unreported. |
+| LIV | Davies | 0 | none | Third-choice/youth goalkeeper; did not appear in any Liverpool salary result (no individual search run). |
+| LIV | Lucky | 0 | none | Youth player; did not appear in any Liverpool salary result (no individual search run). |
+| LIV | McConnell | 0 | none | New five-year deal signed Aug 2025 (to 2030), terms unreported; no Capology/Spotrac figure visible in search results; not in The National's 2026/27 Liverpool list. |
+| LIV | Danns | 0 | none | Only figure found is Salarysport's GBP 220/wk from Feb 2024 (via SportBible), which predates his 2025 long-term contract; nothing for 2026/27. |
+| MCI | Allan | 41 | £59,000 | Signed from Palmeiras 31 Aug 2026 on a five-year deal; Salarysport only (GBP 59,000/wk, to 2031); Capology profile still lists him at Palmeiras with no visible figure; no press wage report found. |
+| MCI | McAidoo | 32 | none | Academy player; no figure in any source searched (not in The National's 2026/27 City list). |
+| MCI | Braithwaite | 1 | none | Academy player; no figure in any source searched (not in The National's 2026/27 City list). |
+| MCI | Rulli | 0 | none | Signed from Marseille 12 Aug 2026 on a two-year deal; Capology profile still shows his Marseille contract (EUR 52,500/wk for 2026-27), so stale pre-transfer; no City wage reported. |
+| MCI | Samba | 0 | none | Academy player; no figure in any source searched. |
+| MUN | Lacey | 66 | £20,000 | Yardbarker lists GBP 20,000/wk (contract to 2029), apparently citing Capology, but the same article cites SalaryLeaks for some figures so provenance is unclear; Salarysport says GBP 1,600/wk (to 2027); Capology's own row could not be seen. Conflicting, so low. |
+| MUN | Darlow | 0 | none | Joined United on a free in July 2026 (to 2028); Capology shows N/A for 2026-27 and Spotrac still shows his Leeds deal; Yardbarker lists GBP 35,000/wk but with unclear provenance (article partly cites SalaryLeaks, whose own figure was ignored); Salarysport only in USD (about $39,900/wk). |
+| MUN | Bendito Mantato | 0 | £2,500 | Only Salarysport lists him (£2,500; other currency pages vary); not in Capology or Spotrac snippets, so not publishable. |
+| NEW | Miley | 0 | none | No figure found for Mason Miley; results only return his brother Lewis Miley (£45,000), which must not be used. |
+| NEW | Pivas | 0 | none | Capology has a profile but no weekly figure for Newcastle in snippets; not seen in Spotrac payroll snippets. |
+| NEW | Salia | 0 | none | No wage figure found in Capology, FBref or Spotrac snippets. |
+| NEW | Mills | 0 | none | No wage figure found. |
+| NEW | Thompson | 0 | none | No wage figure found. |
+| NFO | O.Richards | 0 | £30,000 | Spotrac 2026-27 lists £30,000 (2025-26 page £25,000), but bet365 News, Wikipedia and Spotrac's own log say he joined Aris on 21 August 2026, so he appears to have left the club; do not publish. |
+| NFO | Benda | 0 | none | Signed on a free in August 2026 (one year plus option); Spotrac 2026-27 row is blank and Capology shows no entry; only figure is his old Fulham deal (£10,000), which is stale. |
+| SUN | Tutierov | 83 | none | Not found in Capology, FBref wages or Spotrac snippets; only old undated Salarysport figures (£310 and £1,600), not usable. |
+| SUN | Jocelin.T | 25 | none | Only Salarysport lists him ($20,250/week in USD, contract to 2030); no Capology or Spotrac figure surfaced, so no publishable figure. |
+| SUN | J.Angulo | 9 | none | No figure found; the Capology 'Juan Angulo' profile is a different, 36-year-old Colombian defender, and Nilson Angulo is another player. |
+| SUN | Mundle | 1 | £21,000 | Salarysport gives 21,000/week but still shows the 2028 expiry; he signed a new deal to 2030 in late August 2026 (beIN, SI) with no wage reported, and no Capology/Spotrac figure surfaced. |
+| SUN | Ellborg | 0 | none | No wage figure found in Capology, Spotrac or press snippets (joined from Malmo on 31 January 2026). |
+| SUN | Browne | 0 | none | Conflicting and stale: Capology profile shows 572,000/year (11,000/week) for 2025/26 while on loan at Middlesbrough, Spotrac 780,000/year (15,000/week), Salarysport 41,000/week; no clear 2026/27 figure. |
+| SUN | Proctor | 0 | £215 | Salarysport alone lists 215/week (contract to June 2027); academy player, no other source. |
+| SUN | Jones | 0 | £410 | Salarysport alone lists 410/week with a contract shown as expiring June 2026, so it is probably stale; no other source. |
+| TOT | Van Hecke | 1125 | £50,000 | Joined Spurs from Brighton for a reported 52m in June 2026; the only figure is Capology's 50,000/week for his old Brighton deal (2025/26), Salarysport says 55,000; no Tottenham wage reported anywhere found. |
+| TOT | Williams-Barnett | 181 | none | No reliable figure: Salarysport shows a jumbled/unclear entry and an old 290/week scholar figure; nothing on Capology or Spotrac. |
+| TOT | Moore | 89 | £5,000 | 5,000/week (Capology via bet365 and Spurs-Web) predates the new long-term contract of August 2025; no figure for the new deal; he is on loan at FC Koln for 2026/27. |
+| TOT | Tosin | 75 | £120,000 | Capology shows 120,000/week for 2026/27 but the profile still describes his Chelsea contract to 2028; he joined Spurs on 1 September 2026 and no Spurs wage is reported; Salarysport says 72,000. |
+| TOT | Dubravka | 0 | none | Joined Spurs as a free agent on 1 July 2026; Capology's 40,000/week is his old Burnley deal, and the only Spurs-specific figure comes from SalaryLeaks, which cannot be used. |
+| TOT | Byfield | 0 | none | No wage figure found for this academy player. |
+| TOT | Rowswell | 0 | none | No wage figure found for this academy player. |
+| TOT | Olusesi | 0 | £1,400 | An article from 2024/25 put him on 72,800/year (1,400/week) at 17; no current or named-database figure, so not publishable. |
+| TOT | Gunter | 0 | none | No wage figure found for this academy goalkeeper. |
