@@ -37,7 +37,7 @@ Full squads for all 20 clubs; cup and European minutes; £ per goal leaderboard;
 - `/` brand home, `/about/` methodology, `/favicon.svg`, `/og/...png` share cards (og.py, Pillow + fonts/ under the SIL OFL)
 - `/premier-league/` the app (index.html) with hash views; `/premier-league/data.json`
 - `/premier-league/players/<slug>/`, `/clubs/<slug>/`, `/wages/`, `/manager-salaries/`, `/team-of-the-week/` (+ `/gameweek-N/`), `/north-south-divide/`
-- Games: `/premier-league/daily/`, `/season-simulator/` (`season.html`: sign an XI from shortlists, simulate 38 games; aims are the title on the lowest wage bill or relegation on the highest), `/draft/`, `/guess-the-wage/`, `/imposter/`, `/higher-or-lower/`, `/what-costs-more/`
+- Games: `/premier-league/daily/`, `/season-simulator/` (`season.html`: sign an XI from shortlists, simulate 38 games; aims are the title on the lowest wage bill or relegation on the highest; one January transfer gamble; anonymous leaderboard via `season_sim.py`, which re-plays each submitted season on the server (`GET /api/season/leaderboard`, `POST /api/season/score`) and must be kept in step with the simulation in `season.html`; scores are stored on a Railway volume if one is attached, otherwise in `var/` and lost on each deploy), `/draft/`, `/guess-the-wage/`, `/imposter/`, `/higher-or-lower/`, `/what-costs-more/`
 - Old flat URLs (/players/..., /game/, /premier-league-wages/ ...) 301 to the new ones (server.py). The non-canonical host form redirects to CANONICAL_HOST.
 - Railway variables: SITE_URL=https://www.priceofsport.com, CANONICAL_HOST=www.priceofsport.com
 - Sitemap dates are real: player and club pages use the club's last finished match, gameweek pages the day that gameweek ended (site_pages.page_dates).

@@ -2,3 +2,4 @@ pay-per-minute/site/
 pay-per-minute/__pycache__/
 *.tmp
 .claude/worktrees/
+pay-per-minute/var/

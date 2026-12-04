@@ -8,6 +8,7 @@ the last good build keep being served; on a cold start it renders from the commi
 import functools, http.server, json, os, pathlib, threading, time, traceback, urllib.request
 
 import build
+import season_sim
 import site_pages
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -128,7 +129,36 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if self.path.split("?", 1)[0] == "/health":
             self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers()
             self.wfile.write(b"ok"); return
+        if self.path.split("?", 1)[0] == "/api/season/leaderboard":
+            return self.send_json(200, season_sim.board())
         super().do_GET()
+
+    def send_json(self, code, obj):
+        body = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        """The season simulator's leaderboard: the season is re-played here before it is accepted."""
+        if self.path.split("?", 1)[0] != "/api/season/score":
+            return self.send_error(404)
+        ip = (self.headers.get("CF-Connecting-IP") or self.client_address[0] or "").strip()
+        try:
+            size = int(self.headers.get("Content-Length") or 0)
+            if not 0 < size <= 2000:
+                return self.send_json(400, {"ok": False, "error": "That season can't be checked."})
+            if not season_sim.allowed(ip):
+                return self.send_json(429, {"ok": False, "error": "Too many seasons from this address. Try again in a few minutes."})
+            body = json.loads(self.rfile.read(size))
+            res = season_sim.submit(body if isinstance(body, dict) else {})
+        except Exception:
+            traceback.print_exc()
+            res = {"ok": False, "error": "Couldn't add your season to the leaderboard."}
+        self.send_json(200, res)
 
     def do_HEAD(self):
         if self.redirect_host() or self.redirect_old():
