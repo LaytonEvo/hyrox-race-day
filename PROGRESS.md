@@ -48,6 +48,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - 2026-12-01 Railway deploys from `claude/great-thompson-s0t9jj`; `main` is fast-forwarded to it after each batch.
 - 2026-12-03 No Klaviyo for the newsletter (too expensive; the connected account is Evolution Golf's). Use Kit (free plan reported at 10,000 subscribers).
 - 2026-12-03 Email sign-up parked until search traffic grows. The code is ready (`521676c`): set Railway `SIGNUP_ACTION` (Kit form action URL) and `SIGNUP_FIELD=email_address` to switch it on. The box stays hidden until then.
+- 2026-12-08 Corrections go to a Tally form (free). It's a tip line: nothing a reader sends changes the site until it's checked against a named source. Required source-link field plus a CAPTCHA keep out junk. Layton is setting up the form (reminder set for 9 Dec).
 - Not doing: WSL and Championship (golf came instead), the cross-sport imposter game (wasn't fun), touches data (none available).
 
 ## Known issues / blockers
@@ -57,7 +58,6 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - Cold deploy renders in about 55s (308 receipts plus share cards). Fine within Railway's health check, but watch it if pages grow a lot.
 
 ## Open questions for Layton
-- Corrections form: where should submissions go? A free form service (e.g. Formspree, Tally), a GitHub issue link, or email?
 - Social accounts for posting the weekly award cards and receipts, if you want that automated.
 - CLAUDE.md "Business" line: confirm whether Price of Sport sits under any of your businesses.
 
