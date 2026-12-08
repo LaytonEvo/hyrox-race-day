@@ -623,3 +623,181 @@ Flagged but added: Emersonn (IPS) £20,000 looks low for a record signing, both 
 | TOT | Rowswell | 0 | none | No wage figure found for this academy player. |
 | TOT | Olusesi | 0 | £1,400 | An article from 2024/25 put him on 72,800/year (1,400/week) at 17; no current or named-database figure, so not publishable. |
 | TOT | Gunter | 0 | none | No wage figure found for this academy goalkeeper. |
+
+## Capology club pages, 8 December 2026
+
+Layton saved all 20 Capology club salary pages (2026-27, GBP, gross fixed weekly; 693 rows) from his own browser. They were matched to FPL by name within each club (581 matched; 3 spelling aliases: Yarmoliuk, Dasilva, Yeremy). Rows marked inactive (loaned out or unregistered) were ignored. Rule applied: Capology's current club page replaces figures from older Capology snippets, July/August snapshots (The National, bet365 News), Salarysport, minor outlets and 'wage not reported' notes; a newer named press report of a new deal is kept.
+
+- **158 wages changed** to Capology's current figure (table below).
+- **175 confirmed** (within 2%) and relabelled 'Capology estimate, 2026/27' with the club page as source.
+- **47 players added.**
+- **Kept, Capology differs:** Rice £300k (Guardian/TEAMtalk, new deal Nov 2026; Capology £260k), Tonali £275k (Sky Sports; Capology £200k), Grealish £300k (Capology splits it: Everton loan £225k + Man City £75k).
+- **Removed (left the league):** CHE Sánchez, EVE Beto, HUL Millar, NEW Woltemade, CRY J.Rak-Sakyi, FUL De Fougerolles, HUL Akintola.
+- **Still without a wage:** 43 FPL-listed players (not on Capology's pages, or no figure shown): TOT Williams-Barnett (269 min), LIV Koumas (174 min), SUN Tutierov (92 min), CHE Nicoll-Jazuli (3 min), LIV McConnell (1 min), MCI Braithwaite (1 min), ARS Nelson (0 min), AVL Burrowes (0 min), AVL Rowe (0 min), BHA Coppola (0 min), BHA Oriola (0 min), BHA Ibrahim (0 min), CHE Mheuka (0 min), CHE Subuloye (0 min), COV Dovin (0 min), COV Shepherd (0 min), CRY Drakes-Thomas (0 min), CRY Uche (0 min), EVE Graham (0 min), EVE G. Pickford (0 min), FUL Zepa (0 min), FUL Kaiser (0 min), HUL McCarthy (0 min), LEE Lienou (0 min), LEE Cresswell (0 min), LIV Lucky (0 min), LIV Danns (0 min), LIV Chambers (0 min), MCI Samba (0 min), MUN Bendito Mantato (0 min), NEW Miley (0 min), NEW Pivas (0 min), NEW Salia (0 min), NEW Mills (0 min), NEW Thompson (0 min), NFO O.Richards (0 min), NFO McDonnell (0 min), TOT Byfield (0 min), TOT Rowswell (0 min), TOT Olusesi (0 min), TOT Gunter (0 min), SUN Proctor (0 min), SUN Jones (0 min).
+
+### Changed
+
+| Club | Player | Old | New | Change | Old source |
+|---|---|---|---|---|---|
+| MCI | Doku | £120,000 | £280,000 | +133% | Reported estimate; new contract signed August 2026, new wage |
+| TOT | Van de Ven | £240,000 | £130,000 | -46% | Salarysport estimate, 2026/27; new deal reported at about €7 |
+| LIV | A.Becker | £150,000 | £250,000 | +67% | The National estimate, 2026/27 |
+| AVL | Suzuki | £15,000 | £110,000 | +633% | Salarysport estimate, 2026 |
+| LIV | Szoboszlai | £250,000 | £320,000 | +28% | TEAMtalk (citing Blikk) estimate, 2026/27 |
+| TOT | Pedro Porro | £85,000 | £150,000 | +76% | Capology estimate, 2026/27 |
+| FUL | Berge | £55,000 | £120,000 | +118% | Capology estimate, 2026/27 |
+| AVL | Gomes | £105,000 | £170,000 | +62% | Capology estimate, 2026/27 |
+| LIV | Gakpo | £250,000 | £310,000 | +24% | Capology estimate, 2026/27 |
+| MUN | Baleba | £90,000 | £150,000 | +67% | UnitedInFocus (citing UK media reports) |
+| LIV | Wirtz | £200,000 | £250,000 | +25% | The National estimate, 2026/27 |
+| NEW | Elanga | £100,000 | £150,000 | +50% | Capology estimate |
+| NEW | Barnes | £80,000 | £125,000 | +56% | Capology estimate, 2026/27 |
+| AVL | Mings | £70,000 | £110,000 | +57% | Reported estimate (unconfirmed; Salarysport lists £105,000) |
+| MUN | Cunha | £180,000 | £220,000 | +22% | Capology estimate, 2026/27 |
+| NEW | Joelinton | £150,000 | £190,000 | +27% | Capology estimate, 2026/27 |
+| BOU | Evanilson | £85,000 | £125,000 | +47% | Capology estimate, 2026/27 |
+| SUN | Brobbey | £60,000 | £100,000 | +67% | Capology estimate, 2026/27 |
+| EVE | Maitland-Niles | £53,000 | £90,000 | +70% | Salarysport, 2026/27 |
+| BRE | Jensen | £45,000 | £80,000 | +78% | Salarysport |
+| EVE | Hackney | £56,000 | £90,000 | +61% | Salarysport, 2026/27 |
+| LEE | Aaronson | £48,000 | £80,000 | +67% | Salarysport |
+| TOT | Richarlison | £90,000 | £120,000 | +33% | Capology estimate, 2026/27 |
+| BOU | Kluivert | £80,000 | £110,000 | +38% | Capology estimate, 2026/27 |
+| FUL | Iwobi | £80,000 | £110,000 | +38% | Capology estimate, 2026/27 |
+| AVL | Maatsen | £100,000 | £130,000 | +30% | Capology estimate, 2026/27 |
+| MCI | Matheus N. | £130,000 | £160,000 | +23% | The National, Man City salaries 2026/27 |
+| MCI | Semenyo | £150,000 | £180,000 | +20% | The National, Man City salaries 2026/27 |
+| MUN | Maguire | £150,000 | £180,000 | +20% | The National, Man Utd salaries 2026/27 |
+| NEW | Wissa | £140,000 | £170,000 | +21% | Capology estimate |
+| NEW | J.Ramsey | £120,000 | £150,000 | +25% | Capology estimate, 2026/27 |
+| LIV | Barcola | £250,000 | £280,000 | +12% | Sportune via AnfieldWatch/LiveScore |
+| MCI | Donnarumma | £250,000 | £275,000 | +10% | FourFourTwo estimate, 2026/27 |
+| BOU | Tavernier | £65,000 | £90,000 | +38% | Capology estimate, 2026/27 |
+| BRE | Kelleher | £55,000 | £80,000 | +45% | Capology estimate, 2026/27 |
+| FUL | Robinson | £60,000 | £85,000 | +42% | Capology estimate, 2026/27 |
+| NFO | Kalimuendo | £60,000 | £35,000 | -42% | Spotrac Forest estimate (low confidence) |
+| BOU | Rayan | £45,000 | £70,000 | +56% | Capology estimate, 2026/27 |
+| FUL | King | £20,000 | £45,000 | +125% | Salarysport, 2026/27 |
+| FUL | Sessegnon | £50,000 | £75,000 | +50% | Capology estimate, 2026/27 |
+| CRY | Timber | £58,000 | £80,000 | +38% | Salarysport, 2026/27 |
+| EVE | Röhl | £49,000 | £70,000 | +43% | Salarysport, 2026/27 |
+| ARS | Gyökeres | £200,000 | £220,000 | +10% | Capology estimate, 2026/27 |
+| ARS | Eze | £180,000 | £200,000 | +11% | Capology estimate, 2026/27 |
+| AVL | Onana | £140,000 | £160,000 | +14% | Capology estimate, 2026/27 |
+| AVL | Kamara | £150,000 | £170,000 | +13% | Capology estimate, 2026/27 |
+| LIV | Isak | £280,000 | £300,000 | +7% | The National estimate, 2026/27 |
+| LIV | Gravenberch | £280,000 | £300,000 | +7% | Sports Mole estimate, 2026/27 |
+| MCI | Foden | £280,000 | £300,000 | +7% | The National, Man City salaries 2026/27 |
+| MCI | Cherki | £180,000 | £200,000 | +11% | Capology / TeamTalk estimate, 2026/27 |
+| MUN | B.Fernandes | £300,000 | £320,000 | +7% | Capology / TeamTalk estimate, 2026/27 |
+| MUN | Mbeumo | £150,000 | £170,000 | +13% | Capology estimate, 2026/27 |
+| NEW | Botman | £140,000 | £160,000 | +14% | Capology estimate, 2026/27 |
+| FUL | Andersen | £90,000 | £110,000 | +22% | Capology estimate, 2026/27 |
+| FUL | Smith Rowe | £70,000 | £90,000 | +29% | Capology estimate, 2026/27 |
+| LEE | Calvert-Lewin | £100,000 | £120,000 | +20% | Capology estimate, 2026/27 |
+| CRY | Mingueza | £60,000 | £80,000 | +33% | Salarysport, 2026/27 |
+| MCI | Guéhi | £250,000 | £270,000 | +8% | The National, Man City salaries 2026/27 |
+| MUN | Lammens | £60,000 | £80,000 | +33% | The National, Man Utd salaries 2026/27 |
+| NFO | I.Sangaré | £75,000 | £95,000 | +27% | Capology estimate, 2026/27 |
+| LIV | Kerkez | £75,000 | £90,000 | +20% | Capology estimate, 2026/27 |
+| BRE | Damsgaard | £75,000 | £90,000 | +20% | Capology estimate, 2026/27 |
+| FUL | Bassey | £45,000 | £60,000 | +33% | Capology estimate, 2026/27 |
+| LEE | Tanaka | £30,000 | £45,000 | +50% | Spotrac estimate, 2026/27 |
+| NEW | Thiaw | £75,000 | £90,000 | +20% | Capology estimate, 2026/27 |
+| BRE | O.Dango | £65,000 | £80,000 | +23% | Capology estimate, 2026/27 |
+| ARS | Mosquera | £55,000 | £70,000 | +27% | Capology estimate, 2026/27 |
+| ARS | Zubimendi | £75,000 | £90,000 | +20% | The National, Arsenal salaries 2026/27 |
+| ARS | Meslier | £30,000 | £45,000 | +50% | The National salary guide, 2026/27 (August 2026) |
+| CHE | Anselmino | £35,000 | £50,000 | +43% | The National salary guide, 2026/27 (August 2026) |
+| MCI | Lewis | £25,000 | £40,000 | +60% | The National salary guide, 2026/27 (August 2026) |
+| LIV | Mamardashvili | £85,000 | £100,000 | +18% | The National salary guide, 2026/27 (August 2026) |
+| NEW | Burn | £77,000 | £90,000 | +17% | Salarysport estimate, 2026/27 |
+| TOT | Mudryk | £97,000 | £110,000 | +13% | Reported estimate; Chelsea wage; on loan at Spurs for 2026/2 |
+| EVE | Dibling | £37,000 | £50,000 | +35% | Salarysport, 2026/27 |
+| CRY | Khalaili | £48,000 | £60,000 | +25% | Salarysport, 2026/27 |
+| CHE | Gittens | £108,000 | £120,000 | +11% | The National salary guide, 2026/27 (August 2026) |
+| ARS | Raya | £150,000 | £140,000 | -7% | The Hard Tackle (citing TEAMtalk) estimate, 2026/27 |
+| AVL | Buendía | £75,000 | £85,000 | +13% | Aston Villa News estimate, 2026/27 |
+| MCI | Rúben | £250,000 | £260,000 | +4% | Capology / The National estimate, 2026/27 |
+| MCI | Aït-Nouri | £120,000 | £130,000 | +8% | Capology / The National estimate, 2026/27 |
+| MUN | Šeško | £200,000 | £210,000 | +5% | Capology / bet365 estimate, 2026/27 |
+| MUN | De Ligt | £195,000 | £205,000 | +5% | Capology estimate, 2026/27 |
+| MUN | Ugarte | £120,000 | £130,000 | +8% | Capology estimate, 2026/27 |
+| MUN | Martinez | £120,000 | £130,000 | +8% | Capology / Goal estimate, 2026/27 |
+| MUN | Amad | £120,000 | £130,000 | +8% | Capology estimate, 2026/27 |
+| MUN | Dalot | £85,000 | £95,000 | +12% | Capology estimate, 2026/27 |
+| NEW | Hall | £75,000 | £65,000 | -13% | Reported estimate; new contract signed September 2026, new w |
+| NFO | Wood | £90,000 | £100,000 | +11% | Capology estimate, 2026/27 |
+| TOT | Kulusevski | £110,000 | £120,000 | +9% | Capology estimate, 2026/27 |
+| TOT | Bentancur | £75,000 | £85,000 | +13% | Capology estimate, 2026/27 |
+| BOU | Christie | £75,000 | £85,000 | +13% | Capology estimate, 2026/27 |
+| ARS | Lewis-Skelly | £45,000 | £55,000 | +22% | Capology estimate, 2026/27 |
+| AVL | Cash | £100,000 | £110,000 | +10% | Capology estimate, 2026/27 |
+| AVL | Pau | £100,000 | £110,000 | +10% | Capology estimate, 2025/26 |
+| BOU | Scott | £40,000 | £50,000 | +25% | Spotrac payroll, 2026/27 |
+| CRY | Wharton | £35,000 | £45,000 | +29% | Capology estimate, 2025/26 |
+| FUL | Tete | £75,000 | £65,000 | -13% | Salarysport, 2026/27 |
+| LIV | Ngumoha | £25,000 | £35,000 | +40% | The National, Liverpool salaries 2026/27 |
+| MCI | Khusanov | £100,000 | £110,000 | +10% | The National, Man City salaries 2026/27 |
+| MUN | Mainoo | £150,000 | £160,000 | +7% | The National, Man Utd salaries 2026/27 |
+| MUN | Dorgu | £40,000 | £50,000 | +25% | The National, Man Utd salaries 2026/27 |
+| MUN | Heaven | £25,000 | £35,000 | +40% | The National, Man Utd salaries 2026/27 |
+| TOT | Tel | £55,000 | £65,000 | +18% | bet365 News club wage list, July 2026 (Capology agrees) |
+| LEE | Longstaff | £80,000 | £90,000 | +12% | Spotrac |
+| BRE | Collins | £30,000 | £40,000 | +33% | Capology estimate, 2026/27 |
+| CHE | Martinez | £190,000 | £180,000 | -5% | Salarysport estimate, 2026/27 |
+| CHE | Lacroix | £180,000 | £190,000 | +6% | Salarysport estimate, 2026/27 |
+| NEW | Osula | £25,000 | £35,000 | +40% | Capology estimate, 2026/27 |
+| AVL | Garnacho | £110,000 | £120,000 | +9% | Capology estimate, 2026/27 (Chelsea wage; on loan at Villa) |
+| BOU | Gannon-Doak | £30,000 | £40,000 | +33% | Spotrac payroll, 2026/27 |
+| LEE | James | £75,000 | £85,000 | +13% | Capology estimate (current contract) |
+| LIV | Tsimikas | £75,000 | £85,000 | +13% | The National, Liverpool salaries 2026/27 |
+| MCI | Vitor Reis | £40,000 | £50,000 | +25% | The National, Man City salaries 2026/27 |
+| TOT | Bergvall | £60,000 | £70,000 | +17% | Capology estimate, 2026/27 |
+| LIV | Leoni | £55,000 | £65,000 | +18% | The National salary guide, 2026/27 (August 2026) |
+| BHA | Osman | £20,000 | £30,000 | +50% | Capology estimate, 2026/27 |
+| LIV | Bradley | £75,000 | £85,000 | +13% | Capology estimate, 2026/27 |
+| FUL | Muniz | £73,000 | £65,000 | -11% | Salarysport, 2026/27 |
+| COV | Mason-Clark | £12,000 | £20,000 | +67% | Capology |
+| AVL | George Hemmings | £2,200 | £10,000 | +355% | Salarysport estimate, 2026 |
+| COV | van Ewijk | £12,500 | £20,000 | +60% | Capology estimate, 2026/27 |
+| COV | Sakamoto | £7,500 | £15,000 | +100% | bet365 News Coventry wages, July 2026 |
+| HUL | Ajayi | £17,500 | £25,000 | +43% | Capology estimate, 2026/27 |
+| IPS | Furlong | £27,500 | £35,000 | +27% | bet365 News Ipswich wages, July 2026 |
+| BRE | Hickey | £63,000 | £70,000 | +11% | Salarysport Brentford wages, 2026 |
+| CRY | Mitchell | £57,000 | £50,000 | -12% | Salarysport, 2026/27 |
+| COV | Thomas | £9,000 | £15,000 | +67% | bet365 News Coventry wages, July 2026 |
+| MUN | Zirkzee | £105,000 | £110,000 | +5% | Capology estimate, 2026/27 |
+| MUN | Yoro | £115,000 | £120,000 | +4% | Capology estimate, 2026/27 |
+| FUL | Castagne | £65,000 | £70,000 | +8% | Capology estimate, 2026/27 |
+| HUL | Giles | £35,000 | £40,000 | +14% | Capology estimate, 2026/27 |
+| NFO | Milenković | £105,000 | £110,000 | +5% | Spotrac estimate, 2026/27 |
+| COV | Dasilva | £15,000 | £20,000 | +33% | bet365 News Coventry wages, July 2026 |
+| EVE | O'Brien | £50,000 | £45,000 | -10% | Salarysport, 2026/27 |
+| LIV | Nyoni | £25,000 | £30,000 | +20% | The National, Liverpool salaries 2026/27 |
+| NEW | J.Murphy | £35,000 | £40,000 | +14% | Capology estimate, 2026/27 |
+| TOT | Fernandes | £175,000 | £180,000 | +3% | Planet Football (via LiveScore) Spurs wage ranking |
+| AVL | Abraham | £140,000 | £145,000 | +4% | Capology estimate, 2026/27 |
+| BRE | Carvalho | £40,000 | £45,000 | +12% | Capology estimate, 2026/27 |
+| IPS | McAteer | £20,000 | £25,000 | +25% | Capology estimate, 2026/27 |
+| LEE | Gruev | £15,000 | £20,000 | +33% | Capology estimate, 2026/27 |
+| NFO | Dominguez | £35,000 | £40,000 | +14% | Capology estimate, 2026/27 |
+| EVE | Alcaraz | £20,000 | £25,000 | +25% | Capology estimate, 2026/27 |
+| EVE | Travers | £25,000 | £30,000 | +20% | Capology estimate, 2026/27 |
+| FUL | J.Cuenca | £25,000 | £30,000 | +20% | Capology estimate, 2026/27 |
+| FUL | Lecomte | £30,000 | £35,000 | +17% | Capology estimate, 2026/27 |
+| LEE | Mateo Joseph | £15,000 | £20,000 | +33% | Capology estimate, 2026/27 |
+| TOT | Austin | £15,000 | £20,000 | +33% | Capology estimate, 2026/27 |
+| TOT | Xavi | £195,000 | £200,000 | +3% | Capology estimate, 2026/27 (via bet365 News, July 2026) |
+| AVL | Alysson | £33,000 | £30,000 | -9% | Salarysport estimate, 2026 |
+| FUL | Affengruber | £62,000 | £65,000 | +5% | Salarysport, 2026/27 |
+| FUL | Palacios | £27,000 | £30,000 | +11% | Salarysport, 2026/27 |
+| COV | Cherif | £33,000 | £30,000 | -9% | Salarysport estimate, 2026/27 |
+| HUL | McNair | £12,500 | £15,000 | +20% | bet365 News Hull wages, July 2026 |
+| CRY | Matthews | £12,500 | £15,000 | +20% | Capology estimate, 2026/27 |
+| CRY | Disasi | £78,000 | £80,000 | +3% | Salarysport, 2026/27 |
+| FUL | Charles | £58,000 | £60,000 | +3% | Salarysport, 2026/27 |
+
+### Added
+
+TOT Van Hecke £170,000, AVL Harwood-Bellis £120,000, AVL Ruggeri £120,000, TOT Tosin £120,000, BOU Di Gregorio £90,000, BHA O'Riley £75,000, FUL Larsson £70,000, MCI Rulli £65,000, LEE Bard £60,000, MCI Allan £50,000, ARS Dowman £45,000, AVL Bogarde £45,000, BHA Azeez £45,000, HUL Morita £45,000, BHA Yohanna £40,000, CHE Penders £40,000, TOT Dubravka £40,000, LEE Zetterer £35,000, MUN Darlow £35,000, BHA Tzimas £30,000, MCI McAidoo £30,000, BRE Furo £25,000, LEE Bahoya £25,000, AVL Cissé £20,000, COV Rudoni £20,000, CRY Ahanor £20,000, FUL Kusi-Asare £20,000, FUL Ángel £20,000, HUL Dowell £20,000, HUL Gourna-Douath £20,000, IPS Walle Egeli £20,000, MUN Lacey £20,000, COV Bidwell £15,000, HUL Belloumi £15,000, LEE Cairns £15,000, LIV Jaros £15,000, NFO Benda £15,000, SUN Mundle £15,000, SUN Browne £15,000, COV Mfuni £10,000, COV Eccles £10,000, HUL Hughes £10,000, SUN Ellborg £10,000, SUN Jocelin.T £10,000, AVL Wright £8,000, LIV Davies £8,000, SUN J.Angulo £8,000
