@@ -222,7 +222,8 @@ GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/prem
               ("/premier-league/daily-season/", "calendar", "Daily season"),
               ("/premier-league/draft/", "trophy", "Wage-cap draft"),
               ("/premier-league/guess-the-wage/", "note", "Guess the wage"), ("/premier-league/imposter/", "users", "Who's the imposter?"),
-              ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?")]
+              ("/premier-league/higher-or-lower/", "shuffle", "Higher or lower"), ("/premier-league/what-costs-more/", "house", "What costs more?"),
+              ("/salary-calculator/", "clock", "Salary calculator")]
 GOLF_MENU = [("/golf/", "trophy", "Prize money per shot"), ("/golf/masters/prize-money/", "target", "The Masters"),
              ("/golf/pga-championship/prize-money/", "target", "PGA Championship"), ("/golf/us-open/prize-money/", "target", "US Open"),
              ("/golf/the-open/prize-money/", "target", "The Open"),
@@ -1291,6 +1292,7 @@ GAME_BLURBS = {
     "/premier-league/imposter/": "Three players earn about the same. One is miles off. Spot them.",
     "/premier-league/higher-or-lower/": "Is the next player paid more or less per minute? Keep the streak going.",
     "/premier-league/what-costs-more/": "A Haaland goal or a house in Chelsea? Pick the dearer one.",
+    "/salary-calculator/": "Enter your salary and commute. See how long any player takes to earn it.",
 }
 
 GAME_HOWTO = {  # crawlable how-to text for the games hub (the games themselves are JavaScript)
@@ -1309,6 +1311,8 @@ GAME_HOWTO = {  # crawlable how-to text for the games hub (the games themselves 
     "/premier-league/higher-or-lower/": "Is the next player paid more or less per minute played than the last one? Keep guessing right to build a streak.",
     "/premier-league/what-costs-more/": "A footballer's pay for one goal, one minute or one week against everyday prices, from a pint to a house in Chelsea. "
                                         "Pick the one that costs more.",
+    "/salary-calculator/": "Type in your salary and how long your commute is. See how long any Premier League player takes to earn your year's pay, "
+                           "what they earn while you travel to work, and your salary in a top golfer's shots.",
 }
 
 
@@ -1410,6 +1414,111 @@ def golf_panel():
     return (f'<section class="sport" aria-labelledby="golf-h"><div class="sport-head"><div><span class="label">{evs[0]["year"]} majors</span><h2 id="golf-h">Golf</h2></div>'
             f'<div class="btnrow"><a class="btn2 solid" href="/golf/">{ic("ball")}Prize money per shot</a></div></div>'
             f'<div class="sport-body"><div class="games">{links}</div></div></section>')
+
+
+# ---------- salary and commute calculator ----------
+
+CALC_CSS = """
+.calc { display: grid; gap: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); padding: 18px; }
+.calc label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.calc input, .calc select { font: inherit; font-weight: 400; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); width: 100%; box-sizing: border-box; }
+.calc .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc small { color: var(--muted); font-weight: 400; }
+.out { display: grid; gap: 10px; }
+.out .big { font: 600 clamp(26px, 6vw, 40px)/1.1 var(--mono); color: var(--accent); }
+.out .card2 { border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); padding: 16px; display: grid; gap: 4px; }
+.out .card2 p { margin: 0; }
+.calc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.calc-actions button { font: 600 15px/1 inherit; padding: 12px 18px; border-radius: 6px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+@media (max-width: 560px) { .calc .row { grid-template-columns: 1fr; } }
+"""
+
+CALC_JS = """
+(function () {
+  const D = JSON.parse(document.getElementById('calc-data').textContent);
+  const $ = id => document.getElementById(id);
+  const gbp = v => '£' + (v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(2));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function dur(sec) {
+    if (sec < 1) return 'less than a second';
+    if (sec < 90) return Math.round(sec) + ' second' + (Math.round(sec) === 1 ? '' : 's');
+    if (sec < 5400) return Math.round(sec / 60) + ' minutes';
+    if (sec < 172800) { const h = sec / 3600; return (h < 10 ? h.toFixed(1) : Math.round(h)) + ' hours'; }
+    if (sec < 86400 * 60) return (sec / 86400).toFixed(1) + ' days';
+    return (sec / 604800).toFixed(1) + ' weeks';
+  }
+  const sel = $('player');
+  sel.innerHTML = D.players.map((p, i) => `<option value="${i}">${esc(p.n)} (${esc(p.c)}, £${p.w.toLocaleString('en-GB')}/wk)</option>`).join('');
+  const q = new URLSearchParams(location.search);
+  if (q.get('s')) $('salary').value = q.get('s');
+  if (q.get('c')) $('commute').value = q.get('c');
+  if (q.get('p')) { const i = D.players.findIndex(p => p.s === q.get('p')); if (i >= 0) sel.value = i; }
+  function run() {
+    const S = Math.max(0, +String($('salary').value).replace(/[^0-9.]/g, '') || 0);
+    const C = Math.max(0, +$('commute').value || 0);
+    const p = D.players[+sel.value];
+    const ps = p.w / 604800;                       // £ per second, around the clock
+    const hourly = S / (37.5 * 52);                // a full-time UK week
+    const daily = C * 2 * 60 * ps;                 // both ways
+    const g = D.golfer;
+    const shots = g ? S / g.ps : 0;
+    $('out').innerHTML = !S ? '<p class="lede">Enter your salary to see the comparison.</p>' :
+      `<div class="card2"><p>${esc(p.n)} earns your <strong>${gbp(S)}</strong> salary in</p><div class="big">${dur(S / ps)}</div>
+         <p><small>Based on a reported ${gbp(p.w)} a week, spread around the clock. <a href="/premier-league/players/${p.s}/">See ${esc(p.n)}'s salary</a></small></p></div>` +
+      (C ? `<div class="card2"><p>While you commute (${C} minutes each way), ${esc(p.n)} earns</p><div class="big">${gbp(daily)}</div>
+         <p><small>Every working day. Over a year of commuting (about 225 days) that's ${gbp(daily * 225)}.</small></p></div>` : '') +
+      `<div class="card2"><p>An hour of your work (about ${gbp(hourly)}) takes ${esc(p.n)}</p><div class="big">${dur(hourly / ps)}</div></div>` +
+      (g ? `<div class="card2"><p>In golf, your salary is worth</p><div class="big">${shots < 1 ? 'less than one' : Math.round(shots).toLocaleString('en-GB')} shot${Math.round(shots) === 1 ? '' : 's'}</div>
+         <p><small>of ${esc(g.n)}'s golf at the majors (${gbp(g.ps)} a shot). <a href="/golf/players/${g.s}/">His prize money</a></small></p></div>` : '');
+    const url = location.origin + location.pathname + '?s=' + Math.round(S) + (C ? '&c=' + C : '') + '&p=' + p.s;
+    $('share').onclick = () => {
+      const text = `${p.n} earns my salary in ${dur(S / ps)}. Try yours: ${url}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { $('copied').textContent = 'Copied. Paste it anywhere.'; }, () => { $('copied').textContent = text; });
+    };
+  }
+  ['salary', 'commute', 'player'].forEach(id => $(id).addEventListener('input', run));
+  run();
+})();
+"""
+
+
+def render_calculator(assets, data, golfer=None):
+    players = sorted(data["players"], key=lambda p: -p["weekly"])
+    top = players[0]
+    pool = [{"n": p["display"], "c": p["club"], "w": p["weekly"], "s": p["slug"]} for p in players]
+    uk = 37000
+    secs = lambda p, amount: amount / (p["weekly"] / 604800)
+    examples = players[:3] + [p for p in players if p["weekly"] <= 60000][:1]
+    rows = "".join(f"<tr><td>{player_link(p)}</td><td class='opt'>{e(p['club'])}</td><td class='n'>{gbp(p['weekly'])}</td><td class='n ppm'>{e(duration(secs(p, uk)))}</td></tr>" for p in examples)
+    answer = (f"{player_link(top)} earns the average UK salary of £37,000 in about <strong>{duration(secs(top, uk))}</strong>, around the clock. "
+              "Enter your own salary below to see how long any Premier League player takes to earn it, and what they earn while you're on your way to work.")
+    form = ('<div class="calc"><div class="row"><label>Your salary (£ a year)<input id="salary" inputmode="numeric" value="37000" autocomplete="off"></label>'
+            '<label>Your commute (minutes each way)<input id="commute" inputmode="numeric" value="30"><small>Optional</small></label></div>'
+            '<label>Compare with<select id="player"></select></label></div>'
+            '<div class="out" id="out" aria-live="polite"></div>'
+            '<div class="calc-actions"><button id="share" type="button">Copy my result</button></div><p class="lede" id="copied" role="status"></p>')
+    calc_data = {"players": pool, "golfer": golfer}
+    qas = [("How long does it take Haaland to earn my salary?",
+            f"At a reported {gbp(top['weekly'])} a week, {e(top['display'])} earns £37,000 in about {duration(secs(top, uk))} and £100,000 in about {duration(secs(top, 100000))}. Use the calculator for your exact figure."),
+           ("How is it worked out?",
+            "The player's reported weekly wage is spread evenly over every second of the week, day and night, then compared with your salary. "
+            "Your hourly rate assumes a 37.5-hour week, 52 weeks a year. Wages are reported estimates before tax."),
+           ("Does it include bonuses?", "No. Reported basic wages only, before tax. Bonuses and image rights would make the gap bigger.")]
+    crumbs = [("Home", "/"), ("Salary calculator", "/salary-calculator/")]
+    body = (crumbs_html(crumbs)
+            + '<header class="ph"><div class="meta"><span>Calculator</span><span>Premier League</span><span>Golf</span></div>'
+            + f"<h1>How long does a footballer take to earn your salary?</h1><p class='answer'>{answer}</p></header>"
+            + f"<style>{CALC_CSS}</style>{form}"
+            + f'<script type="application/json" id="calc-data">{json.dumps(calc_data, ensure_ascii=False).replace("</", "<\\/")}</script><script>{CALC_JS}</script>'
+            + f'<section><h2>{ic("clock", "h-ic")}The average UK salary, in footballer time</h2>'
+            "<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='opt'>Club</th><th class='n'>Weekly</th><th class='n'>Earns £37k in</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table></div></section>" + faq_html(qas))
+    ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Footballer salary calculator", "url": SITE_URL + "/salary-calculator/",
+           "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}},
+          faq_ld(qas), crumbs_ld(crumbs)]
+    return page(assets, path="/salary-calculator/", title=with_brand("How long does a footballer take to earn your salary?"),
+                description=f"Enter your salary and commute: see how long {top['display']} or any Premier League player takes to earn it, and what they earn while you get to work.",
+                body=body, current="/salary-calculator/", jsonld=ld)
 
 
 def render_home(assets, data, ranks):
@@ -1665,6 +1774,17 @@ def render(data=None):
     write(PL / "highest-paid-players" / "index.html", render_highest_paid(assets, data))
     write(PL / "average-salary" / "index.html", render_average(assets, data))
     write(PL / "games" / "index.html", render_games(assets, data))
+    golfer = None
+    try:
+        import golf_pages
+        gd = golf_pages.load()
+        if gd:
+            best = max((g for g in golf_pages.current_players(gd) if g["money"]), key=lambda g: g["money"])
+            golfer = {"n": best["name"], "s": best["slug"], "ps": round(best["per_shot"] / golf_pages.USD_PER_GBP, 2)}
+    except Exception:
+        golfer = None
+    write(OUT / "salary-calculator" / "index.html", render_calculator(assets, data, golfer))
+    urls.append("/salary-calculator/")
     write(PL / "best-value-players" / "index.html", render_value(assets, data))
     write(PL / "paid-to-watch" / "index.html", render_paid_to_watch(assets, data))
     urls.append("/premier-league/paid-to-watch/")

@@ -3,7 +3,7 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-08 - Applied Layton's Capology club pages: 158 wages corrected, 47 players added, 534 players.
+**Last updated:** 2026-12-08 - Salary and commute calculator live at /salary-calculator/. Earlier: Capology pass (534 players).
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
@@ -23,13 +23,14 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 1. **Corrections form**: a "spotted a wrong wage?" link or form on player pages and `/about/` (which still says "coming soon"). Decide where submissions go first (see Open questions).
 2. **Team of the season page**: season Value XI and Overpaid XI from `data["history"]` (per-gameweek minutes and points) at `/premier-league/team-of-the-season/2026-27/`, with nav, sitemap and share card. Must be live by April.
 3. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. Football side, `site_pages.py`.
-4. **Commute calculator**: an interactive page where you enter your salary and see it in Haaland seconds or McIlroy shots. Uses `/premier-league/data.json` and the golf data.
-5. **"Would you rather" social cards**: square images (`og.py`, like `og.social`) pairing a football and a golf figure. Generate weekly.
-6. **Review Search Console performance** (late December): which pages get impressions, then tune titles and internal links. Needs Layton's screenshots or access.
-7. **Spare domains**: `www.priceofsport.co.uk` has a TLS error; move it to Cloudflare like the main domain if it's worth keeping.
-8. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
+4. **"Would you rather" social cards**: square images (`og.py`, like `og.social`) pairing a football and a golf figure. Generate weekly.
+5. **Review Search Console performance** (late December): which pages get impressions, then tune titles and internal links. Needs Layton's screenshots or access.
+6. **Spare domains**: `www.priceofsport.co.uk` has a TLS error; move it to Cloudflare like the main domain if it's worth keeping.
+7. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
 
 ## Done (recent)
+- 2026-12-08 Salary and commute calculator at `/salary-calculator/` (in the Games menu and games hub): any of the 534 players, commute earnings, golf shots, shareable `?s=&c=&p=` links
+- 2026-12-08 Capology club pages applied: 158 corrected, 47 added, 534 players
 - 2026-12-04 Player coverage from 311 to 402 and first full audit of existing wages (78 corrected), deployed
 - 2026-12-03 Redirects: one hop from any host or old URL; HEAD follows old-path redirects (`451c0d5`, `d4d1548`)
 - 2026-12-03 Newsletter-ready: RSS feed and an optional sign-up box (`521676c`)
