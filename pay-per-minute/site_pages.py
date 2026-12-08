@@ -11,7 +11,7 @@ Writes into site/ beside this file:
 Usage: python3 site_pages.py   (renders from the existing data.json)
 SITE_URL sets the absolute address used in canonical links and the sitemap.
 """
-import datetime, html, json, os, pathlib, re, shutil, statistics
+import datetime, html, json, os, pathlib, re, shutil, statistics, urllib.parse
 
 import og
 
@@ -69,6 +69,16 @@ e = lambda s: html.escape(str(s), quote=True)
 SHORT_NAMES = {"MCI": "Man City", "MUN": "Man Utd", "TOT": "Spurs", "NEW": "Newcastle", "NFO": "Forest",
                "BHA": "Brighton", "AVL": "Villa", "CRY": "Palace", "LEE": "Leeds", "COV": "Coventry", "IPS": "Ipswich", "HUL": "Hull"}
 BRAND = " | Price of Sport"
+# Corrections go to a Tally form. The query string fills Tally "hidden fields"
+# named player, club, wage and page (add them to the form for the pre-fill to show up).
+CORRECTIONS_URL = "https://tally.so/r/xxxx"
+
+
+def corrections_link(text="Spotted a wrong wage?", **fields):
+    """A plain link to the corrections form: no script, no pop-up."""
+    qs = urllib.parse.urlencode({k: v for k, v in fields.items() if v})
+    url = CORRECTIONS_URL + ("?" + qs if qs else "")
+    return f'<a href="{html.escape(url)}" rel="nofollow noopener" target="_blank">{html.escape(text)}</a>'
 TITLE_MAX = 60  # Google cuts titles at roughly 60 characters
 
 
@@ -600,7 +610,8 @@ def render_player(assets, data, p):
             + f"<p class='source'>{ic('note')} Wage source: "
             + (f'<a href="{e(p["source_url"])}" rel="nofollow noopener">{e(source_text(p))}</a>' if p.get("source_url") else e(source_text(p)))
             + ". Reported estimate, before tax, excluding bonuses. "
-              f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
+            + corrections_link(player=name, club=club, wage=f"{gbp(p['weekly'])} a week", page=f"/premier-league/players/{p['slug']}/") + " "
+            + f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
             + f'<a class="cta" href="/premier-league/#players">{ic("list")}Compare every player</a>')
     weekly_k = f"£{p['weekly'] / 1000:,.0f}k" if p["weekly"] >= 1000 else gbp(p["weekly"])
     title = f"{name} salary {season}: {weekly_k} a week"
@@ -655,7 +666,9 @@ def render_club(assets, data, team, ranks):
     bill_html = (f'<section><h2>{ic("wallet", "h-ic")}{e(club)} wage bill</h2>'
                  f"<p class='lede'>The {len(squad)} {e(club)} players with a reported wage cost <strong>{compact(weekly)} a week</strong>, "
                  f"about <strong>{compact(weekly * 52)} a year</strong>. That's a partial figure: the full wage bill, which the club publishes in its annual accounts, "
-                 f"also covers the rest of the squad, staff, bonuses and other costs, so it's much higher.</p></section>")
+                 f"also covers the rest of the squad, staff, bonuses and other costs, so it's much higher.</p>"
+                 f"<p class='source'>{ic('note')} Every figure is a reported estimate, with its source on the player's page. "
+                 + corrections_link("Spotted a wrong wage or a missing player?", club=club, page=f"/premier-league/clubs/{slug}/") + "</p></section>")
     qas = [(f"Who is the highest-paid player at {club}?",
             f"{e(top['display'])}, on a reported {gbp(top['weekly'])} a week ({compact(top['weekly'] * 52)} a year)."),
            (f"How much do {club} pay their players per week?",
@@ -1497,7 +1510,8 @@ def render_about(assets, data):
             + '<section class="method"><h2>' + ic("sparkle", "h-ic") + 'Limitations and corrections</h2>'
               '<p>Wages are estimates and can be wrong; a contract change or a loan deal can move a player\'s figure. Players with no reported wage are left out rather than guessed. '
               'Real-world prices in the games (a pint, a house in Chelsea) are rounded 2026 UK figures for fun.</p>'
-              '<p>Spotted a wrong wage or a missing player? Corrections help everyone. A corrections form is coming soon.</p></section>')
+              '<p>Spotted a wrong wage or a missing player? Corrections help everyone. ' + corrections_link("Send a correction", page="/about/")
+              + ' and name your source if you have one. Every player and club page links to the same form.</p></section>')
     qas = [("Are the wages on Price of Sport official?", "No. Clubs do not publish salaries, so every figure is a reported estimate from published sources, named on each player page."),
            ("How is pay per minute calculated?", "Pay so far this season (weekly wage ÷ 7 × days since the season started) divided by the league minutes a player has played."),
            ("How often is Price of Sport updated?", "Stats refresh from the Fantasy Premier League API several times a day, and wages are updated when new figures are reported.")]

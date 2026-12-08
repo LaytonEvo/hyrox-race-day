@@ -3,7 +3,7 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-08 - Applied Layton's Capology club pages: 158 wages corrected, 47 players added, 534 players.
+**Last updated:** 2026-12-08 - Corrections links to the Tally form added on player, club and about pages (form id is still the placeholder `xxxx`).
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
@@ -20,7 +20,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
-1. **Corrections form**: a "spotted a wrong wage?" link or form on player pages and `/about/` (which still says "coming soon"). Decide where submissions go first (see Open questions).
+1. **Corrections form: real Tally id needed.** Built 8 Dec 2026: plain "Spotted a wrong wage?" links (no script, no pop-up) beside the wage source on all 534 player pages, under the wage bill on club pages, and on `/about/`. They point at `CORRECTIONS_URL` in `site_pages.py`, currently the placeholder `https://tally.so/r/xxxx` (404). Layton: give the real form id (one-line change) and add Tally hidden fields named `player`, `club`, `wage`, `page` so the pre-fill arrives with each submission.
 2. **Team of the season page**: season Value XI and Overpaid XI from `data["history"]` (per-gameweek minutes and points) at `/premier-league/team-of-the-season/2026-27/`, with nav, sitemap and share card. Must be live by April.
 3. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. Football side, `site_pages.py`.
 4. **Commute calculator**: an interactive page where you enter your salary and see it in Haaland seconds or McIlroy shots. Uses `/premier-league/data.json` and the golf data.
@@ -57,7 +57,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - Cold deploy renders in about 55s (308 receipts plus share cards). Fine within Railway's health check, but watch it if pages grow a lot.
 
 ## Open questions for Layton
-- Corrections form: where should submissions go? A free form service (e.g. Formspree, Tally), a GitHub issue link, or email?
+- Corrections form: answered 8 Dec, submissions go to Tally. Still needed: the real form id (the one given was `xxxx`).
 - Social accounts for posting the weekly award cards and receipts, if you want that automated.
 - CLAUDE.md "Business" line: confirm whether Price of Sport sits under any of your businesses.
 
