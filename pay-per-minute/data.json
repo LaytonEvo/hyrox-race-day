@@ -24252,7 +24252,7 @@
   "FUL": "2026-12-06",
   "CHE": "2026-12-05"
  },
- "built_at": "2026-12-09T21:20:02+00:00",
+ "built_at": "2026-12-10T23:04:27+00:00",
  "managers": [
   {
    "team": "ARS",
@@ -24270,8 +24270,8 @@
    "ga": 11,
    "games": 14,
    "pts": 31,
-   "days": 110.15974537037037,
-   "earned": 4527112.823439878
+   "days": 111.23225694444444,
+   "earned": 4571188.641552512
   },
   {
    "team": "NFO",
@@ -24289,8 +24289,8 @@
    "ga": 18,
    "games": 14,
    "pts": 14,
-   "days": 110.15974537037037,
-   "earned": 3470786.497970573
+   "days": 111.23225694444444,
+   "earned": 3504577.958523592
   },
   {
    "team": "CHE",
@@ -24308,8 +24308,8 @@
    "ga": 24,
    "games": 14,
    "pts": 22,
-   "days": 110.15974537037037,
-   "earned": 3470786.497970573
+   "days": 111.23225694444444,
+   "earned": 3504577.958523592
   },
   {
    "team": "MCI",
@@ -24327,8 +24327,8 @@
    "ga": 17,
    "games": 14,
    "pts": 27,
-   "days": 110.15974537037037,
-   "earned": 3018075.2156265858
+   "days": 111.23225694444444,
+   "earned": 3047459.094368341
   },
   {
    "team": "LIV",
@@ -24346,8 +24346,8 @@
    "ga": 15,
    "games": 14,
    "pts": 25,
-   "days": 110.15974537037037,
-   "earned": 2414460.1725012683
+   "days": 111.23225694444444,
+   "earned": 2437967.275494673
   },
   {
    "team": "AVL",
@@ -24365,8 +24365,8 @@
    "ga": 23,
    "games": 14,
    "pts": 19,
-   "days": 110.15974537037037,
-   "earned": 2414460.1725012683
+   "days": 111.23225694444444,
+   "earned": 2437967.275494673
   },
   {
    "team": "TOT",
@@ -24384,8 +24384,8 @@
    "ga": 13,
    "games": 14,
    "pts": 20,
-   "days": 110.15974537037037,
-   "earned": 2414460.1725012683
+   "days": 111.23225694444444,
+   "earned": 2437967.275494673
   },
   {
    "team": "NEW",
@@ -24403,8 +24403,8 @@
    "ga": 20,
    "games": 14,
    "pts": 19,
-   "days": 110.15974537037037,
-   "earned": 1810845.1293759511
+   "days": 111.23225694444444,
+   "earned": 1828475.4566210045
   },
   {
    "team": "MUN",
@@ -24441,7 +24441,7 @@
    "ga": 11,
    "games": 4,
    "pts": 3,
-   "days": 21.888912037037038,
+   "days": 22.961423611111112,
    "earned": null
   },
   {
@@ -24460,8 +24460,8 @@
    "ga": 19,
    "games": 14,
    "pts": 18,
-   "days": 110.15974537037037,
-   "earned": 1509037.6078132929
+   "days": 111.23225694444444,
+   "earned": 1523729.5471841705
   },
   {
    "team": "COV",
@@ -24479,8 +24479,8 @@
    "ga": 27,
    "games": 14,
    "pts": 15,
-   "days": 110.15974537037037,
-   "earned": 1509037.6078132929
+   "days": 111.23225694444444,
+   "earned": 1523729.5471841705
   },
   {
    "team": "CRY",
@@ -24517,7 +24517,7 @@
    "ga": 11,
    "games": 4,
    "pts": 1,
-   "days": 23.888912037037038,
+   "days": 24.961423611111112,
    "earned": null
   },
   {
@@ -24536,8 +24536,8 @@
    "ga": 17,
    "games": 14,
    "pts": 22,
-   "days": 110.15974537037037,
-   "earned": 1207230.0862506342
+   "days": 111.23225694444444,
+   "earned": 1218983.6377473364
   },
   {
    "team": "HUL",
@@ -24555,8 +24555,8 @@
    "ga": 14,
    "games": 14,
    "pts": 21,
-   "days": 110.15974537037037,
-   "earned": 905422.5646879756
+   "days": 111.23225694444444,
+   "earned": 914237.7283105023
   },
   {
    "team": "FUL",
@@ -24574,8 +24574,8 @@
    "ga": 18,
    "games": 14,
    "pts": 13,
-   "days": 110.15974537037037,
-   "earned": 784699.5560629123
+   "days": 111.23225694444444,
+   "earned": 792339.3645357686
   },
   {
    "team": "BRE",
@@ -24593,8 +24593,8 @@
    "ga": 13,
    "games": 14,
    "pts": 22,
-   "days": 110.15974537037037,
-   "earned": 784699.5560629123
+   "days": 111.23225694444444,
+   "earned": 792339.3645357686
   },
   {
    "team": "BHA",
@@ -24612,8 +24612,8 @@
    "ga": 10,
    "games": 14,
    "pts": 24,
-   "days": 110.15974537037037,
-   "earned": 754518.8039066464
+   "days": 111.23225694444444,
+   "earned": 761864.7735920852
   },
   {
    "team": "IPS",
@@ -24631,8 +24631,8 @@
    "ga": 28,
    "games": 14,
    "pts": 12,
-   "days": 110.15974537037037,
-   "earned": 603615.0431253171
+   "days": 111.23225694444444,
+   "earned": 609491.8188736682
   },
   {
    "team": "LEE",
@@ -24650,8 +24650,8 @@
    "ga": 12,
    "games": 14,
    "pts": 23,
-   "days": 110.15974537037037,
-   "earned": 603615.0431253171
+   "days": 111.23225694444444,
+   "earned": 609491.8188736682
   },
   {
    "team": "SUN",
@@ -24669,8 +24669,8 @@
    "ga": 21,
    "games": 14,
    "pts": 12,
-   "days": 110.15974537037037,
-   "earned": 603615.0431253171
+   "days": 111.23225694444444,
+   "earned": 609491.8188736682
   }
  ],
  "rating_min_minutes": 270,
@@ -24737,8 +24737,8 @@
    "pen_missed": 0,
    "gc": 15,
    "photo": "97032",
-   "status": "a",
-   "news": "",
+   "status": "d",
+   "news": "Knee injury - 75% chance of playing",
    "slug": "virgil-van-dijk"
   },
   {
@@ -32096,8 +32096,8 @@
    "pen_missed": 0,
    "gc": 3,
    "photo": "172850",
-   "status": "a",
-   "news": "",
+   "status": "d",
+   "news": "Illness - 75% chance of playing",
    "slug": "ben-chilwell"
   },
   {
@@ -32228,8 +32228,8 @@
    "pen_missed": 0,
    "gc": 2,
    "photo": "441191",
-   "status": "d",
-   "news": "Hamstring injury - 75% chance of playing",
+   "status": "i",
+   "news": "Hamstring injury - Unknown return date",
    "slug": "tino-livramento"
   },
   {
@@ -33350,8 +33350,8 @@
    "pen_missed": 0,
    "gc": 5,
    "photo": "223723",
-   "status": "d",
-   "news": "Calf injury - 50% chance of playing",
+   "status": "a",
+   "news": "",
    "slug": "takehiro-tomiyasu"
   },
   {
@@ -33680,8 +33680,8 @@
    "pen_missed": 0,
    "gc": 4,
    "photo": "511499",
-   "status": "i",
-   "news": "Ankle injury - Unknown return date",
+   "status": "a",
+   "news": "",
    "slug": "mathys-tel"
   },
   {
@@ -34869,7 +34869,7 @@
    "gc": 29,
    "photo": "244723",
    "status": "d",
-   "news": "Unspecified injury - 75% chance of playing",
+   "news": "Knee injury - 75% chance of playing",
    "slug": "tyrick-mitchell"
   },
   {
@@ -36485,8 +36485,8 @@
    "pen_missed": 0,
    "gc": 20,
    "photo": "577669",
-   "status": "a",
-   "news": "",
+   "status": "d",
+   "news": "Unspecified injury - 75% chance of playing",
    "slug": "noah-sadiki"
   },
   {
@@ -38135,8 +38135,8 @@
    "pen_missed": 0,
    "gc": 2,
    "photo": "462635",
-   "status": "i",
-   "news": "Thigh injury - Expected back 14 Dec",
+   "status": "d",
+   "news": "Thigh injury - 50% chance of playing",
    "slug": "joe-gelhardt"
   },
   {
@@ -39719,8 +39719,8 @@
    "pen_missed": 0,
    "gc": 8,
    "photo": "608227",
-   "status": "d",
-   "news": "Calf injury - 25% chance of playing",
+   "status": "i",
+   "news": "Calf injury - Unknown return date",
    "slug": "elliot-stroud"
   },
   {
