@@ -165,6 +165,8 @@ def shared_assets():
 
 
 PAGE_CSS = """
+.mgr { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); padding: 12px 16px; margin-top: 10px; }
+.mgr small { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
 .page { max-width: 1040px; margin: 0 auto; display: grid; gap: 32px; padding-block: 24px 16px; }
 .crumbs { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
 .crumbs a { color: var(--muted); }
@@ -215,7 +217,7 @@ PAGE_CSS = """
 PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players", "list", "Players"),
            ("/premier-league/wages/", "note", "Wages table"), ("/premier-league/highest-paid-players/", "trophy", "Highest paid"), ("/premier-league/average-salary/", "scale", "Average salary"), ("/premier-league/best-value-players/", "scale", "Best value"),
            ("/premier-league/#actions", "receipt", "Price per action"), ("/premier-league/#clubs", "shield", "Clubs"),
-           ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"),
+           ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"), ("/premier-league/team-of-the-season/", "trophy", "Team of the season"),
            ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
            ("/premier-league/paid-to-watch/", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
 GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/season-simulator/", "whistle", "Season simulator"),
@@ -883,6 +885,7 @@ def llms_txt(data):
              ("Average Premier League salary", "/premier-league/average-salary/", "mean and median wage, by position and by club"),
              ("Premier League manager salaries", "/premier-league/manager-salaries/", "every manager's reported salary, points won and cost per point"),
              ("Team of the week", "/premier-league/team-of-the-week/", "Value XI, Overpaid XI and Paid-to-watch XI for the latest gameweek; past weeks at /premier-league/team-of-the-week/gameweek-N/"),
+             ("Team of the season", "/premier-league/team-of-the-season/", "season-long Value XI, Overpaid XI and Paid-to-watch XI, with the best and worst value managers (players need 450+ league minutes)"),
              ("North v South divide", "/premier-league/north-south-divide/", "wages and pay per minute by region, plus derbies"),
              ("Premier League quiz games", "/premier-league/games/", "six free wage games, including a daily challenge"),
              ("Golf prize money per shot", "/golf/", "the men's majors: every payout per shot and per hole, with pages per major at /golf/{major}/prize-money/ and per golfer at /golf/players/{slug}/")]
@@ -1062,12 +1065,123 @@ def render_xi(assets, data, g, latest):
                        for k, (path, p, _) in (data.get("_awards") or {}).items()) if latest else "")
             + faq_html(qas)
             + f'<section><h2>{ic("calendar", "h-ic")}Other gameweeks</h2><div class="chips">{gw_links}</div></section>'
-            + f'<a class="cta" href="/premier-league/#xi">{ic("trophy")}Open the interactive team of the week</a>')
+            + f'<a class="cta" href="/premier-league/#xi">{ic("trophy")}Open the interactive team of the week</a>'
+            + f'<a class="cta" href="/premier-league/team-of-the-season/">{ic("trophy")}Team of the season</a>')
     title = with_brand(f"Premier League team of the week: GW{gw} Value XI")
     desc = (f"Premier League gameweek {gw} team of the week by value for money: the Value XI, the Overpaid XI and the best-paid players "
             f"who didn't play. Value XI wage bill {compact(summary['value'][1])}.")
     return page(assets, path=path, title=title, description=desc, body=body, current="/premier-league/team-of-the-week/",
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+
+
+# ---------- team of the season ----------
+
+TOTS_MIN_MINS = 450  # five full games
+TOTS_MIN_GAMES = 5   # managers
+
+
+def season_xis(data):
+    """Value, Overpaid and Paid-to-watch XIs over the whole season, plus the best and worst value managers."""
+    players = data["players"]
+    hist = data.get("history") or {}
+    n_gw = len(hist.get("gws") or []) or data["gameweek"]
+    pts = {pid: sum(h.get("p") or []) for pid, h in (hist.get("players") or {}).items()}
+
+    def pick(pool, key):
+        need, xi = {"GK": 1, "DEF": 4, "MID": 3, "FWD": 3}, []
+        for p in sorted(pool, key=key):
+            if need.get(p["pos"], 0):
+                xi.append(p)
+                need[p["pos"]] -= 1
+        return sorted(xi, key=lambda p: ["GK", "DEF", "MID", "FWD"].index(p["pos"]))
+
+    pool = [p for p in players if p.get("value") is not None and p["minutes"] >= TOTS_MIN_MINS]
+    unplayed = {p["id"]: p["earned"] * max(0.0, 1 - p["minutes"] / (n_gw * 90)) for p in players}
+    mgrs = [m for m in (data.get("managers") or []) if m.get("current") and m.get("annual") and m.get("pts") and m.get("games", 0) >= TOTS_MIN_GAMES]
+    return {
+        "n_gw": n_gw, "pts": lambda p: pts.get(str(p["id"]), 0), "unplayed": lambda p: unplayed[p["id"]],
+        "value": pick(pool, lambda p: (-p["value"], p["ppm"])),
+        "overpaid": pick(pool, lambda p: (p["value"], -p["ppm"])),
+        "bench": pick(players, lambda p: -unplayed[p["id"]]),
+        "best_mgr": min(mgrs, key=lambda m: m["earned"] / m["pts"], default=None),
+        "worst_mgr": max(mgrs, key=lambda m: m["earned"] / m["pts"], default=None),
+    }
+
+
+def render_season_xi(assets, data):
+    season, gw = data["season"], data["gameweek"]
+    X = season_xis(data)
+    n_gw, pts, unplayed = X["n_gw"], X["pts"], X["unplayed"]
+    final = gw >= 38
+    team = lambda xi: [(p, {"r": p["rating"] or 0, "m": max(1, p["minutes"]), "v": p.get("value") or 0}) for p in xi]
+    bill = lambda xi: sum(p["weekly"] for p in xi)
+    points = lambda xi: sum(pts(p) for p in xi)
+    paid = lambda xi: sum(p["earned"] for p in xi)
+    vw, vp, ve = bill(X["value"]), points(X["value"]), paid(X["value"])
+    ow, op, oe = bill(X["overpaid"]), points(X["overpaid"]), paid(X["overpaid"])
+    be = sum(unplayed(p) for p in X["bench"])
+    bm, wm = X["best_mgr"], X["worst_mgr"]
+
+    def mgr_html(m, good):
+        if not m:
+            return ""
+        club = CLUB_NAMES.get(m["team"], m["team"])
+        return (f'<div class="mgr">{ic("whistle")}<div><small>Manager</small><br>'
+                f'<strong><a href="/premier-league/manager-salaries/">{e(m["name"])}</a></strong> ({e(club)}): {compact(m["annual"])} a year, '
+                f'{m["pts"]} points from {m["games"]} games, <strong>{compact(m["earned"] / m["pts"])} a point</strong>, '
+                f'the {"best" if good else "worst"} value in the league.</div></div>')
+
+    when = "Final standings" if final else f"After {n_gw} gameweeks"
+    answer = (f"{when}, the <strong>Value XI</strong> costs {compact(vw)} a week and has scored <strong>{vp} FPL points</strong>. "
+              f"The <strong>Overpaid XI</strong> costs {compact(ow)} a week, {ow / max(1, vw):.1f} times as much, and has scored {op}."
+              + (f" Managing them: {e(bm['name'])} at {compact(bm['earned'] / bm['pts'])} a point, and {e(wm['name'])} at {compact(wm['earned'] / wm['pts'])} a point." if bm and wm else "")
+              + f" The <strong>Paid to watch XI</strong> has been paid {compact(be)} this season for minutes it never played.")
+    tile = lambda i, l, v, sub: f'<div class="tile"><span class="label">{ic(i)}{e(l)}</span><b>{e(v)}</b><small>{e(sub)}</small></div>'
+    tiles = ('<div class="tiles">' + tile("tick", "Value XI wage bill", compact(vw) + "/wk", f"{vp} FPL points")
+             + tile("cross", "Overpaid XI wage bill", compact(ow) + "/wk", f"{op} FPL points")
+             + tile("coins", "£ per point", compact(ve / max(1, vp)), "Value XI, paid so far ÷ points")
+             + tile("flame", "£ per point", compact(oe / max(1, op)), "Overpaid XI") + "</div>")
+
+    def bench_table(xi):
+        rows = "".join(f"<tr><td>{p['pos']}</td><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='n opt'>{compact(p['weekly'])}</td>"
+                       f"<td class='n opt'>{p['minutes']:,} of {n_gw * 90:,}</td><td class='n ppm'>{compact(unplayed(p))}</td></tr>" for p in xi)
+        return ("<div class='tscroll'><table class='wtable'><thead><tr><th>Pos</th><th>Player</th><th class='n opt'>Weekly</th><th class='n opt'>Minutes</th>"
+                f"<th class='n'>Paid, not playing</th></tr></thead><tbody>{rows}</tbody></table></div>")
+
+    note = "<p class='source'>Value score: match rating (FPL's Bonus Points System, compared within each position) against what each league minute has cost. 100 is the best in the league, 50 about average.</p>"
+    sections = []
+    for kind, icon, title, lede, xi in [
+            ("value", "tick", "Value XI of the season", f"The best match ratings for the lowest pay per minute, among players with {TOTS_MIN_MINS}+ league minutes (five full games).", X["value"]),
+            ("overpaid", "cross", "Overpaid XI of the season", f"Low ratings on big wages: the worst value for money with {TOTS_MIN_MINS}+ league minutes.", X["overpaid"]),
+            ("bench", "bench", "Paid to watch XI", "The 4-3-3 paid most this season for league minutes it didn't play: injured, dropped or frozen out.", X["bench"])]:
+        sections.append(f'<section><h2>{ic(icon, "h-ic")}{e(title)}</h2><p class="lede">{e(lede)}</p>'
+                        + pitch_html(team(xi), kind, title)
+                        + (mgr_html(bm, True) if kind == "value" else mgr_html(wm, False) if kind == "overpaid" else "")
+                        + (xi_table(team(xi), kind) if kind != "bench" else bench_table(xi))
+                        + (note if kind != "bench" else "") + "</section>")
+    path = "/premier-league/team-of-the-season/"
+    crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Team of the season", path)]
+    qas = [(f"Who is in the Premier League team of the season {season}?",
+            "On value for money: " + ", ".join(e(p["display"]) for p in X["value"]) + "."),
+           (f"Who is the most overpaid Premier League player in {season}?",
+            (lambda w: f"{e(w['display'])}, with a value score of {w['value']}/100 on a reported {gbp(w['weekly'])} a week.")(min(X["overpaid"], key=lambda p: (p["value"], -p["ppm"])))),
+           ("How is the team of the season picked?",
+            f"Each player's season match rating, from FPL's Bonus Points System and compared within his position, is weighed against what each league minute has cost in wages. "
+            f"Players need {TOTS_MIN_MINS}+ league minutes. The Value XI has the best scores and the Overpaid XI the worst. "
+            f"Managers need {TOTS_MIN_GAMES}+ games and are ranked by salary paid so far per league point won. It updates after every gameweek"
+            + (" and is now final for the season." if final else " until the end of the season."))]
+    if bm and wm:
+        qas.insert(2, ("Which Premier League manager is the best value this season?",
+                       f"{e(bm['name'])}: about {compact(bm['earned'] / bm['pts'])} in salary per league point. The worst value is {e(wm['name'])}, at {compact(wm['earned'] / wm['pts'])} a point."))
+    body = (crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>{"Final" if final else f"After gameweek {gw}"}</span></div>'
+            + f"<h1>Premier League team of the season {e(season)}</h1><p class='answer'>{answer}</p></header>"
+            + tiles + "".join(sections) + faq_html(qas)
+            + f'<a class="cta" href="/premier-league/team-of-the-week/">{ic("trophy")}This week\'s team of the week</a>')
+    desc = (f"The Premier League {season} team of the season by value for money: the Value XI ({compact(vw)} a week, {vp} FPL points), "
+            f"the Overpaid XI, the Paid to watch XI and the best and worst value managers.")
+    return page(assets, path=path, title=with_brand(f"Premier League team of the season {season}"), description=desc, body=body,
+                current=path, jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
 # ---------- managers ----------
@@ -1724,6 +1838,11 @@ def make_cards(data, ranks):
         paths = [f"/premier-league/team-of-the-week/gameweek-{g['gw']}/"] + (["/premier-league/team-of-the-week/"] if i == len(gws) - 1 else [])
         for pth in paths:
             C(pth, kicker=f"Premier League {season} · gameweek {g['gw']}", title="Team of the week", line="Value XI, Overpaid XI and the best-paid players who didn't play.")
+    if data.get("history"):
+        X = season_xis(data)
+        C("/premier-league/team-of-the-season/", kicker=f"Premier League {season} · after gameweek {gw}", title="Team of the season",
+          big=compact(sum(p["weekly"] for p in X["value"])), big_label="a week: the whole Value XI",
+          line="Value XI, Overpaid XI, Paid to watch XI and the best and worst value managers.")
     games = {"daily": ("Daily challenge", "Five rounds, same for everyone, new every day."), "draft": ("Wage-cap draft", "Build an XI under a £1m-a-week cap."),
              "season-simulator": ("Season simulator", "Win the league on the cheap. Or go down in style."),
              "daily-season": ("Daily season", "One draw a day. Same shortlists for everyone."),
@@ -1842,6 +1961,9 @@ def render(data=None):
         for g in gws:
             write(PL / "team-of-the-week" / f"gameweek-{g['gw']}" / "index.html", render_xi(assets, data, g, latest=False))
             urls.append(f"/premier-league/team-of-the-week/gameweek-{g['gw']}/")
+    if data.get("history"):
+        write(PL / "team-of-the-season" / "index.html", render_season_xi(assets, data))
+        urls.append("/premier-league/team-of-the-season/")
 
     make_cards(data, ranks)
 
