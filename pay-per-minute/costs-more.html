@@ -308,7 +308,7 @@ function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
 function seenHTML(list) {
   const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
   if (!ps.length) return "";
-  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="${"/premier-league/players/" + p.slug + "/"}"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
 }
 const $ = id => document.getElementById(id);
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;

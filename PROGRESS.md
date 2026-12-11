@@ -3,7 +3,7 @@
 > The handoff between sessions. Claude reads this at the start and updates it at the end.
 > Keep it current, not historical. Trim old "Done" items once they're in git history. Aim for under ~1 page.
 
-**Last updated:** 2026-12-08 - Salary and commute calculator live at /salary-calculator/. Earlier: Capology pass (534 players).
+**Last updated:** 2026-12-11 - Search click-through fixes: player titles and answers rewritten, contract dates added, JS link and favicon fixes.
 
 ## Current focus
 Complete and correct Premier League data, then growth features. "Done" for the data task means every player who has played a league minute this season has a sourced wage (or is listed in the audit report as having no reliable source), and every existing wage has been checked and corrected where needed.
@@ -20,6 +20,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
+0. **Check the click-through fixes** (around 18 Dec, a week after deploy): pull Search Console through Windsor (page and query, CTR, position) and compare with 1 to 9 Dec (0.18% CTR, position about 10). If CTR on player pages hasn't risen, try title variants on the top 20 pages by impressions. Authority (links from Reddit, fan sites, regional press) is the bigger lever for top-3 positions: Layton's to do.
 1. **Corrections form**: a "spotted a wrong wage?" link or form on player pages and `/about/` (which still says "coming soon"). Decide where submissions go first (see Open questions).
 2. **Team of the season page**: season Value XI and Overpaid XI from `data["history"]` (per-gameweek minutes and points) at `/premier-league/team-of-the-season/2026-27/`, with nav, sitemap and share card. Must be live by April.
 3. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. Football side, `site_pages.py`.
@@ -29,6 +30,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 7. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
 
 ## Done (recent)
+- 2026-12-11 Search click-through fixes, after Search Console showed 20,371 impressions but only 36 clicks (0.18%) in 10 days, at an average position of about 10 (only 41 impressions in the top 3; 90% of searches are "[player] salary / wages / per week"). Player titles are now "X salary 2026/27: £150,000 a week (£7.8m a year)" (no per-minute figure, which changed every refresh). The answer leads "X's salary is £Y per week (£Z a year) at Club, on a contract until Month Year". Descriptions lead with the weekly wage. There's a contract tile and FAQ (`contract_until` in `wages.csv`, from Capology; player notes win). JS link templates no longer read as URLs (Googlebot was 404ing on `/players/${p.s}/`). Folder URLs redirect. `favicon.ico` added.
 - 2026-12-08 Salary and commute calculator at `/salary-calculator/` (in the Games menu and games hub): any of the 534 players, commute earnings, golf shots, shareable `?s=&c=&p=` links
 - 2026-12-08 Capology club pages applied: 158 corrected, 47 added, 534 players
 - 2026-12-04 Player coverage from 311 to 402 and first full audit of existing wages (78 corrected), deployed

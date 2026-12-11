@@ -604,7 +604,7 @@ function bindChart() {
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderChart, 150); });
 }
 
-const plink = p => p.slug ? `<a class="plink" href="/premier-league/players/${p.slug}/"><strong>${esc(p.name)}</strong></a>` : `<strong>${esc(p.name)}</strong>`;
+const plink = p => p.slug ? `<a class="plink" href="${"/premier-league/players/" + p.slug + "/"}"><strong>${esc(p.name)}</strong></a>` : `<strong>${esc(p.name)}</strong>`;
 const ic = (n, c = "") => `<svg class="ic${c ? " " + c : ""}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const UNITS = {
   gbp: { name: "Pounds (£)", price: 1, icon: "gbp" },
@@ -728,7 +728,7 @@ function renderManagers() {
   }
   const rec = m => `${m.w}-${m.d}-${m.l}`;
   const vsTop = m => { const t = topPlayer(m.team); if (!t || !m.annual) return "–"; const r = m.annual / (t.weekly * 52);
-    return `${r >= 1 ? r.toFixed(1) + "×" : Math.round(r * 100) + "% of"} ${t.slug ? `<a href="/premier-league/players/${t.slug}/">${esc(t.name)}</a>` : esc(t.name)}`; };
+    return `${r >= 1 ? r.toFixed(1) + "×" : Math.round(r * 100) + "% of"} ${t.slug ? `<a href="${"/premier-league/players/" + t.slug + "/"}">${esc(t.name)}</a>` : esc(t.name)}`; };
   $("managers-table").innerHTML = `<thead><tr><th>Manager</th><th class="n">Salary</th><th class="n opt">Paid so far</th><th class="n opt">W-D-L</th><th class="n">Pts</th><th class="n">${costHead("per point")}</th><th class="n opt">vs top player</th></tr></thead><tbody>`
     + ranked.map(m => `<tr><td><span class="who">${chip(m.team)}<span style="min-width:0"><strong>${esc(m.name)}</strong><small>${esc(names[m.team] || m.team)}${m.start ? ` · since ${new Date(m.start).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : ""}</small></span></span></td>
       <td class="n">${m.annual ? compact(m.annual) + "/yr" : "Not reported"}</td><td class="n opt">${m.earned != null ? compact(m.earned) : "–"}</td>
@@ -774,7 +774,7 @@ const CMP_ROWS = [
   ["Highest paid", s => s.top ? `${plinkPlain(s.top)}, ${compact(s.top.weekly)}/wk` : "–", null],
 ];
 const poss = n => n.endsWith("s") ? `${n}'` : `${n}'s`;
-const plinkPlain = p => p.slug ? `<a href="/premier-league/players/${p.slug}/">${esc(p.name)}</a>` : esc(p.name);
+const plinkPlain = p => p.slug ? `<a href="${"/premier-league/players/" + p.slug + "/"}">${esc(p.name)}</a>` : esc(p.name);
 function cmpTable(heads, stats, rows = CMP_ROWS) {
   const tick = ic("tick");
   const body = rows.map(([label, f, better, key]) => {
@@ -836,7 +836,7 @@ function renderXI() {
   const statLine = ({ p, s }) => xiKind === "bench" ? `${compact(p.weekly)}/wk` : `${s.r.toFixed(1)} · ${money(p.weekly / s.m)}/min`;
   const rows = ["FWD", "MID", "DEF", "GK"].map(pos => team.filter(x => x.p.pos === pos));
   $("xi-pitch").innerHTML = '<span class="half" aria-hidden="true"></span>' + rows.map(r => `<div class="prow">${r.map(x => `
-    <a class="tok" href="${x.p.slug ? `/premier-league/players/${x.p.slug}/` : "#players"}"><span class="disc" style="background:${CLUB_COLOURS[x.p.team] || "#555"}">${esc(x.p.team)}</span>
+    <a class="tok" href="${x.p.slug ? `${"/premier-league/players/" + x.p.slug + "/"}` : "#players"}"><span class="disc" style="background:${CLUB_COLOURS[x.p.team] || "#555"}">${esc(x.p.team)}</span>
       <span class="tname">${esc(x.p.name)}</span><span class="tstat">${esc(statLine(x))}</span></a>`).join("")}</div>`).join("");
   $("xi-pitch").setAttribute("aria-label", `Gameweek ${g.gw} ${xiKind === "value" ? "Value" : xiKind === "overpaid" ? "Overpaid" : "Paid to watch"} XI`);
   const wages = team.reduce((t, x) => t + x.p.weekly, 0);

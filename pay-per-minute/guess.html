@@ -326,7 +326,7 @@ function seen(p) { if (p && p.slug && !SEEN.has(p.slug)) SEEN.set(p.slug, p); }
 function seenHTML(list) {
   const ps = (list || [...SEEN.values()]).filter(p => p && p.slug).slice(-12);
   if (!ps.length) return "";
-  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="/premier-league/players/${p.slug}/"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
+  return `<h3 class="seen-h">See their salaries</h3><div class="seen-chips">${ps.map(p => `<a href="${"/premier-league/players/" + p.slug + "/"}"><span class="chip" style="background:${CLUB_COLOURS[p.team] || "#555"}">${esc(p.team)}</span>${esc(p.display || p.name)}</a>`).join("")}</div>`;
 }
 const $ = id => document.getElementById(id);
 const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -389,7 +389,7 @@ function finish() {
   const verdict = total >= 400 ? "You should work in a club's finance department." : total >= 300 ? "Agent material." : total >= 200 ? "Solid guesswork." : total >= 100 ? "Football wages are wild." : "Better stick to the transfer rumours.";
   $("final").innerHTML = `You scored <b>${total}/${ROUNDS * 100}</b>. ${verdict} Best so far: <b>${best}</b>.`;
   $("grid").textContent = results.map(r => square(r.pts)).join("");
-  $("recap").innerHTML = results.map(r => `<p><span>${r.p.slug ? `<a href="/premier-league/players/${r.p.slug}/">${esc(r.p.display || r.p.name)}</a>` : esc(r.p.display || r.p.name)}: you said ${fmt0.format(r.g)}, actually ${fmt0.format(r.p.weekly)}</span><b>+${r.pts}</b></p>`).join("");
+  $("recap").innerHTML = results.map(r => `<p><span>${r.p.slug ? `<a href="${"/premier-league/players/" + r.p.slug + "/"}">${esc(r.p.display || r.p.name)}</a>` : esc(r.p.display || r.p.name)}: you said ${fmt0.format(r.g)}, actually ${fmt0.format(r.p.weekly)}</span><b>+${r.pts}</b></p>`).join("");
   $("copybox").hidden = true; $("copy-status").textContent = "";
   $("play").hidden = true; $("over").hidden = false; $("over-h").focus({ preventScroll: true });
 }

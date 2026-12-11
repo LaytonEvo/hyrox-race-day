@@ -315,7 +315,7 @@ def brand_static(html, current):
     html = html.replace("</style>", NAV_CSS + "</style>", 1)
     title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
     desc = re.search(r'<meta name="description" content="([^"]*)"', html)
-    extra = (f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="canonical" href="{e(SITE_URL + current)}">\n'
+    extra = (f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="canonical" href="{e(SITE_URL + current)}">\n'
              f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Price of Sport">\n'
              f'<meta property="og:title" content="{title}">\n<meta property="og:url" content="{e(SITE_URL + current)}">\n'
              + (f'<meta property="og:description" content="{desc.group(1)}">\n' if desc else "") + og_meta(current, html_unescape(title)) + "\n")
@@ -367,6 +367,7 @@ def page(assets, *, path, title, description, body, current="", jsonld=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 {fonts}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="alternate" type="application/rss+xml" title="Price of Sport" href="/feed.xml">
 <style>{css}{PAGE_CSS}{NAV_CSS}</style>
 {ld}
@@ -497,21 +498,31 @@ def render_player(assets, data, p):
     top_mate = mates[0]
     ppm_txt = money(p["ppm"]) if p["ppm"] else None
 
+    # Contract end: a sourced player note wins (it can be newer than the trackers), then Capology's date.
+    note_c = ((data.get("_notes") or {}).get(p["slug"]) or {}).get("contract_until")
+    contract = re.split(r"[,(]", note_c)[0].strip() if note_c else ""
+    if not contract and p.get("contract_until"):
+        try:
+            contract = datetime.date.fromisoformat(p["contract_until"]).strftime("%B %Y")
+        except ValueError:
+            contract = ""
+    on_contract = f", on a contract until {contract}" if contract and not note_c else (f", contracted until {contract}" if contract else "")
+    # The first sentence answers the question people search ("X salary per week") in the form Google lifts into its answer box.
+    lead = f"{e(name)}'s salary is <strong>{gbp(p['weekly'])} per week</strong> ({compact(yearly)} a year) at {e(club)}{e(on_contract)}."
     if ppm_txt:
-        answer = (f"{e(name)} earns a reported <strong>{gbp(p['weekly'])} a week</strong> ({compact(yearly)} a year) at {e(club)}. "
-                  f"That's {p['minutes']:,} Premier League minutes played after gameweek {gw}, so every minute on the pitch "
+        answer = (lead + f" He has played {p['minutes']:,} Premier League minutes after gameweek {gw}, so every minute on the pitch "
                   f"has cost <strong>{ppm_txt}</strong>.")
-        desc = (f"How much does {name} earn? {club}'s {POS_WORD[p['pos']]} has reported wages of {gbp(p['weekly'])} a week "
-                f"({compact(yearly)} a year): {ppm_txt} per minute played in {season}.")
+        desc = (f"{name} earns {gbp(p['weekly'])} a week ({compact(yearly)} a year) at {club}{on_contract}. "
+                f"That's {ppm_txt} for every Premier League minute played in {season}.")
     else:
-        answer = (f"{e(name)} earns a reported <strong>{gbp(p['weekly'])} a week</strong> ({compact(yearly)} a year) at {e(club)}, "
-                  f"and has been paid <strong>{compact(p['earned'])}</strong> this season without playing a Premier League minute.")
-        desc = (f"How much does {name} earn? {club}'s {POS_WORD[p['pos']]} has reported wages of {gbp(p['weekly'])} a week, "
+        answer = lead + f" He has been paid <strong>{compact(p['earned'])}</strong> this season without playing a Premier League minute."
+        desc = (f"{name} earns {gbp(p['weekly'])} a week ({compact(yearly)} a year) at {club}{on_contract}, "
                 f"and has been paid {compact(p['earned'])} in {season} without a league minute.")
 
     tiles = [("wallet", "Weekly wage", gbp(p["weekly"]), f"{compact(yearly)} a year, before tax"),
              ("clock", "Per minute played", ppm_txt or "No minutes", f"{p['minutes']:,} league minutes"),
              ("coins", "Paid so far", compact(p["earned"]), f"{round(data['days'])} days of {season}"),
+             *([("calendar", "Contract until", contract, "reported expiry")] if contract else []),
              ("star", "Rating", f"{p['rating']:.1f}" if p.get("rating") is not None else "–", "out of 10, from FPL BPS"),
              ("scale", "Value score", f"{p['value']}/100" if p.get("value") is not None else "–", "rating vs cost per minute"),
              ("trophy", "Wage rank", ordinal(p["league_rank"]), f"in the league, {ordinal(p['club_rank'])} at {club}")]
@@ -588,7 +599,8 @@ def render_player(assets, data, p):
          + f" Around the clock, the wage works out at {money(p['weekly'] / 10080)} a minute."),
         (f"Is {name} the highest-paid player at {club}?", rank_answer),
         *([(f"When does {name}'s contract end?", f"{e(note['contract_until'][0].upper() + note['contract_until'][1:])}, according to reports. "
-                                                 + e(note["paragraphs"][0]))] if note else []),
+                                                 + e(note["paragraphs"][0]))] if note else
+          [(f"When does {name}'s contract end?", f"{e(name)}'s contract with {e(club)} runs until {e(contract)}, according to {e(source_text(p))}.")] if contract else []),
         (f"How long does it take {name} to earn the average UK salary?",
          f"About {duration(37000 / per_sec)}, based on a £37,000 average UK salary and a {gbp(p['weekly'])} weekly wage."),
     ]
@@ -603,10 +615,10 @@ def render_player(assets, data, p):
             + ". Reported estimate, before tax, excluding bonuses. "
               f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
             + f'<a class="cta" href="/premier-league/#players">{ic("list")}Compare every player</a>')
-    weekly_k = f"£{p['weekly'] / 1000:,.0f}k" if p["weekly"] >= 1000 else gbp(p["weekly"])
-    title = f"{name} salary {season}: {weekly_k} a week"
-    if ppm_txt and len(title + f", {ppm_txt} a minute") <= 62:
-        title += f", {ppm_txt} a minute"
+    # Matches how people search ("X salary per week 2026"); stable between refreshes, so no per-minute figure here.
+    title = f"{name} salary {season}: {gbp(p['weekly'])} a week"
+    if len(title + f" ({compact(yearly)} a year)") <= 62:
+        title += f" ({compact(yearly)} a year)"
     title = with_brand(title)
     person = {"@context": "https://schema.org", "@type": "ProfilePage", "dateModified": data["built_at"],
               "mainEntity": {"@type": "Person", "name": p.get("full_name") or name, "alternateName": name, "jobTitle": "Footballer",
@@ -1464,12 +1476,12 @@ CALC_JS = """
     const shots = g ? S / g.ps : 0;
     $('out').innerHTML = !S ? '<p class="lede">Enter your salary to see the comparison.</p>' :
       `<div class="card2"><p>${esc(p.n)} earns your <strong>${gbp(S)}</strong> salary in</p><div class="big">${dur(S / ps)}</div>
-         <p><small>Based on a reported ${gbp(p.w)} a week, spread around the clock. <a href="/premier-league/players/${p.s}/">See ${esc(p.n)}'s salary</a></small></p></div>` +
+         <p><small>Based on a reported ${gbp(p.w)} a week, spread around the clock. <a href="${"/premier-league/players/" + p.s + "/"}">See ${esc(p.n)}'s salary</a></small></p></div>` +
       (C ? `<div class="card2"><p>While you commute (${C} minutes each way), ${esc(p.n)} earns</p><div class="big">${gbp(daily)}</div>
          <p><small>Every working day. Over a year of commuting (about 225 days) that's ${gbp(daily * 225)}.</small></p></div>` : '') +
       `<div class="card2"><p>An hour of your work (about ${gbp(hourly)}) takes ${esc(p.n)}</p><div class="big">${dur(hourly / ps)}</div></div>` +
       (g ? `<div class="card2"><p>In golf, your salary is worth</p><div class="big">${shots < 1 ? 'less than one' : Math.round(shots).toLocaleString('en-GB')} shot${Math.round(shots) === 1 ? '' : 's'}</div>
-         <p><small>of ${esc(g.n)}'s golf at the majors (${gbp(g.ps)} a shot). <a href="/golf/players/${g.s}/">His prize money</a></small></p></div>` : '');
+         <p><small>of ${esc(g.n)}'s golf at the majors (${gbp(g.ps)} a shot). <a href="${"/golf/players/" + g.s + "/"}">His prize money</a></small></p></div>` : '');
     const url = location.origin + location.pathname + '?s=' + Math.round(S) + (C ? '&c=' + C : '') + '&p=' + p.s;
     $('share').onclick = () => {
       const text = `${p.n} earns my salary in ${dur(S / ps)}. Try yours: ${url}`;
@@ -1723,6 +1735,21 @@ def make_cards(data, ranks):
 
 # ---------- write everything ----------
 
+def write_favicon_ico(path):
+    """favicon.ico for browsers and search results that don't use the SVG icon (Google shows it beside results)."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, 63, 63], radius=14, fill=(20, 33, 61))
+    d.polygon([(14, 30), (31, 13), (49, 13), (49, 31), (32, 48), (26, 48), (14, 36)], fill=(214, 47, 40))
+    d.ellipse([37, 17, 45, 25], fill=(20, 33, 61))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -1756,6 +1783,7 @@ def render(data=None):
     PL.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / "data.json", PL / "data.json.tmp"); (PL / "data.json.tmp").replace(PL / "data.json")
     write(OUT / "favicon.svg", FAVICON)
+    write_favicon_ico(OUT / "favicon.ico")
     urls = ["/", "/premier-league/", "/about/"]
     for src, slug in GAMES:
         if (HERE / src).exists():

@@ -85,9 +85,16 @@ OLD_PREFIXES = [
 ]
 
 
+# Folder addresses with no page of their own: send them to the listing that covers them.
+FOLDERS = {"/premier-league/players": "/premier-league/wages/", "/premier-league/clubs": "/premier-league/wages/",
+           "/golf/players": "/golf/", "/premier-league/team-of-the-week/gameweek": "/premier-league/team-of-the-week/"}
+
+
 def moved(path):
     """New location for an old URL, keeping the rest of the path and any query string, or None."""
     bare, q = (path.split("?", 1) + [""])[:2]
+    if bare.rstrip("/") in FOLDERS:
+        return FOLDERS[bare.rstrip("/")]
     for old, new in OLD_PREFIXES:
         if bare == old.rstrip("/") or bare.startswith(old):
             target = new + bare[len(old):] if bare.startswith(old) else new

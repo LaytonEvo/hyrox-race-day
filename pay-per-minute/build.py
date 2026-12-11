@@ -234,6 +234,7 @@ def main(argv=None, render=False):
                 "weekly": int(row["weekly_gbp"]),
                 "source": row["source"],
                 "source_url": row.get("source_url") or "",
+                "contract_until": row.get("contract_until") or "",
                 "minutes": e["minutes"],
                 "starts": e["starts"],
                 "goals": e["goals_scored"],

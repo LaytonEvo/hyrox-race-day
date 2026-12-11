@@ -25,7 +25,7 @@ When the task is done, or the conversation is getting long:
 - Data: FPL API (live minutes and stats), `wages.csv` (researched wages with sources), Wikipedia (golf majors).
 - Hosting: Railway project `pay-per-minute`, service `web`. It deploys from branch `claude/great-thompson-s0t9jj` (root dir `/pay-per-minute`, `railway.json`). DNS and caching: Cloudflare (SSL mode Full). Spare domains forward via GoDaddy.
 - IDs: Railway project `11d6627a-9502-4e3a-a0ff-d54f52aad5fe`, service `5e186c23-2f47-4783-b07a-011a5a298c2f`. Scheduled tasks: wage check `trig_01BqFbe7EWs2kD8McqemPHrS`, golf majors `trig_014QmudjRGerEM3JfysEWdj3`.
-- Integrations: Google Search Console and Bing Webmaster Tools (sitemap); IndexNow pings from `server.py`; Cloudflare Web Analytics; GitHub Action for the nightly data refresh.
+- Integrations: Google Search Console (readable through the Windsor connector: `searchconsole`, account `sc-domain:priceofsport.com`, about 2 days behind) and Bing Webmaster Tools (sitemap); IndexNow pings from `server.py`; Cloudflare Web Analytics; GitHub Action for the nightly data refresh.
 
 ## Commands
 ```bash
@@ -43,7 +43,7 @@ python3 golf_data.py 2026                              # rebuild golf/majors.jso
 - `build.py`: joins FPL data to `wages.csv` and writes `data.json`. `server.py`: serving, redirects, the 6-hourly refresh, IndexNow.
 - `site_pages.py`: every football page, nav, sitemap, llms.txt, feed.xml and the sign-up box. `golf_pages.py`: golf pages. `og.py`: share cards, receipts and weekly award cards.
 - `index.html`, `game.html`, `daily.html`, `draft.html`, `guess.html`, `imposter.html`, `costs-more.html`: hand-written app and game pages, branded at render by `brand_static()`.
-- Data: `wages.csv` (team, player, weekly_gbp, source, source_url), `managers.csv`, `player_notes.json` (sourced contract write-ups), `golf/` (majors.json, season_2026.csv, liv_fees.csv, birdies_<year>.csv).
+- Data: `wages.csv` (team, player, weekly_gbp, source, source_url, contract_until), `managers.csv`, `player_notes.json` (sourced contract write-ups), `golf/` (majors.json, season_2026.csv, liv_fees.csv, birdies_<year>.csv).
 - `site/` is build output (gitignored). `docs/` holds the SEO and AI-search plans.
 
 ## Conventions

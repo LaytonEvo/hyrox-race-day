@@ -689,8 +689,8 @@ function finish() {
     return `<tr class="${x.t.short === ME ? "me" : ""}${i === 0 ? " champ" : i >= 17 ? " down" : ""}"><td>${i + 1}</td><td class="l">${x.t.short === ME ? "<strong>Your XI</strong>" : chip(x.t.short) + " " + esc(x.t.name)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${gd > 0 ? "+" : ""}${gd}</td><td><b>${x.pts}</b></td><td>${k(w)}</td></tr>`;
   }).join("") + "</tbody>";
   $("squad").innerHTML = `<thead><tr><th class="l">Player</th><th>Pos</th><th>Rating</th><th>Goals</th><th>Wage</th></tr></thead><tbody>` + P.map(p =>
-    `<tr><td class="l">${chip(p.team)} <a href="/premier-league/players/${p.slug}/">${esc(p.nm)}</a></td><td>${p.pos}</td><td>${p.rating.toFixed(1)}</td><td>${s.goals[p.id]}</td><td>${k(p.weekly)}</td></tr>`).join("") +
-    (sold ? `<tr><td class="l">${chip(sold.team)} <a href="/premier-league/players/${sold.slug}/">${esc(sold.nm)}</a> <small>(sold in January)</small></td><td>${sold.pos}</td><td>${sold.rating.toFixed(1)}</td><td>${s.goals[sold.id]}</td><td>${k(sold.weekly)}</td></tr>` : "") +
+    `<tr><td class="l">${chip(p.team)} <a href="${"/premier-league/players/" + p.slug + "/"}">${esc(p.nm)}</a></td><td>${p.pos}</td><td>${p.rating.toFixed(1)}</td><td>${s.goals[p.id]}</td><td>${k(p.weekly)}</td></tr>`).join("") +
+    (sold ? `<tr><td class="l">${chip(sold.team)} <a href="${"/premier-league/players/" + sold.slug + "/"}">${esc(sold.nm)}</a> <small>(sold in January)</small></td><td>${sold.pos}</td><td>${sold.rating.toFixed(1)}</td><td>${s.goals[sold.id]}</td><td>${k(sold.weekly)}</td></tr>` : "") +
     `<tr class="me"><td class="l"><strong>Total</strong></td><td></td><td>${u.ovr.toFixed(2)}</td><td>${me.gf}</td><td>${k(wk)}</td></tr></tbody>`;
   $("allres").innerHTML = s.games.map(gameRow).join("");
   $("copybox").hidden = true; $("copy-status").textContent = "";

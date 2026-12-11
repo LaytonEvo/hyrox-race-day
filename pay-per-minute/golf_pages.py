@@ -593,7 +593,7 @@ GAME_JS = """
       $('msg').textContent = `No: ${next.n} earned ${usd(next.v)} a shot. Final streak: ${score}.`;
       $('hi').hidden = $('lo').hidden = true; $('again').hidden = false;
       $('seen').innerHTML = '<h3 class="label">See their prize money</h3><div class="seen-chips">' +
-        seen.slice(-12).map(p => `<a href="/golf/players/${p.s}/">${esc(p.n)}</a>`).join('') + '</div>';
+        seen.slice(-12).map(p => `<a href="${"/golf/players/" + p.s + "/"}">${esc(p.n)}</a>`).join('') + '</div>';
     }
   }
   function start() { score = 0; cur = P[Math.floor(Math.random() * P.length)]; seen = [cur]; next = pick(); $('seen').innerHTML = ''; render(); }
@@ -748,7 +748,7 @@ DAILY_JS = """
     const score = answers.filter(Boolean).length, grid = answers.map(a => a ? '🟩' : '🟥').join('');
     $('play').hidden = true; $('done').hidden = false;
     $('final').textContent = `You scored ${score}/${rounds.length} today. ${grid}`;
-    $('players').innerHTML = rounds.flatMap(r => r.items).map(p => `<a href="/golf/players/${p.s}/">${esc(p.n)}</a>`).join('');
+    $('players').innerHTML = rounds.flatMap(r => r.items).map(p => `<a href="${"/golf/players/" + p.s + "/"}">${esc(p.n)}</a>`).join('');
     $('share').onclick = () => {
       const text = `Price of Sport Golf Daily ${today} ${score}/${rounds.length}\\n${grid}\\n${location.origin}/golf/daily/`;
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { $('copied').textContent = 'Copied. Paste it anywhere.'; },
