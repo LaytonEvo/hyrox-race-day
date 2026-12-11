@@ -300,6 +300,11 @@ def main(argv=None, render=False):
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(HERE / "data.json")
     print(f"{len(players)} players written, GW{out['gameweek']}, {len(missing)} unmatched: {missing}, {len(departed)} left the league")
+    if out["gameweek"] >= 38:  # season over: freeze the team of the season before FPL rolls over to next season
+        import site_pages
+        frozen = site_pages.freeze_season(site_pages.enrich(json.loads(json.dumps(out))))
+        if frozen:
+            print(f"Team of the season frozen to {frozen.relative_to(HERE)}")
     if render:
         import site_pages
         return site_pages.render(out)

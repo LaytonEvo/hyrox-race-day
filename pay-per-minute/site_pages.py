@@ -1108,7 +1108,61 @@ def season_xis(data):
     }
 
 
-def render_season_xi(assets, data):
+ARCHIVE = HERE / "archive"
+
+
+def season_slug(season):
+    return season.replace("/", "-")  # "2026/27" -> "2026-27"
+
+
+def freeze_season(data):
+    """Once gameweek 38 has finished, save the season's team of the season to archive/, so it survives the rollover.
+
+    Called by build.py on every refresh (the nightly GitHub Action commits the file). It keeps rewriting the file while
+    the finished season's data is still live (late bonus-point changes), and stops once FPL moves to the next season.
+    Takes enriched data. Returns the path written, or None.
+    """
+    if data.get("gameweek", 0) < 38 or not data.get("history"):
+        return None
+    X = season_xis(data)
+    picked = {p["id"]: p for k in ("value", "overpaid", "bench") for p in X[k]}
+    hist = data["history"]
+    snap = {
+        "season": data["season"], "gameweek": data["gameweek"], "built_at": data["built_at"], "frozen": True,
+        "players": [{k: v for k, v in p.items() if not k.startswith("_")} for p in picked.values()],
+        "history": {"gws": hist["gws"], "players": {str(i): {"p": (hist["players"].get(str(i)) or {}).get("p", [])} for i in picked}},
+        "managers": [m for m in (X["best_mgr"], X["worst_mgr"]) if m],
+    }
+    ARCHIVE.mkdir(exist_ok=True)
+    out = ARCHIVE / f"team-of-the-season-{season_slug(data['season'])}.json"
+    text = json.dumps(snap, ensure_ascii=False, indent=1)
+    if not out.exists() or out.read_text(encoding="utf-8") != text:
+        out.write_text(text, encoding="utf-8")
+    return out
+
+
+def archived_seasons():
+    """Frozen team-of-the-season snapshots, newest first."""
+    snaps = []
+    for fp in sorted(ARCHIVE.glob("team-of-the-season-*.json"), reverse=True):
+        try:
+            snaps.append(json.loads(fp.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+    return snaps
+
+
+def unlink_missing(html, live_slugs, live_clubs):
+    """In an archived page, turn links to players and clubs who have since left the league into plain text."""
+    def fix(m):
+        kind, slug = m.group(2), m.group(3)
+        if (kind == "players" and slug in live_slugs) or (kind == "clubs" and slug in live_clubs):
+            return m.group(0)
+        return f"<span{m.group(1)}>{m.group(4)}</span>"
+    return re.sub(r"""<a((?:\s+class=["'][^"']*["'])?)\s+href=["']/premier-league/(players|clubs)/([^/"']+)/["'][^>]*>(.*?)</a>""", fix, html, flags=re.S)
+
+
+def render_season_xi(assets, data, archived=False, past=()):
     season, gw = data["season"], data["gameweek"]
     X = season_xis(data)
     n_gw, pts, unplayed = X["n_gw"], X["pts"], X["unplayed"]
@@ -1159,8 +1213,8 @@ def render_season_xi(assets, data):
                         + (mgr_html(bm, True) if kind == "value" else mgr_html(wm, False) if kind == "overpaid" else "")
                         + (xi_table(team(xi), kind) if kind != "bench" else bench_table(xi))
                         + (note if kind != "bench" else "") + "</section>")
-    path = "/premier-league/team-of-the-season/"
-    crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Team of the season", path)]
+    path = "/premier-league/team-of-the-season/" + (f"{season_slug(season)}/" if archived else "")
+    crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Team of the season", "/premier-league/team-of-the-season/")] + ([(season, path)] if archived else [])
     qas = [(f"Who is in the Premier League team of the season {season}?",
             "On value for money: " + ", ".join(e(p["display"]) for p in X["value"]) + "."),
            (f"Who is the most overpaid Premier League player in {season}?",
@@ -1168,8 +1222,8 @@ def render_season_xi(assets, data):
            ("How is the team of the season picked?",
             f"Each player's season match rating, from FPL's Bonus Points System and compared within his position, is weighed against what each league minute has cost in wages. "
             f"Players need {TOTS_MIN_MINS}+ league minutes. The Value XI has the best scores and the Overpaid XI the worst. "
-            f"Managers need {TOTS_MIN_GAMES}+ games and are ranked by salary paid so far per league point won. It updates after every gameweek"
-            + (" and is now final for the season." if final else " until the end of the season."))]
+            f"Managers need {TOTS_MIN_GAMES}+ games and are ranked by salary paid so far per league point won. "
+            + ("This is the final, frozen version for the season." if archived else "It updates after every gameweek" + (" and is now final for the season." if final else " until the end of the season.")))]
     if bm and wm:
         qas.insert(2, ("Which Premier League manager is the best value this season?",
                        f"{e(bm['name'])}: about {compact(bm['earned'] / bm['pts'])} in salary per league point. The worst value is {e(wm['name'])}, at {compact(wm['earned'] / wm['pts'])} a point."))
@@ -1177,11 +1231,16 @@ def render_season_xi(assets, data):
             + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>{"Final" if final else f"After gameweek {gw}"}</span></div>'
             + f"<h1>Premier League team of the season {e(season)}</h1><p class='answer'>{answer}</p></header>"
             + tiles + "".join(sections) + faq_html(qas)
-            + f'<a class="cta" href="/premier-league/team-of-the-week/">{ic("trophy")}This week\'s team of the week</a>')
+            + (f'<section><h2>{ic("calendar", "h-ic")}Past seasons</h2><div class="chips">'
+               + "".join(f'<a href="/premier-league/team-of-the-season/{season_slug(x)}/">{ic("trophy")}{e(x)}</a>' for x in past if x != season)
+               + "</div></section>" if any(x != season for x in past) else "")
+            + (f'<a class="cta" href="/premier-league/team-of-the-season/">{ic("trophy")}This season\'s team of the season</a>' if archived
+               else f'<a class="cta" href="/premier-league/team-of-the-week/">{ic("trophy")}This week\'s team of the week</a>'))
     desc = (f"The Premier League {season} team of the season by value for money: the Value XI ({compact(vw)} a week, {vp} FPL points), "
             f"the Overpaid XI, the Paid to watch XI and the best and worst value managers.")
-    return page(assets, path=path, title=with_brand(f"Premier League team of the season {season}"), description=desc, body=body,
-                current=path, jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+    html = page(assets, path=path, title=with_brand(f"Premier League team of the season {season}"), description=desc, body=body,
+                current="/premier-league/team-of-the-season/", jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+    return html
 
 
 # ---------- managers ----------
@@ -1962,8 +2021,15 @@ def render(data=None):
             write(PL / "team-of-the-week" / f"gameweek-{g['gw']}" / "index.html", render_xi(assets, data, g, latest=False))
             urls.append(f"/premier-league/team-of-the-week/gameweek-{g['gw']}/")
     if data.get("history"):
-        write(PL / "team-of-the-season" / "index.html", render_season_xi(assets, data))
+        past = [a for a in archived_seasons() if a["season"] != data["season"]]
+        write(PL / "team-of-the-season" / "index.html", render_season_xi(assets, data, past=[a["season"] for a in past]))
         urls.append("/premier-league/team-of-the-season/")
+        live_slugs, live_clubs = {p["slug"] for p in data["players"]}, {p["club_slug"] for p in data["players"]}
+        for a in past:
+            pth = f"/premier-league/team-of-the-season/{season_slug(a['season'])}/"
+            html = render_season_xi(assets, a, archived=True, past=[x["season"] for x in past])
+            write(PL / "team-of-the-season" / season_slug(a["season"]) / "index.html", unlink_missing(html, live_slugs, live_clubs))
+            urls.append(pth)
 
     make_cards(data, ranks)
 

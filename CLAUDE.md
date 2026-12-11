@@ -44,6 +44,7 @@ python3 golf_data.py 2026                              # rebuild golf/majors.jso
 - `site_pages.py`: every football page, nav, sitemap, llms.txt, feed.xml and the sign-up box. `golf_pages.py`: golf pages. `og.py`: share cards, receipts and weekly award cards.
 - `index.html`, `game.html`, `daily.html`, `draft.html`, `guess.html`, `imposter.html`, `costs-more.html`: hand-written app and game pages, branded at render by `brand_static()`.
 - Data: `wages.csv` (team, player, weekly_gbp, source, source_url, contract_until), `managers.csv`, `player_notes.json` (sourced contract write-ups), `golf/` (majors.json, season_2026.csv, liv_fees.csv, birdies_<year>.csv).
+- `archive/`: frozen season snapshots (team of the season), written automatically after gameweek 38. Don't edit by hand.
 - `site/` is build output (gitignored). `docs/` holds the SEO and AI-search plans.
 
 ## Conventions
