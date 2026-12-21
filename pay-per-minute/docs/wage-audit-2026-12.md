@@ -801,3 +801,21 @@ Layton saved all 20 Capology club salary pages (2026-27, GBP, gross fixed weekly
 ### Added
 
 TOT Van Hecke £170,000, AVL Harwood-Bellis £120,000, AVL Ruggeri £120,000, TOT Tosin £120,000, BOU Di Gregorio £90,000, BHA O'Riley £75,000, FUL Larsson £70,000, MCI Rulli £65,000, LEE Bard £60,000, MCI Allan £50,000, ARS Dowman £45,000, AVL Bogarde £45,000, BHA Azeez £45,000, HUL Morita £45,000, BHA Yohanna £40,000, CHE Penders £40,000, TOT Dubravka £40,000, LEE Zetterer £35,000, MUN Darlow £35,000, BHA Tzimas £30,000, MCI McAidoo £30,000, BRE Furo £25,000, LEE Bahoya £25,000, AVL Cissé £20,000, COV Rudoni £20,000, CRY Ahanor £20,000, FUL Kusi-Asare £20,000, FUL Ángel £20,000, HUL Dowell £20,000, HUL Gourna-Douath £20,000, IPS Walle Egeli £20,000, MUN Lacey £20,000, COV Bidwell £15,000, HUL Belloumi £15,000, LEE Cairns £15,000, LIV Jaros £15,000, NFO Benda £15,000, SUN Mundle £15,000, SUN Browne £15,000, COV Mfuni £10,000, COV Eccles £10,000, HUL Hughes £10,000, SUN Ellborg £10,000, SUN Jocelin.T £10,000, AVL Wright £8,000, LIV Davies £8,000, SUN J.Angulo £8,000
+
+## Contract write-ups for the 50 most-searched players, 21 December 2026
+
+After Google's December 2026 updates demoted the whole site (positions about 9 → 30-90 from 14 Dec; no manual action; 531 pages still indexed), 49 sourced write-ups were added to `player_notes.json` for the most-searched player pages (53 in total with Haaland, Saka, Rice and Palmer). Max Dowman was held back: his only wage detail had no citable source.
+
+Wages were **not** changed. Research agents reported lower "Capology" figures for several players (Alisson, Kerkez, Caicedo, Gibbs-White and others), but those came from older articles quoting Capology. Capology's own club pages, read on 8 December, match our figures. Write-ups now state "Capology's current estimate, used on this page, is £X" next to other outlets' figures, so the page never contradicts itself.
+
+To re-check at the next wage review (other outlets differ from Capology by more than 15%):
+- Alisson: Capology £250k; The National (Aug 2026) and TEAMtalk £150k.
+- Bruno Fernandes: Capology £320k; the Guardian about £250k after the Champions League rise.
+- Wirtz: Capology £250k; TEAMtalk £195k basic (up to about £245k with bonuses).
+- Kerkez: Capology £90k; The National and TEAMtalk £75k.
+- Caicedo: Capology £250k; no press figure for the April 2026 deal.
+- Maguire: Capology £180k, but the Times and Fabrizio Romano report a pay cut to £100k-£120k on the April 2026 deal. Likely out of date.
+- Rico Lewis: Capology £40k; TEAMtalk £25k (low confidence).
+- No press support at all for our figures: Bouaddi (£150k), Jordan Henderson, McNeil, Darlow, Heaton, Emegha, Lewis-Potter, Chilwell, Rudoni, Lacey.
+
+Data fixes: Konsa's and Awoniyi's contract dates cleared (both were from their previous clubs). Grealish's source link (404) replaced with TEAMtalk, and the unverified "Everton pay about 90%" claim removed.

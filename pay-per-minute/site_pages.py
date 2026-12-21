@@ -36,6 +36,10 @@ CLUB_COLOURS = {
 }
 GAMES = [("daily.html", "daily"), ("season.html", "season-simulator"), ("draft.html", "draft"), ("guess.html", "guess-the-wage"), ("imposter.html", "imposter"),
          ("game.html", "higher-or-lower"), ("costs-more.html", "what-costs-more")]
+# Where readers send corrections (the Tally form). Empty until the form is live.
+CORRECTIONS_URL = os.environ.get("CORRECTIONS_URL", "")
+WAGE_REVIEW = "December 2026"  # month of the last full wage review; update after each two-monthly check
+
 LEGACY_DIRS = ["players", "clubs", "premier-league-wages", "premier-league-manager-salaries", "team-of-the-week",
                "north-south-divide", "game", "daily", "draft", "guess-the-wage", "imposter", "what-costs-more"]
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14213D"/>'
@@ -601,7 +605,7 @@ def render_player(assets, data, p):
          + f" Around the clock, the wage works out at {money(p['weekly'] / 10080)} a minute."),
         (f"Is {name} the highest-paid player at {club}?", rank_answer),
         *([(f"When does {name}'s contract end?", f"{e(note['contract_until'][0].upper() + note['contract_until'][1:])}, according to reports. "
-                                                 + e(note["paragraphs"][0]))] if note else
+                                                 + e(note["paragraphs"][0]))] if note and note.get("contract_until") else
           [(f"When does {name}'s contract end?", f"{e(name)}'s contract with {e(club)} runs until {e(contract)}, according to {e(source_text(p))}.")] if contract else []),
         (f"How long does it take {name} to earn the average UK salary?",
          f"About {duration(37000 / per_sec)}, based on a £37,000 average UK salary and a {gbp(p['weekly'])} weekly wage."),
@@ -615,7 +619,9 @@ def render_player(assets, data, p):
             + f"<p class='source'>{ic('note')} Wage source: "
             + (f'<a href="{e(p["source_url"])}" rel="nofollow noopener">{e(source_text(p))}</a>' if p.get("source_url") else e(source_text(p)))
             + ". Reported estimate, before tax, excluding bonuses. "
-              f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}.</p>"
+              f"Minutes and stats from the Fantasy Premier League API, updated {datetime.date.fromisoformat(data['built_at'][:10]).strftime('%-d %B %Y')}. "
+              '<a href="/about/#checks">How we check wages</a>'
+            + (f' · <a href="{e(CORRECTIONS_URL)}" rel="noopener">Report a wrong figure</a>' if CORRECTIONS_URL else "") + ".</p>"
             + f'<a class="cta" href="/premier-league/#players">{ic("list")}Compare every player</a>')
     # Matches how people search ("X salary per week 2026"); stable between refreshes, so no per-minute figure here.
     title = f"{name} salary {season}: {gbp(p['weekly'])} a week"
@@ -1768,6 +1774,7 @@ def render_about(assets, data):
             srcs["Press reports (our own estimates)" if name.lower().startswith("reported estimate") else name] += 1
     src_list = "".join(f"<li>{e(n)}: {c} player{'s' if c != 1 else ''}</li>" for n, c in srcs.most_common())
     built = datetime.date.fromisoformat(data["built_at"][:10]).strftime("%-d %B %Y")
+    notes_count = sum(1 for k in (data.get("_notes") or {}) if not k.startswith("_"))
     body = (crumbs_html([("Home", "/"), ("About", "/about/")])
             + '<header class="ph"><h1>How Price of Sport works</h1>'
               '<p class="answer">Price of Sport divides what Premier League players and managers are paid by what they actually do on the pitch: '
@@ -1788,13 +1795,32 @@ def render_about(assets, data):
               '<li><strong>Value score (0–100)</strong>: the average of how highly a player is rated and how cheap their minutes are, among tracked players.</li>'
               '<li><strong>Manager cost per point</strong> <span class="formula">salary paid during the spell ÷ league points won in it</span></li>'
               '<li><strong>Team of the week</strong>: 4-3-3 teams from each gameweek\'s match ratings; players need 60 minutes to be picked on merit.</li></ul></section>'
-            + '<section class="method"><h2>' + ic("sparkle", "h-ic") + 'Limitations and corrections</h2>'
-              '<p>Wages are estimates and can be wrong; a contract change or a loan deal can move a player\'s figure. Players with no reported wage are left out rather than guessed. '
+            + '<section class="method" id="checks"><h2>' + ic("tick", "h-ic") + 'How every wage is checked</h2><ul>'
+              '<li><strong>A named source for every figure.</strong> Each player page names where its wage comes from and links to it. '
+              'We only add or change a wage when a named source gives it with reasonable confidence.</li>'
+              '<li><strong>No guessing.</strong> If no source reports a player\'s wage, he is left out rather than given an estimate of our own.</li>'
+              '<li><strong>Sources we won\'t use.</strong> We don\'t take figures from sites whose terms forbid reuse, or from anonymous leaks.</li>'
+              '<li><strong>Regular reviews.</strong> Every wage is re-checked against newer reporting every two months, and whenever a new contract or transfer is reported. '
+              f'The last full review was in {e(WAGE_REVIEW)}.</li>'
+              f'<li><strong>Contract write-ups.</strong> The most-searched players ({notes_count} so far) have a short write-up of how their current contract came about, '
+              'with every claim sourced and the date it was last checked.</li></ul></section>'
+            + '<section class="method" id="corrections"><h2>' + ic("sparkle", "h-ic") + 'Limitations and corrections</h2>'
+              '<p>Wages are estimates and can be wrong; a contract change or a loan deal can move a player\'s figure. '
               'Real-world prices in the games (a pint, a house in Chelsea) are rounded 2026 UK figures for fun.</p>'
-              '<p>Spotted a wrong wage or a missing player? Corrections help everyone. A corrections form is coming soon.</p></section>')
+            + (f'<p>Spotted a wrong wage or a missing player? <a href="{e(CORRECTIONS_URL)}" rel="noopener">Send a correction</a> with a link to where the figure is reported. '
+               'Every correction is checked against that source before anything on the site changes.</p>'
+               if CORRECTIONS_URL else
+               '<p>Spotted a wrong wage or a missing player? A corrections form is on its way. Every correction will be checked against a named source before anything on the site changes.</p>')
+            + '</section>'
+            + '<section class="method" id="who"><h2>' + ic("user", "h-ic") + 'Who runs Price of Sport</h2>'
+              '<p>Price of Sport is an independent UK site. It isn\'t connected to any club, league, agent or betting company, and nobody pays to appear on it or to have a figure changed. '
+              'It started in November 2026 to answer a simple question: what does a footballer\'s wage actually buy, minute by minute?</p></section>')
     qas = [("Are the wages on Price of Sport official?", "No. Clubs do not publish salaries, so every figure is a reported estimate from published sources, named on each player page."),
            ("How is pay per minute calculated?", "Pay so far this season (weekly wage ÷ 7 × days since the season started) divided by the league minutes a player has played."),
-           ("How often is Price of Sport updated?", "Stats refresh from the Fantasy Premier League API several times a day, and wages are updated when new figures are reported.")]
+           ("How often is Price of Sport updated?", "Stats refresh from the Fantasy Premier League API several times a day. Wages are reviewed every two months and updated as soon as a new contract is reported."),
+           ("How do I report a wrong wage?", "Send a correction with a link to where the figure is reported. It is checked against that source before anything changes." if CORRECTIONS_URL
+            else "A corrections form is on its way. Corrections are checked against a named source before anything on the site changes."),
+           ("Who runs Price of Sport?", "An independent UK site with no links to any club, league, agent or betting company. Nobody pays to appear on it or to have a figure changed.")]
     return page(assets, path="/about/", title="About Price of Sport: sources and methodology",
                 description="Where Price of Sport's wage figures and stats come from, how pay per minute, cost per goal, ratings and value scores are calculated, and their limitations.",
                 body=body + faq_html(qas), current="/about/", jsonld=[faq_ld(qas), crumbs_ld([("Home", "/"), ("About", "/about/")])])
