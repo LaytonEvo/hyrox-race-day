@@ -20,13 +20,13 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - [ ] **Search Console "Redirect error" (7 bare-domain URLs crawled on 30 Nov, mid-migration)**. Fixed server-side (`451c0d5`, `d4d1548`): every bare-domain or old URL now reaches its page in one hop. Waiting on Layton to click "Validate fix". Nothing more to do unless the errors come back.
 
 ## Next up (in priority order, one session each)
-0. **Watch for recovery** (weekly, via Windsor Search Console): positions on player pages. Core-update drops are usually only reassessed at the next core update. Don't add more template pages (manager pages, club rankings) until positions recover; put effort into links (Reddit, fan forums) and more sourced write-ups. Then **check the click-through fixes** (around 18 Dec, a week after deploy): pull Search Console through Windsor (page and query, CTR, position) and compare with 1 to 9 Dec (0.18% CTR, position about 10). If CTR on player pages hasn't risen, try title variants on the top 20 pages by impressions. Authority (links from Reddit, fan sites, regional press) is the bigger lever for top-3 positions: Layton's to do.
-2. **Team of the season page**: season Value XI and Overpaid XI from `data["history"]` (per-gameweek minutes and points) at `/premier-league/team-of-the-season/2026-27/`, with nav, sitemap and share card. Must be live by April.
-3. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. Football side, `site_pages.py`.
-4. **"Would you rather" social cards**: square images (`og.py`, like `og.social`) pairing a football and a golf figure. Generate weekly.
-5. **Review Search Console performance** (late December): which pages get impressions, then tune titles and internal links. Needs Layton's screenshots or access.
-6. **Spare domains**: `www.priceofsport.co.uk` has a TLS error; move it to Cloudflare like the main domain if it's worth keeping.
-7. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
+0. **Watch for recovery** (weekly, via Windsor Search Console): positions on player pages, compared with before the 14 Dec drop (position about 9, 4-7k impressions a day). Core-update drops are usually only reassessed at the next core update. Don't add more template pages (manager pages, club rankings) until positions recover.
+1. **Write-ups for the next 50 most-searched players** (same method as 21 Dec: research agents in batches of about 17, every claim sourced, Capology's current figure stated where outlets differ; check against Layton's Capology export before changing any wage). Adds unique content where Google demoted the site.
+2. **Wage fixes from the 21 Dec audit** (`docs/wage-audit-2026-12.md`): Maguire (reported pay cut to £100-120k), the Capology-vs-press gaps (Alisson, Bruno, Wirtz, Kerkez) and the ten figures with no press support (Bouaddi first). Add Max Dowman once his professional deal (from 31 Dec) has a sourced wage. The 5 Jan wage check may cover some of this; review its PR first.
+3. **Take-home pay page**: a rough UK tax estimate on headline wages ("Haaland keeps about £X of every minute"), with clear assumptions. One page, not a template set. "[player] salary after tax" is a real search.
+4. **"Would you rather" social cards**: square images (`og.py`, like `og.social`) pairing a football and a golf figure. Only worth it once there's a social account to post them.
+5. **Spare domains**: `www.priceofsport.co.uk` has a TLS error; move it to Cloudflare like the main domain if it's worth keeping.
+6. **Ryder Cup 2027 piece** (Adare Manor, September 2027): no prize money, so £0 per shot. Build in summer 2027.
 
 ## Done (recent)
 - 2026-12-23 Corrections form live: Tally form https://tally.so/r/jex7W4 linked from /about/#corrections and every player page ("Report a wrong figure"). The link is the default in `site_pages.py` (`CORRECTIONS_URL`); an env var of that name overrides it. Submissions go to Layton's email; nothing changes until checked against a named source.
