@@ -819,3 +819,25 @@ To re-check at the next wage review (other outlets differ from Capology by more 
 - No press support at all for our figures: Bouaddi (£150k), Jordan Henderson, McNeil, Darlow, Heaton, Emegha, Lewis-Potter, Chilwell, Rudoni, Lacey.
 
 Data fixes: Konsa's and Awoniyi's contract dates cleared (both were from their previous clubs). Grealish's source link (404) replaced with TEAMtalk, and the unverified "Everton pay about 90%" claim removed.
+
+## Contract write-ups, second 50, 23 December 2026
+
+Another 49 sourced write-ups added (102 in total). Tyler Fletcher held back: his background facts rest only on Wikipedia. Contract dates that research agents worked out from a deal's length (Mbaye, Meslier, Kepa, Dedic) are left blank in the write-ups; the pages fall back to Capology's dates, except Mbaye, whose Capology date (2027) was his PSG contract and has been cleared in `wages.csv`.
+
+No wages changed. Write-ups state "Capology's current estimate, used on this page" next to other outlets' figures.
+
+For the next wage review:
+- James Trafford: Capology £100k; talkSPORT (via Planet Football) £170k. Low confidence, one report.
+- Micky van de Ven: Capology £130k; De Telegraaf reports about €15m a year on his August 2026 deal, which would make him Spurs' best paid. Big gap; worth a proper check.
+- Amad Diallo: Capology £130k; the Sun (via Goal) £90k, reported before his January 2025 deal was signed.
+- Youri Tielemans: Capology £250k; only a fan site gives £200k.
+- Iliman Ndiaye: Capology £180k; Planet Football had £45k at Everton before his move to City. A rise is expected, but four times is large.
+
+Contract dates in `wages.csv` that look out of date (each write-up already shows the sourced date, which overrides these on the page):
+- Onana 2031 (new deal Nov 2026)
+- Fernández-Pardo 2031
+- Madjo 2031
+- Ferguson 2029
+- Timber 2031 (confirmed 16 Dec 2026; the source text's "November" is wrong)
+- Neto 2032
+- Danso, Araujo and Wan-Bissaka: our date is the loan's end; their parent-club contracts run longer
