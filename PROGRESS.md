@@ -57,6 +57,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - 2026-12-03 Email sign-up parked until search traffic grows. The code is ready (`521676c`): set Railway `SIGNUP_ACTION` (Kit form action URL) and `SIGNUP_FIELD=email_address` to switch it on. The box stays hidden until then.
 - 2026-12-08 Corrections go to a Tally form (free). It's a tip line: nothing a reader sends changes the site until it's checked against a named source. Required source-link field plus a CAPTCHA keep out junk. Layton is setting up the form (reminder set for 9 Dec).
 - 2026-12-23 About page wording confirmed by Layton (independent, no club/league/agent/betting links, nobody pays to appear). No owner name on the site for now.
+- 2026-12-23 Reddit: Layton posts as himself (no account access for Claude; Reddit blocks automated reading here). F5Bot emails him Reddit mentions of 5 wage phrases; he pastes promising threads to Claude for figures. r/PremierLeague wants comparisons in its Daily Discussion Thread and asks self-promoters to follow Reddit's guidelines, so build normal activity first.
 - Not doing: WSL and Championship (golf came instead), the cross-sport imposter game (wasn't fun), touches data (none available).
 
 ## Known issues / blockers
