@@ -36,8 +36,8 @@ CLUB_COLOURS = {
 }
 GAMES = [("daily.html", "daily"), ("season.html", "season-simulator"), ("draft.html", "draft"), ("guess.html", "guess-the-wage"), ("imposter.html", "imposter"),
          ("game.html", "higher-or-lower"), ("costs-more.html", "what-costs-more")]
-# Where readers send corrections (the Tally form). Empty until the form is live.
-CORRECTIONS_URL = os.environ.get("CORRECTIONS_URL", "")
+# Where readers send corrections: the Tally form (a CORRECTIONS_URL env var overrides it).
+CORRECTIONS_URL = os.environ.get("CORRECTIONS_URL", "https://tally.so/r/jex7W4")
 WAGE_REVIEW = "December 2026"  # month of the last full wage review; update after each two-monthly check
 
 LEGACY_DIRS = ["players", "clubs", "premier-league-wages", "premier-league-manager-salaries", "team-of-the-week",
