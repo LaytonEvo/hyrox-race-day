@@ -55,6 +55,7 @@ Complete and correct Premier League data, then growth features. "Done" for the d
 - 2026-12-03 No Klaviyo for the newsletter (too expensive; the connected account is Evolution Golf's). Use Kit (free plan reported at 10,000 subscribers).
 - 2026-12-03 Email sign-up parked until search traffic grows. The code is ready (`521676c`): set Railway `SIGNUP_ACTION` (Kit form action URL) and `SIGNUP_FIELD=email_address` to switch it on. The box stays hidden until then.
 - 2026-12-08 Corrections go to a Tally form (free). It's a tip line: nothing a reader sends changes the site until it's checked against a named source. Required source-link field plus a CAPTCHA keep out junk. Layton is setting up the form (reminder set for 9 Dec).
+- 2026-12-23 About page wording confirmed by Layton (independent, no club/league/agent/betting links, nobody pays to appear). No owner name on the site for now.
 - Not doing: WSL and Championship (golf came instead), the cross-sport imposter game (wasn't fun), touches data (none available).
 
 ## Known issues / blockers
