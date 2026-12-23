@@ -219,7 +219,7 @@ PAGE_CSS = """
 """
 
 PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players", "list", "Players"),
-           ("/premier-league/wages/", "note", "Wages table"), ("/premier-league/highest-paid-players/", "trophy", "Highest paid"), ("/premier-league/average-salary/", "scale", "Average salary"), ("/premier-league/best-value-players/", "scale", "Best value"),
+           ("/premier-league/wages/", "note", "Wages table"), ("/premier-league/highest-paid-players/", "trophy", "Highest paid"), ("/premier-league/average-salary/", "scale", "Average salary"), ("/premier-league/salary-after-tax/", "wallet", "Salary after tax"), ("/premier-league/best-value-players/", "scale", "Best value"),
            ("/premier-league/#actions", "receipt", "Price per action"), ("/premier-league/#clubs", "shield", "Clubs"),
            ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"), ("/premier-league/team-of-the-season/", "trophy", "Team of the season"),
            ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
@@ -525,7 +525,9 @@ def render_player(assets, data, p):
         desc = (f"{name} earns {gbp(p['weekly'])} a week ({compact(yearly)} a year) at {club}{on_contract}, "
                 f"and has been paid {compact(p['earned'])} in {season} without a league minute.")
 
+    th = take_home(p["weekly"] * 52)
     tiles = [("wallet", "Weekly wage", gbp(p["weekly"]), f"{compact(yearly)} a year, before tax"),
+             ("scale", "After tax", compact(th["net"] / 52), "a week, rough UK estimate"),
              ("clock", "Per minute played", ppm_txt or "No minutes", f"{p['minutes']:,} league minutes"),
              ("coins", "Paid so far", compact(p["earned"]), f"{round(data['days'])} days of {season}"),
              *([("calendar", "Contract until", contract, "reported expiry")] if contract else []),
@@ -599,6 +601,10 @@ def render_player(assets, data, p):
         (f"What are {name}'s wages?",
          f"{e(name)}'s reported wages are {gbp(p['weekly'])} a week, {compact(p['weekly'] * 52 / 12)} a month and {compact(yearly)} a year, "
          f"which makes him the {ordinal(p['league_rank'])}-highest-paid player we track in the Premier League."),
+        (f"What is {name}'s salary after tax?",
+         f"Roughly {gbp(round(th['net'] / 52, -2))} a week, or {compact(th['net'])} a year, after UK income tax and National Insurance on a reported "
+         f"{gbp(p['weekly'])} a week. It's an estimate on the basic wage alone, ignoring bonuses and image rights. "
+         f'<a href="/premier-league/salary-after-tax/">How take-home pay is worked out</a>.'),
         (f"How much does {name} earn per minute?",
          (f"{ppm_txt} for every Premier League minute played in {season} so far: {compact(p['earned'])} paid across {p['minutes']:,} minutes."
           if ppm_txt else f"{e(name)} hasn't played a Premier League minute in {season} yet, but has still been paid {compact(p['earned'])}.")
@@ -892,6 +898,7 @@ def llms_txt(data):
              ("Premier League manager salaries", "/premier-league/manager-salaries/", "every manager's reported salary, points won and cost per point"),
              ("Team of the week", "/premier-league/team-of-the-week/", "Value XI, Overpaid XI and Paid-to-watch XI for the latest gameweek; past weeks at /premier-league/team-of-the-week/gameweek-N/"),
              ("Team of the season", "/premier-league/team-of-the-season/", "season-long Value XI, Overpaid XI and Paid-to-watch XI, with the best and worst value managers (players need 450+ league minutes)"),
+             ("Premier League salaries after tax", "/premier-league/salary-after-tax/", "rough take-home pay after UK income tax and National Insurance for the top 50 earners and every club, with the method; every player page also shows its own estimate"),
              ("January 2027 transfer window", "/premier-league/transfers/january-2027/", "every completed Premier League deal with fee and reported weekly wage, each sourced; plus players out of contract in summer 2027"),
              ("North v South divide", "/premier-league/north-south-divide/", "wages and pay per minute by region, plus derbies"),
              ("Premier League quiz games", "/premier-league/games/", "six free wage games, including a daily challenge"),
@@ -1079,6 +1086,110 @@ def render_xi(assets, data, g, latest):
             f"who didn't play. Value XI wage bill {compact(summary['value'][1])}.")
     return page(assets, path=path, title=title, description=desc, body=body, current="/premier-league/team-of-the-week/",
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+
+
+# ---------- take-home pay (UK tax, rough estimate) ----------
+
+TAX = {"year": "2026/27", "pa": 12570, "taper": 100000, "basic": 37700, "higher_to": 125140, "ni_pt": 12570, "ni_uel": 50270,
+       "er": 0.15, "er_st": 5000,
+       "src_tax": ("GOV.UK: Income Tax rates and allowances", "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past"),
+       "src_ni": ("GOV.UK: rates and thresholds for employers 2026 to 2027", "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027")}
+
+
+def take_home(annual):
+    """Rough UK (England) take-home on a salary alone, 2026/27: income tax with the tapered personal allowance, employee Class 1 NI,
+    and the employer NI the club pays on top. No bonuses, pension, image rights or other income."""
+    pa = max(0.0, TAX["pa"] - max(0.0, annual - TAX["taper"]) / 2)
+    taxable = max(0.0, annual - pa)
+    tax = (0.20 * min(taxable, TAX["basic"]) + 0.40 * min(max(taxable - TAX["basic"], 0), TAX["higher_to"] - TAX["basic"])
+           + 0.45 * max(taxable - TAX["higher_to"], 0))
+    ni = 0.08 * max(0.0, min(annual, TAX["ni_uel"]) - TAX["ni_pt"]) + 0.02 * max(0.0, annual - TAX["ni_uel"])
+    er = TAX["er"] * max(0.0, annual - TAX["er_st"])
+    return {"tax": tax, "ni": ni, "net": annual - tax - ni, "er": er}
+
+
+def render_after_tax(assets, data):
+    season, players = data["season"], data["players"]
+    path = "/premier-league/salary-after-tax/"
+    rows = []
+    for p in players:
+        t = take_home(p["weekly"] * 52)
+        net_week = t["net"] / 52
+        rows.append((p, t, net_week))
+    rows.sort(key=lambda r: -r[0]["weekly"])
+    top, _, top_net = rows[0]
+    weeklies = sorted(p["weekly"] for p in players)
+    med_w = statistics.median(weeklies)
+    med = take_home(med_w * 52)
+    kept = med["net"] / (med_w * 52)
+    tax_week = sum((t["tax"] + t["ni"]) / 52 for _, t, _ in rows)
+    er_week = sum(t["er"] / 52 for _, t, _ in rows)
+    days = data["days"]
+    answer = (f"A Premier League player on the median reported wage of {gbp(round(med_w))} a week takes home about <strong>{gbp(round(med['net'] / 52, -2))} a week</strong> "
+              f"after income tax and National Insurance, roughly {kept:.0%} of his pay. {player_link(top)}, the best paid on {gbp(top['weekly'])} a week, "
+              f"keeps about <strong>{gbp(round(top_net, -3))}</strong>. Between them, the {len(players)} players we track pay around "
+              f"<strong>{compact(tax_week)} a week</strong> in tax and NI, and their clubs pay another {compact(er_week)} in employer NI.")
+    tile = lambda i, l, v, sub: f'<div class="tile"><span class="label">{ic(i)}{e(l)}</span><b>{e(v)}</b><small>{e(sub)}</small></div>'
+    tiles = ('<div class="tiles">' + tile("wallet", "Median take-home", f"{gbp(round(med['net'] / 52, -2))}/wk", f"from {gbp(round(med_w))} before tax")
+             + tile("trophy", "Top take-home", f"{compact(top_net)}/wk", top["display"])
+             + tile("scale", "Share kept", f"{kept:.0%}", "at the median wage; about 53% at the top")
+             + tile("coins", "Tax and NI", f"{compact(tax_week)}/wk", f"all {len(players)} tracked players") + "</div>")
+    body_rows = "".join(
+        f"<tr><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='n opt'>{gbp(p['weekly'])}</td>"
+        f"<td class='n opt'>{gbp(round((t['tax'] + t['ni']) / 52, -2))}</td><td class='n'>{gbp(round(nw, -2))}</td>"
+        f"<td class='n ppm'>{money(t['net'] / 52 / 7 * days / p['minutes']) if p['minutes'] else '–'}</td></tr>" for p, t, nw in rows[:50])
+    table = ("<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='n opt'>Before tax</th><th class='n opt'>Tax and NI</th>"
+             f"<th class='n'>Take-home a week</th><th class='n'>Take-home per minute played</th></tr></thead><tbody>{body_rows}</tbody></table></div>")
+    clubs = {}
+    for p, t, _ in rows:
+        c = clubs.setdefault(p["club"], [p["club_slug"], 0, 0, 0, 0])
+        c[1] += p["weekly"]; c[2] += t["net"] / 52; c[3] += (t["tax"] + t["ni"]) / 52; c[4] += t["er"] / 52
+    club_rows = "".join(f"<tr><td><a href='/premier-league/clubs/{v[0]}/'>{e(k)}</a></td><td class='n opt'>{compact(v[1])}</td><td class='n'>{compact(v[2])}</td>"
+                        f"<td class='n opt'>{compact(v[3])}</td><td class='n'>{compact(v[4])}</td></tr>"
+                        for k, v in sorted(clubs.items(), key=lambda kv: -kv[1][1]))
+    club_table = ("<div class='tscroll'><table class='wtable'><thead><tr><th>Club</th><th class='n opt'>Wage bill</th><th class='n'>Players take home</th>"
+                  f"<th class='n opt'>Players' tax and NI</th><th class='n'>Club's employer NI</th></tr></thead><tbody>{club_rows}</tbody></table></div>"
+                  "<p class='source'>All figures a week, for the players we track at each club.</p>")
+    ex = take_home(top["weekly"] * 52)
+    method = (f'<section class="method" id="how"><h2>{ic("receipt", "h-ic")}How take-home pay is worked out</h2>'
+              f"<p>Using {TAX['year']} rates for England, on the reported basic wage alone:</p><ul>"
+              "<li><strong>Personal allowance</strong> £12,570, reduced by £1 for every £2 earned over £100,000, so every Premier League wage we track loses it entirely.</li>"
+              "<li><strong>Income tax</strong> 20% on the first £37,700 of taxable income, 40% up to £125,140 and 45% above that.</li>"
+              "<li><strong>Employee National Insurance</strong> 8% on earnings between £12,570 and £50,270, then 2% above that.</li>"
+              "<li><strong>Employer National Insurance</strong> 15% above £5,000, paid by the club on top of the wage.</li></ul>"
+              f"<p>Worked example: {e(top['display'])}'s reported {gbp(top['weekly'])} a week is {compact(top['weekly'] * 52)} a year. "
+              f"Income tax comes to about {compact(ex['tax'])} and National Insurance {compact(ex['ni'])}, leaving about {compact(ex['net'])}, or {gbp(round(ex['net'] / 52, -3))} a week. "
+              f"His club pays about {compact(ex['er'])} a year in employer NI on top.</p>"
+              "<p><strong>Rough estimates only.</strong> They ignore bonuses, image rights (often paid to a company and taxed differently), pension contributions, "
+              "agents' fees and any income from outside football, and assume the player is a UK taxpayer on English rates for the whole year. "
+              "A player's real tax bill can be quite different.</p>"
+              f"<p class='source'>Rates: <a href=\"{e(TAX['src_tax'][1])}\" rel=\"nofollow noopener\">{e(TAX['src_tax'][0])}</a> · "
+              f"<a href=\"{e(TAX['src_ni'][1])}\" rel=\"nofollow noopener\">{e(TAX['src_ni'][0])}</a>. Wages are reported estimates; "
+              '<a href="/about/#checks">how we check them</a>.</p></section>')
+    qas = [("How much tax does a Premier League footballer pay?",
+            f"On a reported basic wage alone, roughly 47% of everything above about £125,000 a year goes in income tax (45%) and National Insurance (2%). "
+            f"A player on the median {gbp(round(med_w))} a week pays about {gbp(round((med['tax'] + med['ni']) / 52, -2))} a week and keeps about {gbp(round(med['net'] / 52, -2))}."),
+           (f"What is {top['display']}'s salary after tax?",
+            f"About {gbp(round(top_net, -3))} a week, or {compact(ex['net'])} a year, from a reported {gbp(top['weekly'])} a week before tax. "
+            "That's a rough estimate on his basic wage alone, ignoring bonuses and image rights."),
+           ("Do Premier League clubs pay National Insurance on wages?",
+            f"Yes. Clubs pay 15% employer National Insurance on earnings above £5,000 a year, on top of the wage. For the players we track, that's about {compact(er_week)} a week."),
+           ("Why is this only an estimate?",
+            "Clubs don't publish wages, and players' tax affairs are private. Bonuses, image rights, pension contributions and other income can change the real figure a lot.")]
+    crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("Salary after tax", path)]
+    body = (crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>UK tax {e(TAX["year"])}</span></div>'
+            + f"<h1>Premier League salaries after tax: what players take home</h1><p class='answer'>{answer}</p></header>"
+            + tiles
+            + f'<section><h2>{ic("wallet", "h-ic")}Take-home pay of the 50 best-paid players</h2>{table}'
+              f'<p class="source">Every player page shows his own estimate. See the full <a href="/premier-league/wages/">wages table</a>.</p></section>'
+            + f'<section><h2>{ic("shield", "h-ic")}Take-home pay by club</h2>{club_table}</section>'
+            + method + faq_html(qas)
+            + f'<a class="cta" href="/salary-calculator/">{ic("clock")}What do they earn during your commute?</a>')
+    desc = (f"What Premier League footballers take home after UK income tax and National Insurance in {season}: the top 50 earners, every club, "
+            f"and how it's worked out. {top['display']} keeps about {gbp(round(top_net, -3))} a week.")
+    return page(assets, path=path, title=with_brand("Premier League salaries after tax: what players take home"), description=desc,
+                body=body, current=path, jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
 # ---------- January transfer window ----------
@@ -2066,6 +2177,9 @@ def make_cards(data, ranks):
         paths = [f"/premier-league/team-of-the-week/gameweek-{g['gw']}/"] + (["/premier-league/team-of-the-week/"] if i == len(gws) - 1 else [])
         for pth in paths:
             C(pth, kicker=f"Premier League {season} · gameweek {g['gw']}", title="Team of the week", line="Value XI, Overpaid XI and the best-paid players who didn't play.")
+    top_th = take_home(top["weekly"] * 52)
+    C("/premier-league/salary-after-tax/", kicker=f"Premier League {season}", title="Salary after tax", big=f"£{round(top_th['net'] / 52, -3):,.0f}",
+      big_label=f"a week take-home: {top['display']}", line="What players keep after income tax and National Insurance.")
     C("/premier-league/transfers/january-2027/", kicker=f"Premier League {season}", title="January transfers",
       line="Every deal, the fee and the reported wage. Sourced, not rumoured.")
     if data.get("history"):
@@ -2191,6 +2305,8 @@ def render(data=None):
         for g in gws:
             write(PL / "team-of-the-week" / f"gameweek-{g['gw']}" / "index.html", render_xi(assets, data, g, latest=False))
             urls.append(f"/premier-league/team-of-the-week/gameweek-{g['gw']}/")
+    write(PL / "salary-after-tax" / "index.html", render_after_tax(assets, data))
+    urls.append("/premier-league/salary-after-tax/")
     write(PL / "transfers" / WINDOW["slug"] / "index.html", render_transfers(assets, data))
     urls.append(f"/premier-league/transfers/{WINDOW['slug']}/")
     if data.get("history"):
