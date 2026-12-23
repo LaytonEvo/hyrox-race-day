@@ -223,7 +223,7 @@ PL_MENU = [("/premier-league/", "house", "Overview"), ("/premier-league/#players
            ("/premier-league/#actions", "receipt", "Price per action"), ("/premier-league/#clubs", "shield", "Clubs"),
            ("/premier-league/manager-salaries/", "whistle", "Managers"), ("/premier-league/team-of-the-week/", "trophy", "Team of the week"), ("/premier-league/team-of-the-season/", "trophy", "Team of the season"),
            ("/premier-league/north-south-divide/", "compass", "North v South"), ("/premier-league/#team", "users", "Team breakdown"),
-           ("/premier-league/paid-to-watch/", "bench", "Paid to watch"), ("/premier-league/#you", "user", "You vs them")]
+           ("/premier-league/paid-to-watch/", "bench", "Paid to watch"), ("/premier-league/transfers/january-2027/", "shuffle", "January transfers"), ("/premier-league/#you", "user", "You vs them")]
 GAMES_MENU = [("/premier-league/daily/", "calendar", "Daily challenge"), ("/premier-league/season-simulator/", "whistle", "Season simulator"),
               ("/premier-league/daily-season/", "calendar", "Daily season"),
               ("/premier-league/draft/", "trophy", "Wage-cap draft"),
@@ -892,6 +892,7 @@ def llms_txt(data):
              ("Premier League manager salaries", "/premier-league/manager-salaries/", "every manager's reported salary, points won and cost per point"),
              ("Team of the week", "/premier-league/team-of-the-week/", "Value XI, Overpaid XI and Paid-to-watch XI for the latest gameweek; past weeks at /premier-league/team-of-the-week/gameweek-N/"),
              ("Team of the season", "/premier-league/team-of-the-season/", "season-long Value XI, Overpaid XI and Paid-to-watch XI, with the best and worst value managers (players need 450+ league minutes)"),
+             ("January 2027 transfer window", "/premier-league/transfers/january-2027/", "every completed Premier League deal with fee and reported weekly wage, each sourced; plus players out of contract in summer 2027"),
              ("North v South divide", "/premier-league/north-south-divide/", "wages and pay per minute by region, plus derbies"),
              ("Premier League quiz games", "/premier-league/games/", "six free wage games, including a daily challenge"),
              ("Golf prize money per shot", "/golf/", "the men's majors: every payout per shot and per hole, with pages per major at /golf/{major}/prize-money/ and per golfer at /golf/players/{slug}/")]
@@ -1078,6 +1079,148 @@ def render_xi(assets, data, g, latest):
             f"who didn't play. Value XI wage bill {compact(summary['value'][1])}.")
     return page(assets, path=path, title=title, description=desc, body=body, current="/premier-league/team-of-the-week/",
                 jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
+
+
+# ---------- January transfer window ----------
+
+WINDOW = {"name": "January 2027", "slug": "january-2027", "opens": datetime.date(2027, 1, 1), "closes": datetime.date(2027, 2, 1),
+          "closes_text": "23:00 GMT on Monday 1 February 2027",
+          "source": ("Sports Mole: January 2027 window opening and closing dates", "https://www.sportsmole.co.uk/football/feature/when-is-the-january-transfer-window-opening-and-closing-dates-for-premier-league_604293.html")}
+
+
+def load_transfers():
+    """transfers.csv: one row per completed deal involving a Premier League club, each fee and wage with a named source."""
+    import csv as _csv
+    fp = HERE / "transfers.csv"
+    if not fp.exists():
+        return []
+    with open(fp, newline="", encoding="utf-8") as fh:
+        rows = [r for r in _csv.DictReader(fh) if (r.get("player") or "").strip()]
+    for r in rows:
+        r["fee_gbp"] = int(r["fee_gbp"]) if (r.get("fee_gbp") or "").strip().isdigit() else None
+        r["weekly_gbp"] = int(r["weekly_gbp"]) if (r.get("weekly_gbp") or "").strip().isdigit() else None
+    return sorted(rows, key=lambda r: r["date"], reverse=True)
+
+
+def contract_end(data, p):
+    """(display text, year) of a player's reported contract end: a sourced note wins, then the tracker date."""
+    note_c = ((data.get("_notes") or {}).get(p["slug"]) or {}).get("contract_until") or ""
+    if note_c:
+        m = re.search(r"(19|20)\d\d", note_c)
+        return note_c, int(m.group(0)) if m else None
+    try:
+        d = datetime.date.fromisoformat(p.get("contract_until") or "")
+        return d.strftime("%B %Y"), d.year
+    except ValueError:
+        return "", None
+
+
+def render_transfers(assets, data):
+    W, season = WINDOW, data["season"]
+    path = f"/premier-league/transfers/{W['slug']}/"
+    today = datetime.date.fromisoformat(data["built_at"][:10])
+    deals = load_transfers()
+    by_slug = {p["slug"]: p for p in data["players"]}
+    live = {(p["team"], p["name"]): p for p in data["players"]}
+    arrivals = [r for r in deals if r["direction"] in ("in", "within")]
+    departures = [r for r in deals if r["direction"] == "out"]
+    spend = sum(r["fee_gbp"] or 0 for r in arrivals)
+    wages_in = sum(r["weekly_gbp"] or 0 for r in arrivals)
+    if today < W["opens"]:
+        status, state = f"opens on Friday 1 January 2027 and closes at {W['closes_text']}", "Opens 1 January"
+    elif today <= W["closes"]:
+        left = (W["closes"] - today).days
+        status, state = f"is open until {W['closes_text']}", ("Deadline day" if left == 0 else f"{left} day{'s' if left != 1 else ''} left")
+    else:
+        status, state = f"closed at {W['closes_text']}", "Closed"
+
+    def plink(r):
+        p = live.get((r.get("fpl_team"), r.get("fpl_web_name")))
+        return player_link(p) if p else e(r["player"])
+
+    def src(r):
+        out = []
+        for label, u in ((r.get("fee_source"), r.get("fee_source_url")), (r.get("wage_source"), r.get("wage_source_url"))):
+            if label and u and (label, u) not in out:
+                out.append((label, u))
+        return " · ".join(f'<a href="{e(u)}" rel="nofollow noopener">{e(l)}</a>' for l, u in out)
+
+    def deal_table(rows, incoming):
+        head = ("<tr><th>Date</th><th>Player</th><th>" + ("From" if incoming else "To") + "</th><th class='opt'>Deal</th><th class='n'>Fee</th>"
+                "<th class='n'>Weekly wage</th><th class='opt'>Contract</th><th class='opt'>Sources</th></tr>")
+        body = "".join(
+            f"<tr><td>{datetime.date.fromisoformat(r['date']).strftime('%-d %b')}</td>"
+            f"<td><span class='who-cell'>{chip(r['fpl_team']) if r.get('fpl_team') else ''}{plink(r)}</span>"
+            f"{'' if incoming else ''}</td><td>{e(r['from_club'] if incoming else r['to_club'])}</td><td class='opt'>{e(r['deal'])}</td>"
+            f"<td class='n'>{e(r['fee'] or '–')}</td><td class='n ppm'>{gbp(r['weekly_gbp']) if r['weekly_gbp'] else 'Not reported'}</td>"
+            f"<td class='opt'>{e(r.get('contract_until') or '–')}</td><td class='opt source'>{src(r)}</td></tr>" for r in rows)
+        return f"<div class='tscroll'><table class='wtable'><thead>{head}</thead><tbody>{body}</tbody></table></div>"
+
+    # Players in the last six months of their deals: free to agree a move to a club abroad from 1 January.
+    expiring = []
+    for p in data["players"]:
+        text, year = contract_end(data, p)
+        if year == W["opens"].year and re.search(r"June|July|Jun|2027$", text or ""):
+            expiring.append((p, text))
+    expiring.sort(key=lambda x: -x[0]["weekly"])
+    exp_rows = "".join(
+        f"<tr><td><span class='who-cell'>{chip(p['team'])}{player_link(p)}</span></td><td class='opt'>{e(p['club'])}</td>"
+        f"<td class='n'>{gbp(p['weekly'])}</td><td>{e(t)}</td></tr>" for p, t in expiring[:40])
+    exp_html = (f'<section id="out-of-contract"><h2>{ic("calendar", "h-ic")}Out of contract in summer 2027</h2>'
+                f'<p class="lede">{len(expiring)} tracked Premier League players have contracts reported to end in summer 2027. '
+                "From 1 January, players in the last six months of a contract can agree a free move to a club abroad, so expect some of these names in January's news. "
+                "Some deals include a club option to extend, noted where reported.</p>"
+                "<div class='tscroll'><table class='wtable'><thead><tr><th>Player</th><th class='opt'>Club</th><th class='n'>Weekly wage</th><th>Contract ends</th></tr></thead>"
+                f"<tbody>{exp_rows}</tbody></table></div>"
+                + (f"<p class='source'>Showing the 40 best paid of {len(expiring)}.</p>" if len(expiring) > 40 else "")
+                + "<p class='source'>Contract dates from sourced player write-ups where we have them, otherwise Capology's club pages. Wages are reported estimates.</p></section>") if expiring else ""
+
+    if deals:
+        answer = (f"The {W['name']} transfer window {status}. So far: <strong>{len(arrivals)} signing{'s' if len(arrivals) != 1 else ''}</strong> "
+                  f"and {len(departures)} departure{'s' if len(departures) != 1 else ''} involving Premier League clubs"
+                  + (f", <strong>{compact(spend)}</strong> in reported fees" if spend else "")
+                  + (f" and <strong>{compact(wages_in)} a week</strong> in reported wages added" if wages_in else "") + ". "
+                  "Every fee and wage below has a named source; where a wage hasn't been reported, we say so.")
+    else:
+        answer = (f"The {W['name']} transfer window {status}. Every completed Premier League deal will be listed here as it's confirmed, "
+                  "with the fee, the reported weekly wage and a named source for each. "
+                  f"Until then: the {len(expiring)} players whose contracts run out next summer, and who can agree a move abroad from 1 January.")
+    tile = lambda i, l, v, sub: f'<div class="tile"><span class="label">{ic(i)}{e(l)}</span><b>{e(v)}</b><small>{e(sub)}</small></div>'
+    tiles = ('<div class="tiles">' + tile("calendar", "Window", state, f"Closes {W['closes'].strftime('%-d %B')}, 23:00 GMT")
+             + tile("users", "Deals", str(len(deals)), f"{len(arrivals)} in, {len(departures)} out")
+             + tile("coins", "Reported fees", compact(spend) if spend else "–", "Signings by Premier League clubs")
+             + tile("wallet", "Wages added", f"{compact(wages_in)}/wk" if wages_in else "–", "Reported, signings only") + "</div>")
+    sections = ""
+    if arrivals:
+        sections += f'<section id="signings"><h2>{ic("tick", "h-ic")}Signings</h2>{deal_table(arrivals, True)}</section>'
+    if departures:
+        sections += f'<section id="departures"><h2>{ic("cross", "h-ic")}Departures</h2>{deal_table(departures, False)}</section>'
+    if not deals:
+        sections += (f'<section id="signings"><h2>{ic("tick", "h-ic")}Signings</h2><p class="lede">No deals yet: the window opens on 1 January. '
+                     "Deals are added once the clubs confirm them, not on rumours.</p></section>")
+    biggest = max((r for r in arrivals if r["weekly_gbp"]), key=lambda r: r["weekly_gbp"], default=None)
+    qas = [(f"When does the {W['name']} transfer window open and close?",
+            f"It opens on Friday 1 January 2027 and closes at {W['closes_text']}. The deadline moves to the Monday because 31 January is a Sunday."),
+           ("Can Premier League players agree a free transfer in January?",
+            "Players in the last six months of their contract can agree a pre-contract with a club outside England from 1 January, and move on a free in the summer."),
+           ("How are the wages of new signings worked out?",
+            "Clubs don't publish wages. Each figure is a reported estimate from a named outlet or salary tracker, linked in the table. "
+            "If no reliable source has reported a new signing's wage, the table says so rather than guessing.")]
+    if biggest:
+        qas.insert(1, (f"Who is the best-paid signing of the {W['name']} window?",
+                       f"{e(biggest['player'])}, reported at {gbp(biggest['weekly_gbp'])} a week after joining from {e(biggest['from_club'])}, according to {e(biggest['wage_source'])}."))
+    crumbs = [("Home", "/"), ("Premier League", "/premier-league/"), ("January transfers", path)]
+    body = (crumbs_html(crumbs)
+            + f'<header class="ph"><div class="meta"><span>Premier League</span><span>{e(season)}</span><span>{e(state)}</span></div>'
+            + f"<h1>{e(W['name'])} transfer window: every Premier League deal and wage</h1><p class='answer'>{answer}</p></header>"
+            + tiles + sections + exp_html + faq_html(qas)
+            + f"<p class='source'>Window dates: <a href=\"{e(W['source'][1])}\" rel=\"nofollow noopener\">{e(W['source'][0])}</a>. "
+              '<a href="/about/#checks">How we check wages</a>.</p>'
+            + f'<a class="cta" href="/premier-league/wages/">{ic("list")}Every Premier League wage</a>')
+    desc = (f"Every Premier League deal in the {W['name']} transfer window with the fee and reported weekly wage, sourced. "
+            f"Plus the {len(expiring)} players out of contract next summer.")
+    return page(assets, path=path, title=with_brand(f"{W['name']} transfer window: Premier League deals and wages"), description=desc,
+                body=body, current=path, jsonld=[faq_ld(qas), crumbs_ld(crumbs)])
 
 
 # ---------- team of the season ----------
@@ -1923,6 +2066,8 @@ def make_cards(data, ranks):
         paths = [f"/premier-league/team-of-the-week/gameweek-{g['gw']}/"] + (["/premier-league/team-of-the-week/"] if i == len(gws) - 1 else [])
         for pth in paths:
             C(pth, kicker=f"Premier League {season} · gameweek {g['gw']}", title="Team of the week", line="Value XI, Overpaid XI and the best-paid players who didn't play.")
+    C("/premier-league/transfers/january-2027/", kicker=f"Premier League {season}", title="January transfers",
+      line="Every deal, the fee and the reported wage. Sourced, not rumoured.")
     if data.get("history"):
         X = season_xis(data)
         C("/premier-league/team-of-the-season/", kicker=f"Premier League {season} · after gameweek {gw}", title="Team of the season",
@@ -2046,6 +2191,8 @@ def render(data=None):
         for g in gws:
             write(PL / "team-of-the-week" / f"gameweek-{g['gw']}" / "index.html", render_xi(assets, data, g, latest=False))
             urls.append(f"/premier-league/team-of-the-week/gameweek-{g['gw']}/")
+    write(PL / "transfers" / WINDOW["slug"] / "index.html", render_transfers(assets, data))
+    urls.append(f"/premier-league/transfers/{WINDOW['slug']}/")
     if data.get("history"):
         past = [a for a in archived_seasons() if a["season"] != data["season"]]
         write(PL / "team-of-the-season" / "index.html", render_season_xi(assets, data, past=[a["season"] for a in past]))

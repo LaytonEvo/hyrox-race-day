@@ -86,7 +86,7 @@ OLD_PREFIXES = [
 
 
 # Folder addresses with no page of their own: send them to the listing that covers them.
-FOLDERS = {"/premier-league/players": "/premier-league/wages/", "/premier-league/clubs": "/premier-league/wages/",
+FOLDERS = {"/premier-league/transfers": "/premier-league/transfers/january-2027/", "/premier-league/players": "/premier-league/wages/", "/premier-league/clubs": "/premier-league/wages/",
            "/golf/players": "/golf/", "/premier-league/team-of-the-week/gameweek": "/premier-league/team-of-the-week/"}
 
 
